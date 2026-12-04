@@ -725,8 +725,12 @@
     .sys-grid .sys-card .su-big.card-price .unit { font-size: 14px; font-weight: 600; color: var(--g60); margin-left: 1px; }
     .card-buy { margin-top: 29px; }
     .card-price-blk + .card-buy { margin-top: 83px; }
-    .card-buy-h { font-size: 14px; font-weight: 600; color: var(--g60); line-height: 16px; padding-bottom: 4px; border-bottom: 1px solid var(--g77); }
+    .card-buy-h { display: flex; align-items: center; font-size: 14px; font-weight: 600; color: var(--g60); line-height: 16px; }
+    .card-buy-h .ico-i { position: static; margin-left: 5px; width: 14px; height: 14px; }
     .card-buy-h.card-buy-h2 { margin-top: 26px; }
+    .card-buy-row + .card-buy-row { margin-top: 9px; }
+    .card-buy-rule { height: 3px; margin-top: 26px; background: var(--k100); }
+    .card-buy-rule + .card-buy-h2 { margin-top: 20px; }
     .card-buy .fac-big { margin-top: 8px; margin-left: -3px; }
     .card-buy-basis { margin-top: 10px; font-size: 12px; font-weight: 400; color: var(--g77); line-height: 17px; white-space: normal; word-break: keep-all; }
     .card-buy-row { display: flex; align-items: center; margin-top: 17px; font-size: 16px; font-weight: 700; color: #4f4f4f; line-height: 20px; white-space: nowrap; }
@@ -1487,6 +1491,7 @@
       cardRowCdu: { ko: 'CDU (공용 {n}대 N+1 · SU당 배분)', en: 'CDU ({n} shared, N+1 · per-SU share)' },
       cardRowTotal: { ko: 'SU당 장비 구매비', en: 'Equipment per SU' },
       cardRowInteg: { ko: '초기 설치·통합비 (1회)', en: 'Initial install & integration (one-off)' },
+      cardRowEquipN: { ko: '{n}SU 합계', en: '{n} SU total' },
       cardRowIntegX: { ko: '40M/M × 월 2,000만원 + 예비비 2억', en: '40 man-months × KRW 20M + KRW 0.2B contingency' },
       cardIntegBasis: { ko: '프로젝트 전체 고정(SU 수와 무관) · IT 장비 CAPEX에 1회 계상 · 사이드바 「SW 초기 설치·통합비」에서 조정', en: 'Fixed per project (independent of SU count) · booked once in IT equipment capex · edit under "SW initial install & integration" in the sidebar' },
       cardItcTotal: { ko: '총 IT 장비 CAPEX', en: 'Total IT equipment capex' },
@@ -3968,12 +3973,12 @@
               <div class="su-big card-price">${priceInput}<span class="unit">$/GPU/h</span></div>
             </div>`}
             <div class="card-buy">
-              <div class="card-buy-h">1) ${t('cardRowTotal')}</div>
+              <div class="card-buy-h">1) ${t('cardRowTotal')}${key === 'b300' ? infoIcon(t('equipBasisB300').replace(/<br\s*\/?>/gi, '\n'), t('cardRowTotal'), true) : ''}</div>
               <div class="card-buy-row"><span class="lab">${t('cardRowEquipX', { g: nf.format(Number(g.gpusPerUnit) || 0) })}</span><span class="lead"></span><b data-gpu-capex-total="${key}">${usdWithKrw(perUnit)}</b></div>
-              ${key === 'b300' ? `<div class="card-buy-basis ${perUnit > 0 ? '' : 'hidden'}" data-equip-basis="${key}">${t('equipBasisB300')}</div>` : ''}
-              ${on ? `<div class="card-buy-h card-buy-h2">2) ${t('cardRowInteg')}</div>
+              <div class="card-buy-row"><span class="lab" data-gpu-capex-nlab="${key}">${t('cardRowEquipN', { n: nf.format(n) })}</span><span class="lead"></span><b data-gpu-capex-n="${key}">${usdWithKrw(perUnit * n)}</b></div>
+              ${on ? `<div class="card-buy-h card-buy-h2">2) ${t('cardRowInteg')}${infoIcon(t('tipIntegration') + '\n' + t('cardIntegBasis'), t('cardRowInteg'), true)}</div>
               <div class="card-buy-row"><span class="lab">${t('cardRowIntegX')}</span><span class="lead"></span><b data-card-integ>${integCardAmount(data)}</b></div>
-              <div class="card-buy-basis">${t('cardIntegBasis')}</div>
+              <div class="card-buy-rule"></div>
               <div class="card-buy-h card-buy-h2">${t('cardItcTotal')}</div>
               <div class="fac-big"><span class="big-num" data-itc-total>${bigNumInner(eokF(data.itCapexEok || 0))}</span></div>
               <div class="card-buy-basis" data-itc-formula>${itcFormulaText(data)}</div>` : ''}
@@ -8250,6 +8255,8 @@
         document.querySelectorAll(`[data-gpu-capex-total="${key}"]`).forEach(tot => {
           tot.innerHTML = usdWithKrw(gpuCapexPerUnitUsd(g));
         });
+        document.querySelectorAll(`[data-gpu-capex-nlab="${key}"]`).forEach(el => { el.textContent = t('cardRowEquipN', { n: nf.format(n) }); });
+        document.querySelectorAll(`[data-gpu-capex-n="${key}"]`).forEach(el => { el.innerHTML = usdWithKrw(gpuCapexPerUnitUsd(g) * n); });
         document.querySelectorAll(`[data-equip-basis="${key}"]`).forEach(el => { el.classList.toggle('hidden', !(gpuCapexPerUnitUsd(g) > 0)); });
         refreshCardItc(data);
         const share = cduShareUsd(data);
