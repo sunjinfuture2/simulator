@@ -13,6 +13,7 @@
 | `wrangler.jsonc` | 배포 설정 (Worker 이름, 정적 자산, D1 바인딩, 크론) |
 | `index.html` | 시뮬레이터 화면. Worker에 텍스트 모듈로 포함되어 루트 `/`에서 서빙됨 |
 | `public/assets/fonts/PretendardVariable.woff2` | 화면 글꼴 (저장소 루트 `assets/fonts/`와 같은 파일) |
+| `public/assets/fonts/report/Pretendard-*.ttf` | 보고서 PDF 내보내기용 글꼴. 없으면 PDF 생성이 실패한다 |
 | `schema.sql` | D1 데이터베이스 `aidc-simulator-prices`의 테이블 정의 |
 | `package.json` | `npm run deploy` 등 편의 스크립트 |
 
