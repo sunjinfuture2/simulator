@@ -7482,15 +7482,17 @@
       sections.push({ group: 'pre', title: L('2. 운영비', '2. Operating cost'), rows: ox });
       // ── 3. 손익 ──
       const itShare = d.totalCapexEok > 0 ? d.itCapexEok / d.totalCapexEok : 0;
-      const carry = i => R.rows[i].ebt - (R.rows[i].EB - R.rows[i].dep - R.rows[i].I);
       const pl = [
         row('EBITDA', null, i => R.rows[i].EB, { bold: true }),
         row(L('(−) 감가상각 · IT 장비', '(−) Depreciation · IT equipment'), null, i => -R.rows[i].dep * itShare, { indent: 1 }),
         row(L('(−) 감가상각 · 시설', '(−) Depreciation · facility'), null, i => -R.rows[i].dep * (1 - itShare), { indent: 1 }),
         row(L('(−) PF 이자', '(−) PF interest'), null, i => -R.rows[i].I, { indent: 1 })
       ];
-      if (yrs.some(i => Math.abs(carry(i)) > 1e-9)) pl.push(row(L('이월결손금 반영', 'Loss carried forward'), null, carry, { indent: 1, noTotal: true }));
-      pl.push(row(L('세전이익 (EBT)', 'Pre-tax income (EBT)'), null, i => R.rows[i].ebt, { bold: true, noTotal: yrs.some(i => Math.abs(carry(i)) > 1e-9) }));
+      pl.push(row(L('세전이익 (EBT)', 'Pre-tax income (EBT)'), null, i => R.rows[i].ebt, { bold: true }));
+      if (yrs.some(i => (R.rows[i].lossUsed || 0) > 1e-9 || (R.rows[i].lossEnd || 0) > 1e-9)) {
+        pl.push(row(L('참고: 이월결손금 공제 (과세표준 계산)', 'Memo: loss carry-forward used (tax base)'), null, i => -(R.rows[i].lossUsed || 0), { indent: 1, info: true }));
+        pl.push(row(L('참고: 이월결손금 잔액 (기말)', 'Memo: loss carry-forward balance (year-end)'), null, i => R.rows[i].lossEnd || 0, { indent: 1, info: true, noTotal: true }));
+      }
       pl.push(row(L('(−) 법인세 (투자세액공제 후)', '(−) Corporate tax (after ITC)'), null, i => -R.rows[i].tax, { indent: 1 }));
       if (yrs.some(i => R.rows[i].itcUsed > 1e-9)) pl.push(row(L('참고: 투자세액공제 사용액', 'Memo: investment tax credit used'), null, i => R.rows[i].itcUsed, { indent: 1, info: true }));
       pl.push(row(L('세후 순이익', 'Net income'), null, i => R.rows[i].ni, { bold: true }));
@@ -8628,8 +8630,11 @@ const FIN = (function () {
     for (let y = 0; y < n; y++) {
       const R = a.rev[y], OP = a.opex[y], dep = a.dep[y], EB = R - OP;
       const I = bal * a.ir;
-      let ebt = EB - dep - I + carry; carry = Math.min(ebt, 0);
-      const base = Math.max(ebt, 0);
+      // rev103: 세전이익(EBT)은 당해 연도 손익만 표시. 이월결손금은 과세표준(법인세 계산)에만 반영 — 이전에는 EBT에 더해져 순이익 누계가 이중 계상됨
+      const ebt = EB - dep - I;
+      const lossIn = carry;                       // 기초 이월결손금(음수)
+      const taxable = ebt + carry; carry = Math.min(taxable, 0);
+      const base = Math.max(taxable, 0);
       let tax = 0, itcUsed = 0;
       if (a.vehicle === 'corp') {
         const g = taxProg(base), fl = minTax(base);
@@ -8643,7 +8648,7 @@ const FIN = (function () {
       bal -= P;
       const fcfe = EB - I - tax - P + (y === n - 1 ? (a.resid || 0) + deposit : 0);
       cf.push(fcfe);
-      rows.push({ y: y + 1, R, OP, EB, dep, I, ebt, tax, itcUsed, P, fcfe, bal, dscr: ds > 0 ? cfads / ds : null, ni: ebt - tax });
+      rows.push({ y: y + 1, R, OP, EB, dep, I, ebt, taxBase: base, lossUsed: Math.min(-lossIn, Math.max(ebt, 0)), lossEnd: -carry, tax, itcUsed, P, fcfe, bal, dscr: ds > 0 ? cfads / ds : null, ni: ebt - tax });
     }
     const posSum = cf.slice(1).reduce((s, c) => s + (c > 0 ? c : 0), 0);
     const ds = rows.map(x => x.dscr).filter(x => x != null && isFinite(x));
@@ -9000,7 +9005,7 @@ const FINVIEW = (function () {
         formula: L('연초 부채잔액 × PF 금리', 'Opening debt balance x PF interest rate'), v: sum(x => x.I) },
       ebt: { term: 'Earnings Before Tax (EBT)', termDef: L('법인세를 차감하기 전의 회계상 이익 — 과세표준의 기초', 'Accounting profit before income tax, the starting point for the tax base'),
         def: L('EBITDA에서 감가상각비와 PF 이자를 차감한 값입니다. 결손이 발생하면 이월결손금으로 다음 연도 과세표준에서 공제됩니다.', 'EBITDA less depreciation and PF interest. A loss carries forward to offset the following year\u2019s tax base.'),
-        formula: L('EBITDA − 감가상각비 − PF 이자 (+ 이월결손금)', 'EBITDA - depreciation - PF interest (+ loss carryforward)') + ' = ' + E(sum(x => x.EB)) + ' − ' + E(sum(x => x.dep)) + ' − ' + E(sum(x => x.I)) + ' = ' + E(sum(x => x.ebt)) + L('억', 'B'), v: sum(x => x.ebt) },
+        formula: L('EBITDA − 감가상각비 − PF 이자', 'EBITDA - depreciation - PF interest') + ' = ' + E(sum(x => x.EB)) + ' − ' + E(sum(x => x.dep)) + ' − ' + E(sum(x => x.I)) + ' = ' + E(sum(x => x.ebt)) + L('억', 'B'), v: sum(x => x.ebt) },
       tax: { term: 'Corporate Income Tax', termDef: L('법인의 소득에 대하여 부과되는 조세', 'Tax levied on the income of a corporation'),
         def: L('과세표준에 누진세율을 적용한 산출세액에서 통합투자세액공제를 차감하되, 최저한세 한도를 하회할 수 없습니다. PFV·리츠는 배당소득공제로 실질 면제됩니다.', 'Progressive rates produce the gross tax, from which the investment tax credit is deducted, floored by the alternative minimum tax. A PFV or REIT is effectively exempt via the dividend deduction.'),
         formula: L('산출세액(누진 11 / 22 / 24.2 / 27.5%) − 세액공제 (단, 최저한세 10 / 12 / 17% × 1.1 이상)', 'Gross tax (11 / 22 / 24.2 / 27.5%) - tax credits, floored at the AMT (10 / 12 / 17% x 1.1)'), v: sum(x => x.tax) },
