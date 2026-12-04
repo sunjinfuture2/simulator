@@ -6068,9 +6068,10 @@
       drawRentalPrices(root.querySelector('.ri-chart'),rows,from,to,label,modelLabel);
       const last = rows[rows.length - 1];
       root.querySelector('#ri-today').textContent = last.date.slice(2) + ' index: $' + last.price.toFixed(2);
-      const monthly = rentalMonthRows(rows);
+      const monthly = rentalMonthRows(rows).reverse();
+      const dailyDescending = rows.slice().reverse();
       root.querySelector('[data-export="daily"]').onclick = () => saveRentalWorkbook(modelLabel, 'Daily',
-        [['공시일','date','date'], ['USD / GPU-hour','price','price']], rows, last.date);
+        [['공시일','date','date'], ['USD / GPU-hour','price','price']], dailyDescending, last.date);
       const monthExport = root.querySelector('[data-export="monthly"]');
       monthExport.disabled = !monthly.length;
       monthExport.onclick = () => saveRentalWorkbook(modelLabel, '1Month',
@@ -6080,7 +6081,7 @@
         `<tr><td>${m.start.slice(2)} ~ ${m.end.slice(2)}</td><td>${m.count}</td><td>${usd.format(m.mean)}</td><td>${usd.format(m.median)}</td></tr>`
       ).join('');
       root.querySelector('.ri-no-month').hidden = monthly.length > 0;
-      root.querySelector('.ri-daily tbody').innerHTML=rows.map(r=>`<tr><td>${r.date}</td><td>$${r.price.toFixed(2)}</td></tr>`).join('');
+      root.querySelector('.ri-daily tbody').innerHTML=dailyDescending.map(r=>`<tr><td>${r.date}</td><td>$${r.price.toFixed(2)}</td></tr>`).join('');
       root.querySelector('.ri-data').hidden=false;
       snapshot=next;
     }catch{
