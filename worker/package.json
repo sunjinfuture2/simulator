@@ -1,0 +1,13 @@
+{
+  "name": "aidc-simulator-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
+}

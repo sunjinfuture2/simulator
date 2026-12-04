@@ -1,0 +1,31 @@
+{
+  // Cloudflare Worker "aidc-simulator" — https://aidc-simulator.sunjinfuture2.workers.dev/
+  // 배포: 이 폴더(worker/)에서 `npx wrangler deploy`
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aidc-simulator",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+
+  // 정적 자산: public/index.html(시뮬레이터 화면)과 public/assets/fonts/ (Pretendard 폰트).
+  // /api/* 만 Worker 코드가 먼저 처리하고, 나머지 경로는 자산을 바로 서빙한다.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // GPU 임대단가 일별 데이터 (schema.sql 참고)
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "aidc-simulator-prices",
+      "database_id": "ac0edbc1-4e0d-4d07-8c80-10600465ee35"
+    }
+  ],
+
+  // 매일 23:00 UTC = 08:00 KST 에 단가 수집
+  "triggers": {
+    "crons": ["0 23 * * *"]
+  }
+}
