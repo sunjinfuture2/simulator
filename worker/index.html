@@ -651,18 +651,21 @@
     .s-group.neo-top { padding-bottom: 48px; }
     .s-group.neo-top .s-row + .s-slider { margin-top: 22px; }
     .s-group.neo-top .s-slider + .s-slider { margin-top: 30px; }
-    .s-group.neo-top .neo-net { margin-top: 30px; flex-wrap: wrap; }
+    .s-group.neo-top .neo-net { margin-top: 40px; flex-wrap: wrap; }
     .s-group.neo-top .neo-net + .s-slider { margin-top: 60px; }
-    .s-group.neo-top .neo-disc { margin-top: 30px; }
-    .s-group.neo-top .neo-disc + .s-slider { margin-top: 30px; }
+    .s-group.neo-top .neo-disc { margin-top: 40px; }
+    .s-group.neo-top .neo-disc + .s-slider { margin-top: 40px; }
     /* rev101: 두 열의 경계가 바의 분할점을 따라 움직임(글자가 겹치지 않게 26~74%로 제한) */
     .s-group.neo-top .neo-disc { --mix-od: #64788c; --mix-3y: #b9ab94; }
     .s-group.neo-top .neo-disc .s-cols { margin-top: 18px; grid-template-columns: clamp(26%, var(--od, 50%), 74%) 1fr; }
     .s-group.neo-top .neo-disc .s-cols .s-col + .s-col { position: relative; padding-left: 18px; }
     .s-group.neo-top .neo-disc .s-cols .s-col + .s-col::before { content: ""; position: absolute; left: 0; top: 1.8px; width: var(--hair); height: 41.2px; background: var(--gcc); }
-    .neo-disc .neo-disc-avg { font-size: 13px; font-weight: 400; color: var(--g77); line-height: 17.1px; white-space: nowrap; }
+    .neo-disc .neo-disc-avg { font-size: 15px; font-weight: 500; color: var(--g77); line-height: 20px; white-space: nowrap; }
+    .neo-disc .s-col-lab { font-size: 14px; font-weight: 600; line-height: 17px; }
+    .neo-disc .s-col.od .s-col-lab { color: var(--mix-od); }
+    .neo-disc .s-col.y3 .s-col-lab { color: var(--mix-3y); }
     .neo-disc .s-col-val { white-space: nowrap; }
-    .neo-disc .neo-w { margin-left: 12px; font-size: 15px; font-weight: 600; line-height: 20px; }
+    .neo-disc .neo-w { margin-left: 12px; font-size: 17px; font-weight: 700; line-height: 22px; }
     .neo-disc .s-col.od .neo-w { color: var(--mix-od); }
     .neo-disc .s-col.y3 .neo-w { color: var(--mix-3y); }
     .neo-disc .track.mix { margin-top: 16px; background: linear-gradient(to right, var(--mix-od) 0, var(--mix-od) calc(var(--od, 50%) - 1px), #fff calc(var(--od, 50%) - 1px), #fff calc(var(--od, 50%) + 1px), var(--mix-3y) calc(var(--od, 50%) + 1px), var(--mix-3y) 100%); }
