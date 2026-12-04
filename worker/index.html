@@ -663,11 +663,11 @@
     .s-group.neo-top .neo-disc .s-cols .s-col + .s-col { position: relative; padding-left: 18px; }
     .s-group.neo-top .neo-disc .s-cols .s-col + .s-col::before { content: ""; position: absolute; left: 0; top: 1.8px; width: var(--hair); height: 41.2px; background: var(--gcc); }
     .neo-disc .neo-disc-avg { font-size: 15px; font-weight: 500; color: var(--g77); line-height: 20px; white-space: nowrap; }
-    .neo-disc .s-col-lab { font-size: 14px; font-weight: 600; line-height: 17px; }
+    .neo-disc .s-col-lab { display: inline-flex; align-items: baseline; font-size: 14px; font-weight: 600; line-height: 17px; }
     .neo-disc .s-col.od .s-col-lab { color: var(--mix-od); }
     .neo-disc .s-col.y3 .s-col-lab { color: var(--mix-3y); }
     .neo-disc .s-col-val { white-space: nowrap; }
-    .neo-disc .neo-w { margin-left: 12px; font-size: 17px; font-weight: 700; line-height: 22px; }
+    .neo-disc .neo-w { margin-left: 10px; font-size: 17px; font-weight: 700; line-height: 17px; }
     .neo-disc .s-col.od .neo-w { color: var(--mix-od); }
     .neo-disc .s-col.y3 .neo-w { color: var(--mix-3y); }
     .neo-disc .track.mix { margin-top: 16px; background: linear-gradient(to right, var(--mix-od) 0, var(--mix-od) calc(var(--od, 50%) - 1px), #fff calc(var(--od, 50%) - 1px), #fff calc(var(--od, 50%) + 1px), var(--mix-3y) calc(var(--od, 50%) + 1px), var(--mix-3y) 100%); }
@@ -6247,8 +6247,8 @@
             <div class="s-cols neo-disc-cols">
               ${[['neoDiscODPct', t('labelNeoOD'), 'od'], ['neoDisc3YPct', t('labelNeo3Y'), 'y3']].map(([id, lab, k]) => `
               <div class="s-col ${k}">
-                <span class="s-col-lab">${lab}</span>
-                <span class="s-col-val">${numInputHtml(id)}<span class="unit">%</span><b class="neo-w" data-neo-w="${k}" title="${escAttr(t('labelNeoMixW'))}">${neoMixW(k)}</b></span>
+                <span class="s-col-lab">${lab}<b class="neo-w" data-neo-w="${k}" title="${escAttr(t('labelNeoMixW'))}">${neoMixW(k)}</b></span>
+                <span class="s-col-val">${numInputHtml(id)}<span class="unit">%</span></span>
               </div>`).join('')}
             </div>
             <input type="range" class="track mix" min="0" max="100" step="5" value="${neoMixOdPct()}" data-input="neoMixOD" aria-label="${escAttr(t('labelNeoMixOD'))}" />
