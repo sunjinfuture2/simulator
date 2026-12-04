@@ -726,19 +726,19 @@
     .sys-grid .sys-card .su-big.card-price .u { font-size: 44px; font-weight: 400; line-height: 55px; letter-spacing: 0; }
     .sys-grid .sys-card .su-big.card-price .u::after { bottom: 0.235em; left: 2px; right: 2px; }
     .sys-grid .sys-card .su-big.card-price .unit { font-size: 14px; font-weight: 600; color: var(--g60); margin-left: 1px; }
-    .card-buy { margin-top: 29px; }
-    .card-price-blk + .card-buy { margin-top: 83px; }
+    .card-buy { margin-top: 35px; }
+    .card-price-blk + .card-buy { margin-top: 89px; }
     .card-buy-h { display: flex; align-items: center; font-size: 14px; font-weight: 600; color: var(--g60); line-height: 16px; }
     .card-buy-h .ico-i { position: static; margin-left: 5px; width: 14px; height: 14px; }
-    .card-buy-h.card-buy-h2 { margin-top: 26px; }
+    .card-buy-h.card-buy-h2 { margin-top: 32px; }
     .card-buy-row + .card-buy-row { margin-top: 9px; }
-    .card-buy-rule { height: 3px; margin-top: 26px; background: var(--k100); }
-    .card-buy-rule + .card-buy-h2 { margin-top: 20px; }
+    .card-buy-rule { height: 1px; margin-top: 26px; background: var(--k100); }
+    .card-buy-rule + .card-buy-h2 { margin-top: 26px; }
     .card-buy .fac-big { margin-top: 8px; margin-left: -3px; }
-    .card-buy-basis { margin-top: 10px; font-size: 12px; font-weight: 400; color: var(--g77); line-height: 17px; white-space: normal; word-break: keep-all; }
-    .card-buy-row { display: flex; align-items: center; margin-top: 17px; font-size: 16px; font-weight: 700; color: #4f4f4f; line-height: 20px; white-space: nowrap; }
+        .card-buy-row { display: flex; align-items: center; margin-top: 17px; font-size: 16px; font-weight: 700; color: #4f4f4f; line-height: 20px; white-space: nowrap; }
     .card-buy-row .lead { flex: 1 1 auto; height: 3px; margin: 0 11px 0 12px; background-image: radial-gradient(circle, #9a9a9a 1.1px, transparent 1.4px); background-size: 6px 3px; background-repeat: repeat-x; background-position: 0 center; }
     .card-buy-row b { font-weight: 700; color: #4f4f4f; }
+    .card-buy-row.sub, .card-buy-row.sub b { font-weight: 600; color: #6b6b6b; }
     .card-lab { font-size: 15px; font-weight: 500; color: var(--g60); line-height: 20px; white-space: nowrap; }
     .card-lab .max { font-weight: 500; color: var(--g60); }
     .card-lab .max.text-danger { color: var(--red); }
@@ -1498,8 +1498,6 @@
       cardRowIntegX: { ko: '40M/M × 월 2,000만원 + 예비비 2억', en: '40 man-months × KRW 20M + KRW 0.2B contingency' },
       cardIntegBasis: { ko: '프로젝트 전체 고정(SU 수와 무관) · IT 장비 CAPEX에 1회 계상 · 사이드바 「SW 초기 설치·통합비」에서 조정', en: 'Fixed per project (independent of SU count) · booked once in IT equipment capex · edit under "SW initial install & integration" in the sidebar' },
       cardItcTotal: { ko: '총 IT 장비 CAPEX', en: 'Total IT equipment capex' },
-      cardItcFormula: { ko: '= 장비 구매비 {e} + 초기 설치·통합비 {i}', en: '= equipment {e} + initial integration {i}' },
-      cardItcFormulaCdu: { ko: ' + CDU {c}', en: ' + CDU {c}' },
       cardCountLab: { ko: '서버 구성', en: 'Server config' },
       tipCduShare: { ko: 'CDU 구매비는 부지 공용(N+1)으로 계상하고, 카드에는 전체 CDU 구매비 ÷ 전체 SU 수로 나눈 SU당 배분액을 표시합니다. 산식·대수·단가는 아래 도입 구성 상세 참조.', en: 'CDU purchase is costed at site level (N+1); the card shows total CDU cost ÷ total SUs. See the deployment detail below for the formula, count and unit price.' },
       labelSwInitial: { ko: 'SW 초기 설치·통합비 (1회)', en: 'SW initial install & integration (one-off)' },
@@ -3977,30 +3975,23 @@
             </div>`}
             <div class="card-buy">
               <div class="card-buy-h">1) ${t('cardRowTotal')}${key === 'b300' ? infoIcon(t('equipBasisB300').replace(/<br\s*\/?>/gi, '\n'), t('cardRowTotal'), true) : ''}</div>
-              <div class="card-buy-row"><span class="lab">${t('cardRowEquipX', { g: nf.format(Number(g.gpusPerUnit) || 0) })}</span><span class="lead"></span><b data-gpu-capex-total="${key}">${usdWithKrw(perUnit)}</b></div>
+              <div class="card-buy-row sub"><span class="lab">${t('cardRowEquipX', { g: nf.format(Number(g.gpusPerUnit) || 0) })}</span><span class="lead"></span><b data-gpu-capex-total="${key}">${usdWithKrw(perUnit)}</b></div>
               <div class="card-buy-row"><span class="lab" data-gpu-capex-nlab="${key}">${t('cardRowEquipN', { n: nf.format(n) })}</span><span class="lead"></span><b data-gpu-capex-n="${key}">${usdWithKrw(perUnit * n)}</b></div>
               ${on ? `<div class="card-buy-h card-buy-h2">2) ${t('cardRowInteg')}${infoIcon(t('tipIntegration') + '\n' + t('cardIntegBasis'), t('cardRowInteg'), true)}</div>
               <div class="card-buy-row"><span class="lab">${t('cardRowIntegX')}</span><span class="lead"></span><b data-card-integ>${integCardAmount(data)}</b></div>
               <div class="card-buy-rule"></div>
               <div class="card-buy-h card-buy-h2">${t('cardItcTotal')}</div>
-              <div class="fac-big"><span class="big-num" data-itc-total>${bigNumInner(eokF(data.itCapexEok || 0))}</span></div>
-              <div class="card-buy-basis" data-itc-formula>${itcFormulaText(data)}</div>` : ''}
+              <div class="fac-big"><span class="big-num" data-itc-total>${bigNumInner(eokF(data.itCapexEok || 0))}</span></div>` : ''}
             </div>
           </div>
         </article>`;
     }
-    // 카드 하단: 2) 초기 설치·통합비 금액 · 총 IT 장비 CAPEX 산식 — 총액에서 장비·CDU를 뺀 값이 초기 설치·통합비(GPU 0이면 0)
+    // 카드 하단: 2) 초기 설치·통합비 금액 · 총 IT 장비 CAPEX — 총액에서 장비·CDU를 뺀 값이 초기 설치·통합비(GPU 0이면 0)
     function integOf(data) { return Math.max(0, (Number(data.itCapexEok) || 0) - (Number(data.equipCapexEok) || 0) - (Number(data.cduCapexEok) || 0)); }
     function integCardAmount(data) { const v = integOf(data); return state.lang === 'en' ? eok(v) : `${nf1.format(v)}억원`; }
-    function itcFormulaText(data) {
-      let s = t('cardItcFormula', { e: eokF(Number(data.equipCapexEok) || 0), i: eokF(integOf(data)) });
-      if ((Number(data.cduCapexEok) || 0) > 0) s += t('cardItcFormulaCdu', { c: eokF(Number(data.cduCapexEok) || 0) });
-      return s;
-    }
     function refreshCardItc(data) {
       document.querySelectorAll('[data-card-integ]').forEach(el => { el.textContent = integCardAmount(data); });
       document.querySelectorAll('[data-itc-total]').forEach(el => { el.innerHTML = bigNumInner(eokF(Number(data.itCapexEok) || 0)); });
-      document.querySelectorAll('[data-itc-formula]').forEach(el => { el.textContent = itcFormulaText(data); });
     }
     function renderGpuSelector(data) {
       const cards = GPU_KEYS.map(key => {
