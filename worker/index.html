@@ -3971,12 +3971,12 @@
               <div class="card-buy-h">1) ${t('cardRowTotal')}</div>
               <div class="card-buy-row"><span class="lab">${t('cardRowEquipX', { g: nf.format(Number(g.gpusPerUnit) || 0) })}</span><span class="lead"></span><b data-gpu-capex-total="${key}">${usdWithKrw(perUnit)}</b></div>
               ${key === 'b300' ? `<div class="card-buy-basis ${perUnit > 0 ? '' : 'hidden'}" data-equip-basis="${key}">${t('equipBasisB300')}</div>` : ''}
-              <div class="card-buy-h card-buy-h2">2) ${t('cardRowInteg')}</div>
+              ${on ? `<div class="card-buy-h card-buy-h2">2) ${t('cardRowInteg')}</div>
               <div class="card-buy-row"><span class="lab">${t('cardRowIntegX')}</span><span class="lead"></span><b data-card-integ>${integCardAmount(data)}</b></div>
               <div class="card-buy-basis">${t('cardIntegBasis')}</div>
               <div class="card-buy-h card-buy-h2">${t('cardItcTotal')}</div>
               <div class="fac-big"><span class="big-num" data-itc-total>${bigNumInner(eokF(data.itCapexEok || 0))}</span></div>
-              <div class="card-buy-basis" data-itc-formula>${itcFormulaText(data)}</div>
+              <div class="card-buy-basis" data-itc-formula>${itcFormulaText(data)}</div>` : ''}
             </div>
           </div>
         </article>`;
