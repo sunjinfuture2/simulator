@@ -652,7 +652,9 @@
     .s-group.neo-top .s-row + .s-slider { margin-top: 22px; }
     .s-group.neo-top .s-slider + .s-slider { margin-top: 30px; }
     .s-group.neo-top .neo-net { margin-top: 40px; flex-wrap: wrap; }
-    .s-group.neo-top .neo-net + .s-slider { margin-top: 60px; }
+    /* 순단가 ↔ 가동비중 사이 가름선: 운영 방식 ↔ 판매단가 사이 섹션 경계선과 동일(선 위 41.5px · 아래 39px) */
+    .s-group.neo-top .neo-rule { margin-top: 41.5px; border-bottom: var(--hair) solid var(--gcc); }
+    .s-group.neo-top .neo-rule + .s-slider { margin-top: 39px; }
     .s-group.neo-top .neo-disc { margin-top: 40px; }
     .s-group.neo-top .neo-disc + .s-slider { margin-top: 40px; }
     /* rev101: 두 열의 경계가 바의 분할점을 따라 움직임(글자가 겹치지 않게 26~74%로 제한) */
@@ -6253,6 +6255,7 @@
           </div>
           ${ctlSlider('neoMarginPct', t('labelNeoMargin'))}
           <div class="s-row neo-net" data-neo-net>${neoNetRowHtml()}</div>
+          <div class="neo-rule" aria-hidden="true"></div>
           ${ctlSlider('neoUtilPct', t('labelNeoUtil'))}
         </section>
 `;
