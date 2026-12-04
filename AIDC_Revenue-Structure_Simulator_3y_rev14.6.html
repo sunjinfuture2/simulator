@@ -679,6 +679,7 @@
     .sys-grid .sys-card .su-big.card-price .unit { font-size: 14px; font-weight: 600; color: var(--g60); margin-left: 1px; }
     .card-buy { margin-top: 83px; }
     .card-buy-h { font-size: 13px; font-weight: 400; color: var(--ga0); line-height: 16px; padding-bottom: 2px; border-bottom: 1px solid #d3d3d3; }
+    .card-buy-basis { margin-top: 10px; font-size: 12px; font-weight: 400; color: var(--g77); line-height: 17px; white-space: normal; word-break: keep-all; }
     .card-buy-row { display: flex; align-items: center; margin-top: 17px; font-size: 16px; font-weight: 700; color: #4f4f4f; line-height: 20px; white-space: nowrap; }
     .card-buy-row .lead { flex: 1 1 auto; height: 3px; margin: 0 11px 0 12px; background-image: radial-gradient(circle, #9a9a9a 1.1px, transparent 1.4px); background-size: 6px 3px; background-repeat: repeat-x; background-position: 0 center; }
     .card-buy-row b { font-weight: 700; color: #4f4f4f; }
@@ -1474,6 +1475,8 @@
       opexLaborSummary: { ko: '{n}명 × 인당 {c} · 4인 3교대 운영 기준', en: '{n} people × {c} each · 4-person, 3-shift operation' },
       opexLaborLogic: { ko: '연 고정 — 운영 인원 × 인당 연 인건비, 가동률과 무관하게 매년 반영 · 왼쪽 입력칸에서 조정', en: 'Fixed per year — staff count × annual cost per head, charged every year regardless of utilization · edit in the inputs on the left' },
       opexTotalRow: { ko: '연간 OPEX 합계', en: 'Annual OPEX total' },
+      equipBasisB300: { ko: "B300 GPU 공개 구매계약 사례('25~'26년) 평균 거래 단가<br>(순수 CPU 칩 가격이 아닌 기타 IT 장비 비용 포함 기준)", en: "Average deal price from public B300 GPU purchase contracts ('25–'26)<br>(includes other IT equipment costs, not the bare chip price)" },
+      leaseWhy: { ko: '해당 프로젝트는 기존 건물에 임차해 입주하므로 임차 비용이 발생합니다.', en: 'This project leases space in an existing building, so lease costs apply.' },
       kindItCapex: { ko: 'IT CAPEX', en: 'IT CAPEX' },
       integOnce: { ko: '1회 · IT 장비 CAPEX', en: 'one-off · IT capex' },
       integSummary: { ko: '40M/M × 월 2,000만원 = 8억 + 예비비 2억 = 10억', en: '40 man-months × KRW 20M = 0.8B + 0.2B contingency = 1.0B' },
@@ -3842,6 +3845,7 @@
             <div class="card-buy">
               <div class="card-buy-h">${t('cardRowTotal')}</div>
               <div class="card-buy-row"><span class="lab">${t('cardRowEquipX', { g: nf.format(Number(g.gpusPerUnit) || 0) })}</span><span class="lead"></span><b data-gpu-capex-total="${key}">${usdWithKrw(perUnit)}</b></div>
+              ${key === 'b300' ? `<div class="card-buy-basis ${perUnit > 0 ? '' : 'hidden'}" data-equip-basis="${key}">${t('equipBasisB300')}</div>` : ''}
             </div>
           </div>
         </article>`;
@@ -5120,7 +5124,7 @@
           summary: t('opexSwSummary', { r: formatSwSub(d.swRateUsd), g: nf.format(d.swGpus || 0), fx: nf.format(Number(state.fxKrwUsd) || 0) }),
           logic: t('opexSwLogic'), inputs: 'sw' },
         { key: 'lease', label: t('opexRowLease'), kind: t('kindFixedYear'), value: d.leaseOpexEok,
-          summary: t('opexLeaseSummary', { r: eokF(d.leaseRentEok), m: eokF(d.leaseMgmtEok), dc: eokF(d.leaseDepositCostEok) }),
+          summary: (d.leaseOpexEok > 0 ? `${t('leaseWhy')}<br>` : '') + t('opexLeaseSummary', { r: eokF(d.leaseRentEok), m: eokF(d.leaseMgmtEok), dc: eokF(d.leaseDepositCostEok) }),
           logic: `${t('opexLeaseLogicLead')} ${leaseTermsText()}`, inputs: 'lease' },
         { key: 'labor', label: t('opexRowLabor'), kind: t('kindFixedYear'), value: d.laborEok,
           summary: t('opexLaborSummary', { n: nf.format(d.laborHeads || 0), c: eokF(d.laborPerHeadEok || 0) }),
@@ -6608,7 +6612,7 @@
       sec('pre', L('투자·운영비', 'Capex & opex'),
         table([1800, 1500, W - 3300], [
           head([L('항목', 'Item'), L('금액', 'Amount'), L('산출 근거', 'Basis')]),
-          { cells: [L('장비 구매비', 'Equipment purchase'), eok(d.equipCapexEok), activeTypes.map(td => `${gpuShortLabel(td.type, td.key)} ${nf.format(td.n)}SU × ${usdM(td.perUnitUsd)} (${L('GPU당', 'per GPU')} ${usdPlain(Number(td.type.pricePerGpuUsd) || 0)} × ${nf.format(Number(td.type.gpusPerUnit) || 0)} GPU)`).join(' + ') + ` = ${fmtUsdLarge(d.equipCapexUsd)}`] },
+          { cells: [L('장비 구매비', 'Equipment purchase'), eok(d.equipCapexEok), activeTypes.map(td => `${gpuShortLabel(td.type, td.key)} ${nf.format(td.n)}SU × ${usdM(td.perUnitUsd)} (${L('GPU당', 'per GPU')} ${usdPlain(Number(td.type.pricePerGpuUsd) || 0)} × ${nf.format(Number(td.type.gpusPerUnit) || 0)} GPU)`).join(' + ') + ` = ${fmtUsdLarge(d.equipCapexUsd)}` + (d.equipCapexEok > 0 && activeTypes.some(td => td.key === 'b300') ? ` · ${stripTags(t('equipBasisB300').replace('<br>', ' '))}` : '')] },
           { cells: [L('CDU', 'CDU'), L('시설비 포함', 'In facility'), `${cduFormulaText(d)} · ${L('시설비 CAPEX 기계설비 5.1 「CDU 1,250kW급 3대 12.60억」으로 계상 — IT 장비 CAPEX에서 제외', 'Costed in facility capex, mechanical 5.1 (three 1,250kW CDUs, 1.26B KRW) — excluded from IT equipment capex')}`] },
           { cells: [L('SW 초기 설치·통합비 (1회)', 'SW initial integration (one-off)'), eok(d.integrationEok), L('40M/M × 월 2,000만원 + 예비비 2억 · IT 장비 CAPEX에 포함 (프로젝트 전체 고정)', '40 man-months × KRW 20M + 0.2B contingency · included in IT equipment capex (fixed per project)')] },
           { bold: true, cells: [L('IT 장비 CAPEX', 'IT equipment capex'), eok(d.itCapexEok), L('장비 구매비 + SW 초기 설치·통합비 (CDU는 시설비)', 'Equipment + SW initial integration (CDU in facility capex)')] },
@@ -6616,7 +6620,7 @@
           { bold: true, cells: [L('총 CAPEX', 'Total capex'), { t: eok(d.totalCapexEok), color: RPT.OR }, L('IT 장비 + 시설', 'IT equipment + facility')] },
           { cells: [L('연간 전기료', 'Electricity (Y1)'), perYr(eok(d.electricityByYear[0])), `${L('전력량', 'Energy')} ${eok(d.energyByYear[0])} + ${L('기본요금', 'basic charge')} ${eok(d.baseEok)}`] },
           { cells: [L('AI Enterprise 구독', 'AI Enterprise subscription'), perYr(eok(d.swOpexByYear ? d.swOpexByYear[0] : d.swOpexEok)), `${formatSwSub(d.swRateUsd)} × ${nf.format(d.swGpus || 0)} GPU`] },
-          { cells: [L('임차 비용', 'Lease cost'), perYr(eok(leaseSum)), `${L('임대료', 'rent')} ${eok(d.leaseRentEok)} + ${L('관리비', 'management')} ${eok(d.leaseMgmtEok)} + ${L('보증금', 'deposit')} ${eok(d.leaseDepositEok)} × ${nf1.format(d.leaseDepositRatePct)}% = ${eok(d.leaseDepositCostEok)} (${nf1.format(d.leaseArea)}㎡ × ${nf.format(state.leaseRentPerSqm)}/${nf.format(state.leaseMgmtPerSqm)}${L('원/㎡·월', ' KRW/㎡·mo')})${(d.leaseAgentFeeEok || 0) > 0 ? ` + ${L('임대대행 수수료(1년차)', 'agent fee (Y1)')} ${eok(d.leaseAgentFeeEok)}` : ''} · ${L('현재 계약 조건 고정값', 'fixed at current contract terms')}`] },
+          { cells: [L('임차 비용', 'Lease cost'), perYr(eok(leaseSum)), `${leaseSum > 0 ? t('leaseWhy') + ' ' : ''}${L('임대료', 'rent')} ${eok(d.leaseRentEok)} + ${L('관리비', 'management')} ${eok(d.leaseMgmtEok)} + ${L('보증금', 'deposit')} ${eok(d.leaseDepositEok)} × ${nf1.format(d.leaseDepositRatePct)}% = ${eok(d.leaseDepositCostEok)} (${nf1.format(d.leaseArea)}㎡ × ${nf.format(state.leaseRentPerSqm)}/${nf.format(state.leaseMgmtPerSqm)}${L('원/㎡·월', ' KRW/㎡·mo')})${(d.leaseAgentFeeEok || 0) > 0 ? ` + ${L('임대대행 수수료(1년차)', 'agent fee (Y1)')} ${eok(d.leaseAgentFeeEok)}` : ''} · ${L('현재 계약 조건 고정값', 'fixed at current contract terms')}`] },
           { cells: [L('인건비', 'Labor cost'), perYr(eok(laborSum)), `${nf.format(d.laborHeads || 0)}${L('명', ' people')} × ${L('인당', 'per head')} ${eok(d.laborPerHeadEok || 0)} (${L('4인 3교대 운영 기준', '4-person, 3-shift operation')})`] },
           { cells: [L('시설·인프라 유지보수', 'Facility maintenance'), perYr(eok(d.maintEok || 0)), `${(Number(d.maintRate) || 0).toFixed(1)}${L('백만원', ' KRW M')}/MW·${L('년', 'yr')} × IT ${(Number(d.itMwOpex) || 0).toFixed(1)}MW (${L('성수 IM: 장비 유지보수 3,307 + 수선유지 400원/kW·월', 'Seongsu IM: maintenance 3,307 + upkeep 400 KRW/kW·mo')})`] },
           { cells: [L('운영기 보험', 'Operating insurance'), perYr(eok(d.insurEok || 0)), `${(Number(d.insurRate) || 0).toFixed(1)}${L('백만원', ' KRW M')}/MW·${L('년', 'yr')} × IT ${(Number(d.itMwOpex) || 0).toFixed(1)}MW (${L('성수 IM 재산종합보험 4,000원/kW·월 · 개발기 보험은 CAPEX', 'Seongsu IM property all-risk 4,000 KRW/kW·mo; construction cover in capex')})`] },
@@ -7520,6 +7524,7 @@
         document.querySelectorAll(`[data-gpu-capex-total="${key}"]`).forEach(tot => {
           tot.innerHTML = usdWithKrw(gpuCapexPerUnitUsd(g));
         });
+        document.querySelectorAll(`[data-equip-basis="${key}"]`).forEach(el => { el.classList.toggle('hidden', !(gpuCapexPerUnitUsd(g) > 0)); });
         const share = cduShareUsd(data);
         document.querySelectorAll('[data-card-cdu-n]').forEach(el => { el.textContent = nf.format(data.cduUnits || 0); });
         document.querySelectorAll(`[data-card-cdu="${key}"]`).forEach(el => { el.textContent = share > 0 ? usdM(share) : '—'; });
