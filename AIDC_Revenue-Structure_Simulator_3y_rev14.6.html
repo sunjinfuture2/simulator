@@ -613,7 +613,6 @@
     .s-group.neo-top .neo-net { margin-top: 30px; flex-wrap: wrap; }
     .s-group.neo-top .neo-net + .s-slider { margin-top: 30px; }
     .neo-net .neo-net-num { font-size: 24px; font-weight: 500; color: var(--k100); line-height: 30px; }
-    .neo-net .neo-net-sub { flex-basis: 100%; margin-top: 8px; font-size: 13px; font-weight: 400; color: var(--g77); line-height: 17.1px; text-align: right; }
     .s-group.mix .s-slider + .s-slider { margin-top: 30px; }
     .dt.neo tbody tr.mx-rev td { font-weight: 600; }
     /* rev58: IT 장비 CAPEX 구성 · 카드 SU 환산 · 임차 조건 */
@@ -1399,7 +1398,7 @@
       cardCountLabSystem: { ko: '랙 시스템', en: 'Rack systems' },
       cardPriceLabNeo: { ko: 'GPU 판매단가 (온디맨드)', en: 'GPU customer price (on-demand)' },
       cardPriceLabCsp: { ko: 'GPU 기초단가 (온디맨드)', en: 'GPU base rate (on-demand)' },
-      cardNetLab: { ko: '순단가 (판매단가 − 마진 {m}%)', en: 'Net rate (list − margin {m}%)' },
+      cardNetLab: { ko: '순단가 (판매단가 − 판매수수료 {m}%)', en: 'Net rate (list − commission {m}%)' },
       cardRatesLab: { ko: '계약유형별 단가 (입지·예약 할인 반영)', en: 'Contract rates (location & reserve discount)' },
       cardRowEquip: { ko: 'GPU당 적용 단가', en: 'Applied price per GPU' },
       cardRowCdu: { ko: 'CDU (공용 {n}대 N+1 · SU당 배분)', en: 'CDU ({n} shared, N+1 · per-SU share)' },
@@ -1503,65 +1502,67 @@
       opModeCsp: { ko: 'CSP 직접운영', en: 'CSP (direct)' },
       opModeNeo: { ko: 'CSP 타사위탁', en: 'CSP (outsourced)' },
       opModeCspHint: { ko: '당사가 GPU 클라우드를 직접 영업·운영합니다.<br>계약 포트폴리오(예약·온디맨드)와 할인율로 매출을 산출합니다.', en: 'We sell and operate the GPU cloud ourselves. Revenue follows the contract portfolio (reserve / on-demand) and discounts.' },
-      opModeNeoHint: { ko: '타사 CSP 사업자에게 영업·운영을 위탁하고 당사는 인프라를 공급합니다.<br>공개 판매단가에서 위탁 사업자 마진을 뺀 금액을 매출로 인식합니다.', en: 'Sales and operations are outsourced to a third-party CSP on our infrastructure. Revenue is the public list price less the operator margin.' },
+      opModeNeoHint: { ko: '타사 CSP 사업자에게 영업·운영을 위탁하고 당사는 인프라를 공급합니다.<br>공개 판매단가에서 위탁 사업자 판매수수료를 뺀 금액을 매출로 인식합니다.', en: 'Sales and operations are outsourced to a third-party CSP on our infrastructure. Revenue is the public list price less the operator commission.' },
       labelNeoPrice: { ko: 'GPU 고객 판매단가 (온디맨드)', en: 'GPU customer price (on-demand)' },
       labelNeoMargin: { ko: '판매수수료', en: 'Sales commission' },
-      labelNeoDiscount: { ko: '할인율', en: 'Discount' },
+      labelNeoDiscount: { ko: '3Y 할인율', en: '3Y discount' },
       labelNeoNet: { ko: '순단가', en: 'Net rate' },
-      neoNetSub: { ko: '판매단가 ${p} − 할인 {d}% = ${s} · 수수료 {m}% 차감', en: 'List ${p} − {d}% discount = ${s} · less {m}% commission' },
+      neoNetSub: { ko: '판매단가 ${p} − 3Y 할인 {d}% = ${s} · 판매수수료 {m}% 차감 = 순단가 ${n}', en: 'List ${p} − {d}% 3Y discount = ${s} · less {m}% commission = net ${n}' },
+      tipPriceIndex: { ko: 'B300 온디맨드 판매단가는 Silicon Data의 「Silicon Index · B300」을 추종합니다 (silicondata.com/products/silicon-index/b300).\n· 여러 클라우드·GPU 임대 사업자의 시간당 임대료를 수집해 사양 차이를 표준화한 뒤 하루 단위로 산출하는 GPU 임대료 지수입니다.\n· 같은 회사의 GPU 임대료 지수는 블룸버그 터미널 등 금융 정보 단말에 공급되어, 개별 사업자 호가가 아닌 시장 기준가로 인용됩니다.\n· 현재는 지수 값을 수동으로 입력하며, 입력칸에서 언제든 바꿀 수 있습니다.', en: 'The B300 on-demand price tracks Silicon Data\'s "Silicon Index · B300" (silicondata.com/products/silicon-index/b300).\n· A GPU rental index computed daily from hourly rental prices collected across many cloud and GPU rental providers, normalised for spec differences.\n· The same firm\'s GPU rental indices are distributed on Bloomberg Terminal and similar financial data platforms and are cited as a market benchmark rather than a single vendor quote.\n· The value is entered manually for now and can be changed in the input at any time.' },
+      rptPriceIndexNote: { ko: 'B300 온디맨드 판매단가는 Silicon Data 「Silicon Index · B300」을 추종합니다. 여러 클라우드·GPU 임대 사업자의 시간당 임대료를 수집·표준화해 하루 단위로 산출하는 지수이며, 동사 GPU 임대료 지수는 블룸버그 터미널 등 금융 정보 단말에 공급되는 시장 기준가입니다. 3Y 할인과 판매수수료를 차감한 순단가로 매출을 인식합니다.', en: 'The B300 on-demand price tracks Silicon Data\'s "Silicon Index · B300", a daily index built from hourly rental prices collected and normalised across many cloud and GPU rental providers; the firm\'s GPU rental indices are distributed on Bloomberg Terminal and similar platforms as a market benchmark. Revenue is recognised on the net rate after the 3Y discount and sales commission.' },
       labelNeoUtil: { ko: '가동비중', en: 'Utilized share' },
       labelNeoSw: { ko: 'AI Enterprise 구독단가 (GPU당·년)', en: 'AI Enterprise subscription (per GPU·yr)' },
       labelNeoOpex: { ko: '기타 운영비(연간)', en: 'Other opex (per yr)' },
       neoPriceBlank: { ko: '판매단가 미입력 · 매출 0으로 계산', en: 'No customer price · revenue counted as 0' },
-      neoNetChip: { ko: '순단가 {net}/GPU·h<span class="sub">판매단가 {gross} − 마진 {m}%</span>', en: 'Net {net}/GPU·h<span class="sub">list {gross} − margin {m}%</span>' },
+      neoNetChip: { ko: '순단가 {net}/GPU·h<span class="sub">판매단가 {gross} − 판매수수료 {m}%</span>', en: 'Net {net}/GPU·h<span class="sub">list {gross} − commission {m}%</span>' },
       neoTermsTitle: { ko: '타사위탁 공급 조건 · 매출 구조', en: 'Outsourced supply terms · revenue structure' },
-      neoTermsDesc: { ko: '공개 판매단가에서 위탁 사업자 마진을 뺀 금액을 당사 매출로 인식합니다. 가동비중은 연차 구분 없이 고정이며, 계약 포트폴리오·입지 프리미엄·예약 할인은 적용하지 않습니다(공개가가 이미 시장가이므로).', en: 'We recognize the public list price less the outsourced operator margin as revenue. The utilized share is flat across years; no contract portfolio, location premium or reserve discounts apply, since the list price is already a market price.' },
+      neoTermsDesc: { ko: '공개 판매단가에서 위탁 사업자 판매수수료를 뺀 금액을 당사 매출로 인식합니다. 가동비중은 연차 구분 없이 고정이며, 계약 포트폴리오·입지 프리미엄·예약 할인은 적용하지 않습니다(공개가가 이미 시장가이므로).', en: 'We recognize the public list price less the outsourced operator commission as revenue. The utilized share is flat across years; no contract portfolio, location premium or reserve discounts apply, since the list price is already a market price.' },
       neoCol3y: { ko: '3년 합계', en: '3-yr total' },
       neoRowUtil: { ko: '가동비중 (유휴 제외)', en: 'Utilized share' },
       neoRowHours: { ko: 'GPU·시간', en: 'GPU-hours' },
       neoRowGross: { ko: '과금액 (판매단가 기준)', en: 'Billings (list price)' },
-      neoRowTake: { ko: '위탁 사업자 마진 ({m})', en: 'Operator margin ({m})' },
+      neoRowTake: { ko: '위탁 사업자 판매수수료 ({m})', en: 'Operator commission ({m})' },
       neoRowNet: { ko: '당사 인식 매출', en: 'Recognized revenue' },
       neoRowNetTotal: { ko: '당사 인식 매출 합계', en: 'Total recognized revenue' },
       neoTypeSub: { ko: '{name} · GPU {g}개 · 판매단가 {gross} → 순단가 {net}/GPU·h', en: '{name} · {g} GPUs · list {gross} → net {net}/GPU·h' },
       neoTermsNote: { ko: '실효 가동률 = 가동비중(좌측 입력). 나머지는 정비·유휴로 매출이 발생하지 않습니다.', en: 'Effective utilization = utilized share (left). The remainder is maintenance/idle with no revenue.' },
-      neoSensTitle: { ko: '타사위탁 마진율 민감도 · 협상 범위', en: 'Outsourced margin sensitivity · negotiating range' },
-      neoSensDesc: { ko: '마진율만 바꾸고 나머지 입력(규모·환율·가동비중·조달구조)은 현재 값으로 고정해 주주수익률을 다시 계산합니다. 조달 가정은 재무구조 탭과 공유합니다.', en: 'Only the margin varies; scale, FX, utilization and funding stay at current values. Funding assumptions are shared with the financing tab.' },
+      neoSensTitle: { ko: '타사위탁 판매수수료율 민감도 · 협상 범위', en: 'Outsourced commission sensitivity · negotiating range' },
+      neoSensDesc: { ko: '판매수수료율만 바꾸고 나머지 입력(규모·환율·가동비중·조달구조)은 현재 값으로 고정해 주주수익률을 다시 계산합니다. 조달 가정은 재무구조 탭과 공유합니다.', en: 'Only the commission varies; scale, FX, utilization and funding stay at current values. Funding assumptions are shared with the financing tab.' },
       neoTargetIrr: { ko: '목표 Equity IRR', en: 'Target equity IRR' },
-      neoSensColMargin: { ko: '마진율', en: 'Margin' },
+      neoSensColMargin: { ko: '판매수수료율', en: 'Commission' },
       neoSensColNet: { ko: '순단가', en: 'Net rate' },
       neoSensColRev: { ko: '3년 매출', en: '3-yr revenue' },
-      neoSensColTake: { ko: '3년 마진액', en: '3-yr margin' },
+      neoSensColTake: { ko: '3년 판매수수료액', en: '3-yr commission' },
       neoSensColFcfe: { ko: '3년 누적 FCFE', en: '3-yr FCFE' },
       neoSensColIrr: { ko: 'Equity IRR', en: 'Equity IRR' },
       neoSensColMoic: { ko: 'MOIC', en: 'MOIC' },
       neoSensColNpv: { ko: 'NPV', en: 'NPV' },
       neoSensColDscr: { ko: '최소 DSCR', en: 'Min DSCR' },
       neoSensCur: { ko: ' (현재)', en: ' (current)' },
-      neoSensChipCur: { ko: '현재 마진 {m} → IRR {irr}', en: 'Current margin {m} → IRR {irr}' },
-      neoSensChipMax: { ko: '목표 IRR {t} 유지 최대 마진 {m}', en: 'Max margin for {t} IRR: {m}' },
-      neoSensChipBe: { ko: 'IRR 0% 손익분기 마진 {m}', en: 'Break-even margin (IRR 0%): {m}' },
-      neoSensNone: { ko: '마진 0%에서도 미달', en: 'unmet even at 0%' },
+      neoSensChipCur: { ko: '현재 판매수수료 {m} → IRR {irr}', en: 'Current commission {m} → IRR {irr}' },
+      neoSensChipMax: { ko: '목표 IRR {t} 유지 최대 판매수수료 {m}', en: 'Max commission for {t} IRR: {m}' },
+      neoSensChipBe: { ko: 'IRR 0% 손익분기 판매수수료 {m}', en: 'Break-even commission (IRR 0%): {m}' },
+      neoSensNone: { ko: '판매수수료 0%에서도 미달', en: 'unmet even at 0%' },
       neoSensAll: { ko: '99% 이상에서도 충족', en: 'met even at 99%' },
-      neoSensOk: { ko: '현재 마진에서 목표 IRR 충족 (여유 {h})', en: 'Target met at current margin (headroom {h})' },
-      neoSensWarn: { ko: '현재 마진에서 목표 IRR 미달', en: 'Target not met at current margin' },
-      neoSensNote: { ko: '「목표 IRR 유지 최대 마진」은 당사가 수용할 수 있는 위탁 사업자 마진의 상한(협상 하한선)이며, 「손익분기 마진」은 주주 IRR이 0%가 되는 지점입니다.', en: '"Max margin for target IRR" is the ceiling on the operator margin we can accept (our negotiating floor); the break-even margin is where equity IRR reaches 0%.' },
+      neoSensOk: { ko: '현재 판매수수료에서 목표 IRR 충족 (여유 {h})', en: 'Target met at current commission (headroom {h})' },
+      neoSensWarn: { ko: '현재 판매수수료에서 목표 IRR 미달', en: 'Target not met at current commission' },
+      neoSensNote: { ko: '「목표 IRR 유지 최대 판매수수료」는 당사가 수용할 수 있는 위탁 사업자 판매수수료의 상한(협상 하한선)이며, 「손익분기 판매수수료」는 주주 IRR이 0%가 되는 지점입니다.', en: '"Max commission for target IRR" is the ceiling on the operator commission we can accept (our negotiating floor); the break-even commission is where equity IRR reaches 0%.' },
       neoNA: { ko: '산출불가', en: 'n/a' },
       neoNoDebt: { ko: '무차입', en: 'No debt' },
-      mixNeoNote: { ko: '타사위탁 모드에서는 계약유형별 단가 대신 판매단가 − 마진율에 가동비중을 곱해 매출을 산출합니다. 연차별 내역은 위 「타사위탁 공급 조건 · 매출 구조」 표에 있습니다.', en: 'In outsourced mode revenue is list price − margin × utilized share instead of contract rates. The yearly breakdown is in the "Outsourced supply terms · revenue structure" table above.' },
+      mixNeoNote: { ko: '타사위탁 모드에서는 계약유형별 단가 대신 판매단가 − 판매수수료율에 가동비중을 곱해 매출을 산출합니다. 연차별 내역은 위 「타사위탁 공급 조건 · 매출 구조」 표에 있습니다.', en: 'In outsourced mode revenue is list price − commission × utilized share instead of contract rates. The yearly breakdown is in the "Outsourced supply terms · revenue structure" table above.' },
       blNeoPrice: { ko: '{name} 판매단가 → 순단가', en: '{name} list → net rate' },
       blNeoUtil: { ko: '가동비중', en: 'Utilized share' },
-      blNeoMargin: { ko: '위탁 사업자 마진율', en: 'Operator margin' },
+      blNeoMargin: { ko: '위탁 사업자 판매수수료율', en: 'Operator commission' },
       blSwOpexNeo: { ko: 'AI Enterprise 구독료(연)', en: 'AI Enterprise subscription (per yr)' },
       blOtherOpexNeo: { ko: '기타 운영비(연)', en: 'Other opex (per yr)' },
       chipSwSubNeo: { ko: 'AI Enterprise 구독', en: 'AI Enterprise' },
-      formulaCardGpuBodyNeo: { ko: 'Σ(GPU 종류별 수량 × 단위당 GPU 수 × 8,760시간 × 가동비중 × 판매단가($) × (1 − 마진율) × 환율) ※ 계약 포트폴리오·입지 프리미엄·예약 할인 미적용', en: 'Σ(per GPU type: units × GPUs/unit × 8,760 hrs × utilized share × list price ($) × (1 − margin) × FX) — no contract mix, location premium or reserve discounts' },
+      formulaCardGpuBodyNeo: { ko: 'Σ(GPU 종류별 수량 × 단위당 GPU 수 × 8,760시간 × 가동비중 × 판매단가($) × (1 − 판매수수료율) × 환율) ※ 계약 포트폴리오·입지 프리미엄·예약 할인 미적용', en: 'Σ(per GPU type: units × GPUs/unit × 8,760 hrs × utilized share × list price ($) × (1 − commission) × FX) — no contract mix, location premium or reserve discounts' },
       formulaCardOpexBodyNeo: { ko: '전기료[총 수전용량(kW) × 전기기본요금 × 12 + 사용 IT 전력(kW) × PUE × 8,760시간 × 가동비중 × 전력량 단가] + AI Enterprise 구독료[GPU 수 × GPU당 연 단가 × 환율] + 임차 비용[계약면적 × (임대료 + 관리비 단가) × 12 + 보증금 × 환산 이자율] + 인건비[운영 인원 × 인당 연 인건비] + 유지보수·보험[백만원/MW·년 단가 × IT 수전 MW] + 네트워크 회선[(약정 Gbps × 구간 단가 + 크로스커넥트) × 2회선 × 12]', en: 'Electricity [Total power (kW) × Basic charge × 12 + Used IT power (kW) × PUE × 8,760 h × Utilized share × Energy rate] + AI Enterprise [GPUs × annual rate per GPU × FX] + Lease [area × (rent + management rate) × 12 + deposit × carrying rate] + labor [operations staff × annual cost per head] + maintenance & insurance [KRW M/MW·yr rate × IT MW] + network lines [(committed Gbps × tier rate + cross-connect) × 2 lines × 12]' },
       cmpModeTitle: { ko: '운영 방식 비교 (현재 구성)', en: 'Operating model comparison (current configuration)' },
       cmpModeDesc: { ko: '현재 켜진 카드 구성을 CSP 직접운영과 CSP 타사위탁으로 각각 계산해 비교합니다. 다른 입력값은 동일합니다.', en: 'The current card configuration calculated under direct and outsourced operation with all other inputs equal.' },
       cmpModeRowBasis: { ko: '단가 기준', en: 'Rate basis' },
       cmpModeBasisCsp: { ko: '기초단가 × 입지 × 예약할인 · 포트폴리오 · 연차 가동률', en: 'Base rate × location × reserve discounts · portfolio · yearly utilization' },
-      cmpModeBasisNeo: { ko: '판매단가 − 마진 {m}% · 가동비중 {u}%', en: 'List price − margin {m}% · utilized share {u}%' },
+      cmpModeBasisNeo: { ko: '판매단가 − 판매수수료 {m}% · 가동비중 {u}%', en: 'List price − commission {m}% · utilized share {u}%' },
       labelDisc3YShort: { ko: '3년 할인율', en: '3Y Reserve discount' },
       labelDisc1YShort: { ko: '1년 할인율', en: '1Y Reserve discount' },
       unitServer: { ko: '대', en: ' srv' },
@@ -1951,9 +1952,9 @@
       cardRacks: { ko: '= {n}랙', en: '= {n} racks' },
       tipSystemSelector: { ko: '켜진 카드의 SU 수 합이 IT 수전용량과 화이트스페이스 안에 들어오도록 상한을 계산합니다(완결된 SU 단위). 카드별 장비 구매비 = GPU당 적용 단가 × SU당 GPU 수 × SU 수, 매출은 GPU 수 × 시간당 단가 × 가동 시간.', en: 'Caps the total SUs of active cards to the IT power and white space (whole SUs only). Equipment per card = price per GPU × GPUs per SU × SUs; revenue = GPUs × hourly rate × hours.' },
       tipMixTable: { ko: '연매출 = GPU 수 × 8,760h × Σ(계약 비중 × 연차 가동률 계수 × 계약별 단가). 계약별 단가 = 기초단가($) × (1 + 입지 프리미엄) × (1 − 예약 할인) × 환율.', en: 'Annual revenue = GPUs × 8,760h × Σ(contract share × yearly utilization × contract rate). Contract rate = base rate × (1 + location premium) × (1 − reserve discount) × FX.' },
-      tipNeoTerms: { ko: 'GPU·시간 = GPU 수 × 8,760h × 가동비중 · 과금액 = GPU·시간 × 판매단가 × 환율 · 위탁 사업자 마진 = 과금액 × 마진율 · 당사 인식 매출 = 과금액 − 마진.', en: 'GPU-hours = GPUs × 8,760h × utilized share · billings = GPU-hours × list price × FX · operator margin = billings × margin rate · recognized revenue = billings − margin.' },
-      tipNeoSens: { ko: '마진율만 10~40%로 바꿔 순단가·매출·FCFE·IRR을 다시 계산합니다. 목표 IRR 유지 최대 마진 = IRR ≥ 목표를 만족하는 가장 큰 마진(이분 탐색), 손익분기 마진 = Equity IRR 0%가 되는 마진.', en: 'Recomputes net rate, revenue, FCFE and IRR for margins of 10–40%. Max margin for target IRR = the largest margin with IRR ≥ target (bisection); break-even margin = margin at 0% equity IRR.' },
-      tipCmpMode: { ko: '같은 랙 구성·전력·면적·조달 조건에서 운영 방식만 바꿔 계산합니다. 직접운영 = 계약 포트폴리오 단가 × 연차 가동률, 타사위탁 = (판매단가 − 마진) × 가동비중.', en: 'Same racks, power, space and financing; only the operating model changes. Direct = portfolio rates × yearly utilization; outsourced = (list price − margin) × utilized share.' },
+      tipNeoTerms: { ko: 'GPU·시간 = GPU 수 × 8,760h × 가동비중 · 과금액 = GPU·시간 × 판매단가 × 환율 · 위탁 사업자 판매수수료 = 과금액 × 판매수수료율 · 당사 인식 매출 = 과금액 − 판매수수료.', en: 'GPU-hours = GPUs × 8,760h × utilized share · billings = GPU-hours × list price × FX · operator commission = billings × commission rate · recognized revenue = billings − commission.' },
+      tipNeoSens: { ko: '판매수수료율만 10~40%로 바꿔 순단가·매출·FCFE·IRR을 다시 계산합니다. 목표 IRR 유지 최대 판매수수료 = IRR ≥ 목표를 만족하는 가장 큰 판매수수료(이분 탐색), 손익분기 판매수수료 = Equity IRR 0%가 되는 판매수수료.', en: 'Recomputes net rate, revenue, FCFE and IRR for commissions of 10–40%. Max commission for target IRR = the largest commission with IRR ≥ target (bisection); break-even commission = commission at 0% equity IRR.' },
+      tipCmpMode: { ko: '같은 랙 구성·전력·면적·조달 조건에서 운영 방식만 바꿔 계산합니다. 직접운영 = 계약 포트폴리오 단가 × 연차 가동률, 타사위탁 = (판매단가 − 판매수수료) × 가동비중.', en: 'Same racks, power, space and financing; only the operating model changes. Direct = portfolio rates × yearly utilization; outsourced = (list price − commission) × utilized share.' },
       tipSrvSec: { ko: '', en: '' },
       tipCapSec: { ko: '사용 IT 전력 = Σ SU 수 × SU당 전력(컴퓨팅 전력 × 1.1, 지원 장비 10%) · 면적 사용 = 그레이스페이스 및 기타 + Σ SU 수 × SU당 면적(위치 수 × 랙당 면적) · 카드별 상한 = min(전력 기준, 면적 기준) SU 수, 다른 카드가 쓰는 잔여분 기준.', en: 'IT power used = Σ SUs × power per SU (compute × 1.1 for support gear) · area used = grey space & other + Σ SUs × area per SU (positions × area per rack) · cap per card = min(power-based, area-based) SUs on the remaining budget.' },
       tipFormula: { ko: '화면 계산에 쓰인 기준값과 산식을 한곳에 모았습니다. 각 표의 숫자는 여기 산식으로 재계산할 수 있습니다.', en: 'All inputs and formulas used on screen in one place; every figure in the tables can be recomputed from them.' },
@@ -1971,8 +1972,8 @@
       tipMixRevenue: { ko: '연간 매출 = Σ 계약유형별 (GPU 수 × 8,760h × 계약 비중 × 가동률 계수 × 단가)', en: 'Annual revenue = Σ by contract (GPUs × 8,760h × share × utilization × rate)' },
       tipNeoHours: { ko: 'GPU·시간 = GPU 수 × 8,760h × 가동비중', en: 'GPU-hours = GPUs × 8,760h × utilized share' },
       tipNeoGross: { ko: '과금액 = GPU·시간 × 판매단가 × 환율', en: 'Billings = GPU-hours × list price × FX' },
-      tipNeoTake: { ko: '위탁 사업자 마진 = 과금액 × 마진율', en: 'Operator margin = billings × margin rate' },
-      tipNeoNet: { ko: '당사 인식 매출 = 과금액 − 위탁 사업자 마진', en: 'Recognized revenue = billings − operator margin' },
+      tipNeoTake: { ko: '위탁 사업자 판매수수료 = 과금액 × 판매수수료율', en: 'Operator commission = billings × commission rate' },
+      tipNeoNet: { ko: '당사 인식 매출 = 과금액 − 위탁 사업자 판매수수료', en: 'Recognized revenue = billings − operator commission' },
       tipAuxSi: { ko: 'SI 총액 = 서버 수 × SW Setup·SI 서버당 단가 × 할증 배수 × 환율', en: 'SI total = servers × SW setup·SI per server × multiplier × FX' },
       tipAuxAux: { ko: '부대장비 = 서버 수 × (네트워크 + 스토리지·관리 + CDU) 서버당 단가 × 환율', en: 'Aux equipment = servers × (network + storage/mgmt + CDU) per server × FX' },
       tipAuxIt: { ko: 'B300 IT CAPEX = 서버 수 × 서버당 CAPEX 합계 × 환율', en: 'B300 IT capex = servers × capex per server × FX' },
@@ -3256,8 +3257,8 @@
       const key = GPU_KEYS.includes(state.neoPriceKey) ? state.neoPriceKey : 'b300';
       const p = neoPriceOf(key), sold = neoSoldUsd(key), net = neoNetUsd(key);
       const f = v => nfEn(2).format(v);
-      return `<span class="s-lab md">${t('labelNeoNet')}</span><span class="s-val"><b class="neo-net-num">${p > 0 ? f(net) : '–'}</b><span class="unit ins">$/GPU·h</span></span>
-          <div class="neo-net-sub">${p > 0 ? t('neoNetSub', { p: f(p), d: nf1.format(neoDiscount() * 100), s: f(sold), m: nf1.format(neoMargin() * 100) }) : ''}</div>`;
+      const tip = p > 0 ? t('neoNetSub', { p: f(p), d: nf1.format(neoDiscount() * 100), s: f(sold), m: nf1.format(neoMargin() * 100), n: f(net) }) : t('neoPriceBlank');
+      return `<span class="s-lab md">${t('labelNeoNet')}${infoIcon(tip + '\n' + t('tipNetRate'), t('labelNeoNet'), true)}</span><span class="s-val"><b class="neo-net-num">${p > 0 ? f(net) : '–'}</b><span class="unit ins">$/GPU·h</span></span>`;
     }
     function syncNeoNet() { document.querySelectorAll('[data-neo-net]').forEach(el => { el.innerHTML = neoNetRowHtml(); }); }
     function neoUtil(s = state) { return Math.max(0, Math.min(100, Number(s.neoUtilPct) || 0)) / 100; }
@@ -3907,7 +3908,7 @@
           L(`${nf.format(td.gpus)} GPU = ${nf.format(n)} SU × ${nf.format(gpusPer)} GPU · FP4 ${nf.format(Math.round(td.fp4))} PFLOPS (SU당 ${nf.format(Number(g.fp4PflopsPerUnit) || 0)})`, `${nf.format(td.gpus)} GPUs = ${nf.format(n)} SU × ${nf.format(gpusPer)} · FP4 ${nf.format(Math.round(td.fp4))} PFLOPS (${nf.format(Number(g.fp4PflopsPerUnit) || 0)} per SU)`)
           + '\n' + L(`GPU당 적용 단가 ${price} (설치·세팅비 포함 거래가 ÷ GPU 수) · 장비 구매비 ${eok(td.itCapexEok)} (${usdM(td.itCapexUsd)})`, `Applied price ${price} per GPU (deal price incl. install/setup ÷ GPUs) · equipment ${eok(td.itCapexEok)} (${usdM(td.itCapexUsd)})`)
           + '\n' + (data.mode === 'neo'
-            ? L(`판매단가 $${nfEn(2).format(td.priceUsd)}/GPU·h → 순단가 $${nfEn(2).format(td.netUsd)}/GPU·h (마진 ${nf1.format(data.neoMarginPct)}%) · 가동비중 ${nf1.format(data.neoUtilPct)}%`, `List $${nfEn(2).format(td.priceUsd)}/GPU·h → net $${nfEn(2).format(td.netUsd)}/GPU·h (margin ${nf1.format(data.neoMarginPct)}%) · utilized ${nf1.format(data.neoUtilPct)}%`)
+            ? L(`판매단가 $${nfEn(2).format(td.priceUsd)}/GPU·h → 순단가 $${nfEn(2).format(td.netUsd)}/GPU·h (판매수수료 ${nf1.format(data.neoMarginPct)}%) · 가동비중 ${nf1.format(data.neoUtilPct)}%`, `List $${nfEn(2).format(td.priceUsd)}/GPU·h → net $${nfEn(2).format(td.netUsd)}/GPU·h (commission ${nf1.format(data.neoMarginPct)}%) · utilized ${nf1.format(data.neoUtilPct)}%`)
             : L(`온디맨드 ${formatHourlyRate(td.rates.od)} · 1년 예약 ${formatHourlyRate(td.rates.c1)} · 3년 예약 ${formatHourlyRate(td.rates.c3)}`, `On-demand ${formatHourlyRate(td.rates.od)} · 1Y ${formatHourlyRate(td.rates.c1)} · 3Y ${formatHourlyRate(td.rates.c3)}`))],
         mw: [L('IT 전력', 'IT power'),
           L(`IT 전력 ${nf.format(Math.round(td.usedItPower))}kW = ${nf.format(n)} SU × ${nf.format(Math.round(gpuUnitPowerKw(g)))}kW`, `IT power ${nf.format(Math.round(td.usedItPower))}kW = ${nf.format(n)} SU × ${nf.format(Math.round(gpuUnitPowerKw(g)))}kW`)
@@ -4023,7 +4024,7 @@
       `;
     }
 
-    // ---- rev37: NeoCloud 마진율 민감도 · 협상 범위 ----
+    // ---- rev37: NeoCloud 판매수수료율 민감도 · 협상 범위 ----
     function neoMetricsAt(marginPct) {
       if (typeof PODFIN === 'undefined' || !PODFIN.metrics) return null;
       const st = { ...state, opMode: 'neo', neoMarginPct: marginPct };
@@ -4031,7 +4032,7 @@
       const r = PODFIN.metrics(d);
       return r ? { d, r } : null;
     }
-    // IRR이 target 이상을 유지하는 최대 마진(%) — 마진이 오르면 IRR은 단조 감소
+    // IRR이 target 이상을 유지하는 최대 판매수수료(%) — 판매수수료가 오르면 IRR은 단조 감소
     function neoSolveMargin(targetIrr) {
       const irrAt = m => { const x = neoMetricsAt(m); return x && x.r.irr != null ? x.r.irr : -1; };
       if (irrAt(0) < targetIrr) return { kind: 'none' };
@@ -5815,7 +5816,7 @@
       const neoHtml = `
         <section class="s-group neo-top last" data-views="superpod,compare">
           <div class="s-row">
-            <span class="s-lab md">${t('labelNeoPrice')}</span>
+            <span class="s-lab md">${t('labelNeoPrice')}${infoIcon(t('tipPriceIndex'), t('labelNeoPrice'), true)}</span>
             <span class="s-val"><span class="s-selwrap"><select class="s-sel" data-neo-key aria-label="${escAttr(t('labelNeoPrice'))}">${priceOpts}</select></span><span class="u"><input type="number" min="0" max="100" step="0.01" value="${priceVal}" data-input="neoPrice_${priceKey}" aria-label="${escAttr(t('labelNeoPrice'))}" /></span><span class="unit ins">$/GPU·h</span></span>
           </div>
           ${ctlSlider('neoDiscountPct', t('labelNeoDiscount'))}
@@ -6034,7 +6035,7 @@
     }
     // rev16: 접힌 섹션 상태(제목 기준)를 재렌더 후에도 유지
     const collapsedSecs = new Set();
-    // rev80: 기본 접힘 섹션 — 타사위탁 공급 조건·매출 구조, 타사위탁 마진율 민감도·협상 범위, 도입 구성, 시설비 CAPEX, 연간 OPEX (사용자가 한 번 펼치면 그 상태 유지)
+    // rev80: 기본 접힘 섹션 — 타사위탁 공급 조건·매출 구조, 타사위탁 판매수수료율 민감도·협상 범위, 도입 구성, 시설비 CAPEX, 연간 OPEX (사용자가 한 번 펼치면 그 상태 유지)
     const DEFAULT_COLLAPSED_SECS = ['neo-terms-sec', 'neo-sens-sec', 'mix-sec', 'fac-sec', 'opex-sec', 'formula-sec'];
     const secToggled = new Set();
     function applyCollapsedSecs(root) {
@@ -6513,7 +6514,7 @@
       // [pre] 매출 구조
       if (neo) {
         const mTxt = pct(d.neoMarginPct, 1);
-        const body = [para(stripTags(t('neoTermsDesc')))];
+        const body = [para(stripTags(t('neoTermsDesc'))), note(t('rptPriceIndexNote'))];
         activeTypes.forEach(td => {
           body.push(sub(td.priceUsd > 0 ? stripTags(t('neoTypeSub', { name: gpuLabel(td.type, td.key), g: nf.format(td.gpus), gross: usd2(td.priceUsd), net: usd2(td.netUsd) })) : `${gpuLabel(td.type, td.key)} · ${t('neoPriceBlank')}`));
           body.push(table(colsY, [
@@ -6617,7 +6618,7 @@
         rows.push(row(L('수량', 'Quantity'), td => `${nf.format(td.n)}SU · ${gpuUnitsText(td.type, td.n, { positions: true })} · FP4 ${nf.format(Math.round(td.fp4))} PFLOPS`));
         if (neo) {
           rows.push(row(t('labelNeoPrice'), td => (td.priceUsd > 0 ? `${usd2(td.priceUsd)}/GPU·h` : t('neoPriceBlank'))));
-          rows.push(row(L('순단가 (마진 차감)', 'Net rate (after margin)'), td => (td.priceUsd > 0 ? B(`${usd2(td.netUsd)}/GPU·h`) : '-')));
+          rows.push(row(L('순단가 (판매수수료 차감)', 'Net rate (after commission)'), td => (td.priceUsd > 0 ? B(`${usd2(td.netUsd)}/GPU·h`) : '-')));
         } else {
           rows.push(row(t('labelMixOD'), td => `${usd2(td.rates.odUsd)}/GPU·h (${formatHourlyRate(td.rates.od)})`));
           rows.push(row(t('labelMix1Y'), td => `${usd2(td.rates.c1Usd)}/GPU·h (${formatHourlyRate(td.rates.c1)})`));
@@ -6675,7 +6676,7 @@
           note(L('지표 정의: Equity IRR = 자기자본 대비 3년 FCFE의 내부수익률 · MIRR = 재투자 3% 가정 · NPV@12% = 12% 할인 FCFE − 자기자본 · MoIC = 회수 현금 합계 ÷ 자기자본 · 최소 DSCR = (EBITDA − 법인세) ÷ 연간 원리금의 3개년 최저값 (PF 요건 1.20 이상)', 'Definitions: Equity IRR = IRR of 3-yr FCFE vs equity · MIRR = reinvestment at 3% · NPV@12% = FCFE discounted at 12% less equity · MoIC = cash returned ÷ equity · Min DSCR = lowest annual (EBITDA − tax) ÷ debt service (covenant ≥ 1.20)'))
         );
       }
-      // [post] 타사위탁 마진율 민감도
+      // [post] 타사위탁 판매수수료율 민감도
       if (neo && typeof neoMetricsAt === 'function') {
         const target = (Number(state.neoTargetIrrPct) || 0) / 100;
         const cur = Number(state.neoMarginPct) || 0;
@@ -6706,8 +6707,8 @@
         sec('post', t('neoSensTitle').replace(/\s*·\s*/, '\n· '),
           para(stripTags(t('neoSensDesc'))),
           grid2([
-            [L('현재 마진 → IRR', 'Current margin → IRR'), B(`${pct(cur, 1)} → ${fp(curIrr)}`)], [L(`목표 IRR ${pct(target * 100, 1)} 최대 마진`, `Max margin for ${pct(target * 100, 1)} IRR`), B(solveTxt(solT), RPT.OR)],
-            [L('IRR 0% 손익분기 마진', 'Break-even margin (IRR 0%)'), B(solveTxt(sol0))], [L('판정', 'Verdict'), B(ok ? t('neoSensOk', { h: headroom }) : t('neoSensWarn'), ok ? RPT.GREEN : RPT.RED)]
+            [L('현재 판매수수료 → IRR', 'Current commission → IRR'), B(`${pct(cur, 1)} → ${fp(curIrr)}`)], [L(`목표 IRR ${pct(target * 100, 1)} 최대 판매수수료`, `Max commission for ${pct(target * 100, 1)} IRR`), B(solveTxt(solT), RPT.OR)],
+            [L('IRR 0% 손익분기 판매수수료', 'Break-even commission (IRR 0%)'), B(solveTxt(sol0))], [L('판정', 'Verdict'), B(ok ? t('neoSensOk', { h: headroom }) : t('neoSensWarn'), ok ? RPT.GREEN : RPT.RED)]
           ], [2000, 1600, 2000, W - 5600]),
           table([1300, c9, c9, c9, c9, c9, W - 1300 - c9 * 5], [
             head([t('neoSensColMargin'), t('neoSensColNet'), t('neoSensColRev'), t('neoSensColTake'), t('neoSensColFcfe'), t('neoSensColIrr'), t('neoSensColDscr')]),
@@ -6732,7 +6733,7 @@
           para(L('같은 랙 구성·전력·면적·조달 조건에서 운영 방식만 바꿔 계산했습니다. ', 'Same racks, power, space and financing; only the operating model differs. '),
             B(winner), L('이 ', ' earns '), B(loser), L('보다 3년 누적 손익이 ', ' by '), B(eok(Math.abs(diff)), RPT.OR), L(' 더 큽니다', ' more cumulative profit over 3 years'),
             ` (${t('opModeNeo')} ${eok(dn.cumProfit[last])} vs ${t('opModeCsp')} ${eok(dc.cumProfit[last])}). `,
-            L('Equity IRR은 ', 'Equity IRR is '), `${t('opModeNeo')} `, B(finMetric(dn, 'irr')), ` vs ${t('opModeCsp')} `, B(finMetric(dc, 'irr')), L('입니다. 직접운영은 계약 포트폴리오·예약 할인·연차 가동률을, 타사위탁은 판매단가에서 위탁 사업자 마진을 뺀 순단가와 가동비중을 적용합니다.', '. Direct operation applies the contract portfolio, reserve discounts and yearly utilization; outsourcing applies the net rate after the operator margin and the utilized share.')),
+            L('Equity IRR은 ', 'Equity IRR is '), `${t('opModeNeo')} `, B(finMetric(dn, 'irr')), ` vs ${t('opModeCsp')} `, B(finMetric(dc, 'irr')), L('입니다. 직접운영은 계약 포트폴리오·예약 할인·연차 가동률을, 타사위탁은 판매단가에서 위탁 사업자 판매수수료를 뺀 순단가와 가동비중을 적용합니다.', '. Direct operation applies the contract portfolio, reserve discounts and yearly utilization; outsourcing applies the net rate after the operator commission and the utilized share.')),
           table([2300, half, W - 2300 - half], [
             head([t('compareColMetric'), `${t('opModeCsp')}${cur(dc)}`, `${t('opModeNeo')}${cur(dn)}`]),
             crow(t('cmpModeRowBasis'), x => (x.mode === 'neo' ? t('cmpModeBasisNeo', { m: nf1.format(x.neoMarginPct), u: nf1.format(x.neoUtilPct) }) : t('cmpModeBasisCsp'))),
