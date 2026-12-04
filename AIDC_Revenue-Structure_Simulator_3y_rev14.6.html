@@ -6351,7 +6351,7 @@
       return (crc ^ -1) >>> 0;
     }
     // 무압축(STORED) ZIP — docx 컨테이너용 (외부 라이브러리 없이 단일 파일 유지)
-    function zipStore(files) {
+    function zipStore(files, mime) {
       const enc = new TextEncoder();
       const now = new Date();
       const dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
@@ -6371,7 +6371,7 @@
       });
       const cdSize = centrals.reduce((sum, c) => sum + c.length, 0);
       const eocd = new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(cdSize), ...u32(offset), ...u16(0)]);
-      return new Blob([...locals, ...centrals, eocd], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+      return new Blob([...locals, ...centrals, eocd], { type: mime || 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
     }
     function xEsc(v) { return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
     // run: 문자열 또는 { t, b, i, color, sz }
@@ -7336,11 +7336,11 @@
       if (!raw.regular) return null;
       return { FR: parseTtf(raw.regular), FB: parseTtf(raw.bold || raw.regular) };
     }
-    async function buildReportPdf() {
+    async function buildReportPdf(modelArg) {
       const raw = await loadReportFonts();
       const fonts = reportFontsParsed(raw);
       if (!fonts) throw new Error('font');
-      const model = buildReportModel();
+      const model = modelArg || buildReportModel();
       const lay = pdfLayout(model, fonts);
       const { pages, used, PG } = lay;
       const logo = await decodeLogo();
@@ -7419,6 +7419,256 @@
         downloadBlob(blob, `aidc_report_${state.lang}_${new Date().toISOString().slice(0, 10)}.pdf`);
       } catch (e) {
         alert(state.lang === 'en' ? 'Could not load the report fonts (assets/fonts/report). Open the page from the web server and try again.' : '보고서 글꼴(assets/fonts/report)을 불러오지 못해 PDF를 만들 수 없습니다. 웹 서버에서 연 페이지로 다시 시도해 주세요.');
+      }
+    }
+
+    // ═════════════════════════════════════════════════════════════════════
+    // rev102: 항목별 상세 현금흐름표 (0년차 ~ 3년차 · 누계) — Excel / PDF 내보내기
+    //   매출 → 운영비(항목별) → 손익 → 주주 현금흐름(FCFE) → 조달·부채. 수치는 화면의 재무구조 모델(PODFIN)과 동일
+    // ═════════════════════════════════════════════════════════════════════
+    function buildCashflowData() {
+      const en = state.lang === 'en';
+      const L = (ko, e) => (en ? e : ko);
+      const d = calcMix(state, gpuTypes);
+      const R = (typeof PODFIN !== 'undefined' && PODFIN.metrics) ? PODFIN.metrics(d) : null;
+      if (!R) return null;
+      const P = PODFIN.getP ? PODFIN.getP() : { eq: 30, ir: 8.5, repay: 'equal', veh: 'corp' };
+      const n = YEARS, last = n - 1, neo = isNeo();
+      const fxv = fx();
+      const conv = v => (en ? v * EOK / fxv / 1e6 : v);                 // 억원 → (영문) 백만 달러
+      const yrs = Array.from({ length: n }, (_, i) => i);
+      const sc = yrs.map(i => (d.annualRevenue[i] ? R.rows[i].R / d.annualRevenue[i] : 1));   // 재무구조 탭의 매출 조정(감쇠) 반영
+      // vals: [0년차, 1..n년차] (null = 해당 없음). total: 합계 (noTotal이면 비움)
+      const row = (label, y0, arr, o = {}) => {
+        const raw = [y0, ...yrs.map(i => (typeof arr === 'function' ? arr(i) : arr[i]))];
+        const vals = raw.map(v => (v == null ? null : (o.ratio ? v : conv(v))));
+        const total = o.noTotal ? null : vals.reduce((a, v) => a + (v == null ? 0 : v), 0);
+        return { label, vals, total, bold: !!o.bold, indent: o.indent || 0, ratio: !!o.ratio, info: !!o.info };
+      };
+      const neg = f => i => -f(i);
+      const sections = [];
+      // ── 1. 매출 ──
+      const rev = [];
+      if (neo) {
+        const disc = neoDiscount(), m = neoMargin();
+        const gross = i => d.grossByYear[i] * sc[i];
+        const list = i => (disc < 1 ? gross(i) / (1 - disc) : gross(i));
+        rev.push(row(L('정가 기준 과금액 (온디맨드 단가 × GPU·시간)', 'Billings at list price (on-demand rate × GPU-hours)'), null, list, { indent: 1 }));
+        rev.push(row(L(`(−) 약정 할인 (평균 ${nf1.format(disc * 100)}%)`, `(−) Contract discount (blended ${nf1.format(disc * 100)}%)`), null, i => -(list(i) - gross(i)), { indent: 1 }));
+        rev.push(row(L('과금액 (할인 후)', 'Billings after discount'), null, gross, { indent: 1 }));
+        rev.push(row(L(`(−) 위탁 사업자 판매수수료 (${nf1.format(m * 100)}%)`, `(−) Operator sales commission (${nf1.format(m * 100)}%)`), null, i => -(gross(i) - R.rows[i].R), { indent: 1 }));
+      } else {
+        d.types.filter(td => td.ok && td.n > 0).forEach(td => rev.push(row(`${gpuLabel(td.type, td.key)} ${L('임대 매출', 'rental revenue')}`, null, i => td.annualRevenue[i] * sc[i], { indent: 1 })));
+      }
+      rev.push(row(L('매출액', 'Revenue'), null, i => R.rows[i].R, { bold: true }));
+      sections.push({ group: 'pre', title: L('1. 매출', '1. Revenue'), rows: rev });
+      // ── 2. 운영비 ──
+      const fixed = v => () => v;
+      const agent = i => Math.max(0, (d.leaseByYear ? d.leaseByYear[i] : d.leaseOpexEok) - d.leaseOpexEok);
+      const ox = [
+        row(L('전기료 · 전력량 요금', 'Electricity · energy charge'), null, d.energyByYear, { indent: 1 }),
+        row(L('전기료 · 기본요금', 'Electricity · basic charge'), null, fixed(d.baseEok), { indent: 1 }),
+        row(L('AI Enterprise 구독료', 'AI Enterprise subscription'), null, d.swOpexByYear, { indent: 1 }),
+        row(L('임차 · 임대료', 'Lease · rent'), null, fixed(d.leaseRentEok), { indent: 1 }),
+        row(L('임차 · 관리비', 'Lease · management fee'), null, fixed(d.leaseMgmtEok), { indent: 1 }),
+        row(L('임차 · 보증금 환산 이자', 'Lease · deposit carrying cost'), null, fixed(d.leaseDepositCostEok), { indent: 1 }),
+        row(L('임차 · 임대대행 수수료', 'Lease · agent fee'), null, agent, { indent: 1 }),
+        row(L('운영 인건비', 'Operations labor'), null, d.laborByYear, { indent: 1 }),
+        row(L('시설·인프라 유지보수', 'Facility & infra maintenance'), null, d.maintByYear, { indent: 1 }),
+        row(L('운영기 보험', 'Operating insurance'), null, d.insurByYear, { indent: 1 }),
+        row(L('네트워크 회선', 'Network lines'), null, d.netByYear, { indent: 1 })
+      ].filter(r => r.vals.some(v => v != null && Math.abs(v) > 1e-9));
+      ox.push(row(L('운영비 합계 (OPEX)', 'Total operating cost (OPEX)'), null, i => R.rows[i].OP, { bold: true }));
+      sections.push({ group: 'pre', title: L('2. 운영비', '2. Operating cost'), rows: ox });
+      // ── 3. 손익 ──
+      const itShare = d.totalCapexEok > 0 ? d.itCapexEok / d.totalCapexEok : 0;
+      const carry = i => R.rows[i].ebt - (R.rows[i].EB - R.rows[i].dep - R.rows[i].I);
+      const pl = [
+        row('EBITDA', null, i => R.rows[i].EB, { bold: true }),
+        row(L('(−) 감가상각 · IT 장비', '(−) Depreciation · IT equipment'), null, i => -R.rows[i].dep * itShare, { indent: 1 }),
+        row(L('(−) 감가상각 · 시설', '(−) Depreciation · facility'), null, i => -R.rows[i].dep * (1 - itShare), { indent: 1 }),
+        row(L('(−) PF 이자', '(−) PF interest'), null, i => -R.rows[i].I, { indent: 1 })
+      ];
+      if (yrs.some(i => Math.abs(carry(i)) > 1e-9)) pl.push(row(L('이월결손금 반영', 'Loss carried forward'), null, carry, { indent: 1, noTotal: true }));
+      pl.push(row(L('세전이익 (EBT)', 'Pre-tax income (EBT)'), null, i => R.rows[i].ebt, { bold: true, noTotal: yrs.some(i => Math.abs(carry(i)) > 1e-9) }));
+      pl.push(row(L('(−) 법인세 (투자세액공제 후)', '(−) Corporate tax (after ITC)'), null, i => -R.rows[i].tax, { indent: 1 }));
+      if (yrs.some(i => R.rows[i].itcUsed > 1e-9)) pl.push(row(L('참고: 투자세액공제 사용액', 'Memo: investment tax credit used'), null, i => R.rows[i].itcUsed, { indent: 1, info: true }));
+      pl.push(row(L('세후 순이익', 'Net income'), null, i => R.rows[i].ni, { bold: true }));
+      sections.push({ group: 'pre', title: L('3. 손익', '3. Profit & loss'), rows: pl });
+      // ── 4. 주주 현금흐름 ──
+      const atLast = v => i => (i === last ? v : null);
+      const cf = [
+        row('EBITDA', null, i => R.rows[i].EB, { indent: 1 }),
+        row(L('(−) PF 이자', '(−) PF interest'), null, i => -R.rows[i].I, { indent: 1 }),
+        row(L('(−) 법인세', '(−) Corporate tax'), null, i => -R.rows[i].tax, { indent: 1 }),
+        row(L('(−) PF 원금상환', '(−) PF principal repayment'), null, i => -R.rows[i].P, { indent: 1 }),
+        row(L('(+) 잔존가액 회수', '(+) Residual value recovered'), null, atLast(R.resid), { indent: 1 }),
+        row(L('(−) 자기자본 투입', '(−) Equity invested'), -R.E, () => null, { indent: 1 }),
+        row(L('(−) 임차 보증금 납입 / (+) 회수', '(−) Lease deposit paid / (+) returned'), -R.deposit, atLast(R.deposit), { indent: 1 })
+      ].filter(r => r.vals.some(v => v != null && Math.abs(v) > 1e-9));
+      cf.push(row(L('주주 현금흐름 (FCFE)', 'Equity cash flow (FCFE)'), R.cf[0], i => R.cf[i + 1], { bold: true }));
+      let acc = R.cf[0];
+      const cum = yrs.map(i => (acc += R.cf[i + 1]));
+      cf.push(row(L('누적 FCFE', 'Cumulative FCFE'), R.cf[0], cum, { noTotal: true }));
+      sections.push({ group: 'post', title: L('4. 주주 현금흐름 (FCFE)', '4. Equity cash flow (FCFE)'), rows: cf });
+      // ── 5. 조달·부채 ──
+      const fin = [
+        row(L('CAPEX 지출 · IT 장비', 'Capex · IT equipment'), d.itCapexEok, () => null, { indent: 1 }),
+        row(L('CAPEX 지출 · 시설', 'Capex · facility'), d.facilityEok, () => null, { indent: 1 }),
+        row(L('총 CAPEX', 'Total capex'), R.capex, () => null, { bold: true }),
+        row(L(`PF 차입 (${nf1.format(100 - P.eq)}%)`, `PF debt drawn (${nf1.format(100 - P.eq)}%)`), R.D0, () => null, { indent: 1 }),
+        row(L(`자기자본 (${nf1.format(P.eq)}%)`, `Equity (${nf1.format(P.eq)}%)`), R.E, () => null, { indent: 1 }),
+        row(L('PF 부채 잔액 (기말)', 'PF debt balance (year-end)'), R.D0, i => R.rows[i].bal, { noTotal: true }),
+        row('DSCR', null, i => R.rows[i].dscr, { ratio: true, noTotal: true })
+      ];
+      sections.push({ group: 'post', title: L('5. 조달 · 부채', '5. Funding & debt'), rows: fin });
+
+      const activeTypes = d.types.filter(td => td.ok && td.n > 0);
+      const cfgLine = activeTypes.map(td => `${gpuLabel(td.type, td.key)} ${nf.format(td.n)}${gpuUnitLabel(td.type)}(${nf.format(td.gpus)} GPU)`).join(' + ') || '-';
+      const repayName = ({ equal: L('원금균등', 'Equal'), balloon: L('만기일시', 'Balloon'), sweep: L('현금스윕', 'Sweep') })[P.repay] || P.repay;
+      const vehName = ({ corp: L('일반법인', 'Corporate'), flow: L('PFV·리츠', 'PFV / REIT') })[P.veh] || P.veh;
+      const pcf = v => (v == null || !isFinite(v) ? '-' : `${nf2.format(v * 100)}%`);
+      const now = new Date();
+      const ymd = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+      const assumptions = [
+        [L('구성', 'Configuration'), cfgLine],
+        [L('운영 방식', 'Operating model'), neo ? t('opModeNeo') : t('opModeCsp')],
+        neo ? [L('판매단가 · 할인 · 판매수수료', 'Price · discount · commission'), `${activeTypes.map(td => `${gpuShortLabel(td.type, td.key)} $${nfEn(2).format(td.priceUsd)}`).join(' · ')}/GPU·h · ${L('평균 할인', 'blended discount')} ${nf1.format(neoDiscount() * 100)}% (${t('labelNeoOD')} ${nf.format(neoMixOdPct())}% × ${nf1.format(Number(state.neoDiscODPct) || 0)}% : 3Y ${nf.format(100 - neoMixOdPct())}% × ${nf1.format(Number(state.neoDisc3YPct) || 0)}%) · ${t('labelNeoMargin')} ${nf1.format(d.neoMarginPct)}% → ${L('순단가', 'net')} ${activeTypes.map(td => `$${nfEn(2).format(td.netUsd)}`).join(' / ')}/GPU·h`]
+            : [L('계약 포트폴리오', 'Contract mix'), `${t('labelMix3Y')} ${state.mix3Y}% / ${t('labelMix1Y')} ${state.mix1Y}% / ${t('labelMixOD')} ${state.mixOD}% / ${t('labelMixIdle')} ${state.mixIdle}%`],
+        [L('가동률', 'Utilization'), neo ? `${nf1.format(d.neoUtilPct)}%` : `${nf1.format(state.utilY1)} / ${nf1.format(state.utilY2)} / ${nf1.format(state.utilY3)}%`],
+        [L('환율', 'FX'), `${nf.format(state.fxKrwUsd)} ${L('원/USD', 'KRW/USD')}`],
+        [L('누적 감가상각률', 'Cumulative depreciation'), `${nf1.format(state.depY1)} / ${nf1.format(state.depY2)} / ${nf1.format(state.depY3)}%`],
+        [L('조달 구조', 'Funding'), `${L('자기자본', 'Equity')} ${nf1.format(P.eq)}% · PF ${L('금리', 'rate')} ${nf1.format(P.ir)}% · ${repayName} · ${vehName}`]
+      ];
+      const kpis = [
+        ['Equity IRR', pcf(R.irr)], [L('MIRR (재투자 3%)', 'MIRR (3% reinvest)'), pcf(R.mirr)],
+        ['NPV @ 12%', `${nf2.format(conv(R.npv))} ${L('억원', 'USD M')}`], ['MoIC', R.moic == null ? '-' : `${nf2.format(R.moic)}${L('배', 'x')}`],
+        [L('최소 DSCR', 'Min. DSCR'), R.minDscr == null ? '-' : nf2.format(R.minDscr)], [L('3년 누적 FCFE', '3-yr cumulative FCFE'), `${nf2.format(conv(R.cumFcfe))} ${L('억원', 'USD M')}`]
+      ];
+      return {
+        en, ymd, sections, assumptions, kpis,
+        title: L('AI Data Center GPU 임대 · 항목별 현금흐름표', 'AI Data Center GPU Leasing · Detailed Cash Flow Statement'),
+        sub: `${cfgLine} · ${neo ? t('opModeNeo') : t('opModeCsp')}`,
+        unit: L('단위: 억원 (VAT 별도)', `Unit: USD million (FX ${nf.format(state.fxKrwUsd)} KRW/USD, VAT excluded)`),
+        cols: [L('구분', 'Item'), L('0년차', 'Year 0'), ...yrs.map(i => L(`${i + 1}년차`, `Year ${i + 1}`)), L('누계', 'Total')],
+        notes: [
+          L('매출·운영비·감가상각은 시뮬레이터 입력값을, 이자·법인세·원금상환은 재무구조(자기자본 비율·PF 금리·상환방식·사업기구) 설정을 그대로 따릅니다.', 'Revenue, operating cost and depreciation follow the simulator inputs; interest, tax and principal follow the financing settings (equity share, PF rate, repayment, vehicle).'),
+          L('FCFE = EBITDA − PF 이자 − 법인세 − PF 원금상환 (+ 3년차 잔존가액·임차 보증금 회수). 0년차는 자기자본과 임차 보증금 납입액입니다.', 'FCFE = EBITDA − PF interest − corporate tax − PF principal (+ residual value and lease deposit returned in Year 3). Year 0 is equity plus the lease deposit paid.'),
+          L('감가상각은 비현금 비용이라 손익에만 반영되고 현금흐름에서는 차감하지 않습니다. DSCR = (EBITDA − 법인세) ÷ (이자 + 원금상환).', 'Depreciation is non-cash: it reduces profit but not cash flow. DSCR = (EBITDA − tax) ÷ (interest + principal).')
+        ]
+      };
+    }
+    // ---- PDF: 기존 보고서 엔진(양식·글꼴·꼬리말)을 그대로 사용 ----
+    function buildCashflowReportModel() {
+      const cf = buildCashflowData();
+      if (!cf) return null;
+      const W = RPT.W;
+      const fmtV = (v, r) => (v == null ? '' : r.ratio ? nf2.format(v) : (Math.abs(v) < 0.005 ? '–' : nf2.format(v)));
+      const cell = (v, r) => (v == null ? '' : (!r.ratio && v < -0.005 ? { t: fmtV(v, r), color: RPT.RED, b: r.bold } : (r.bold ? { t: fmtV(v, r), b: true } : fmtV(v, r))));
+      const nCol = cf.cols.length - 1;
+      const cw = Math.floor((W - 1900) / nCol);   // 숫자 열을 넓혀 '1,984.35' 같은 값이 줄바꿈되지 않게
+      const cols = [W - cw * nCol, ...Array.from({ length: nCol }, () => cw)];
+      const blocks = [{ type: 'title', lines: [cf.en ? 'AI Data Center GPU Leasing' : 'AI Data Center GPU 임대', cf.en ? 'Detailed Cash Flow Statement' : '항목별 현금흐름표'], sub: cf.sub }];
+      const lab = (k, v) => [k, v];
+      const pairs = [];
+      cf.kpis.forEach(k => pairs.push(lab(k[0], { t: k[1], b: true })));
+      blocks.push({ type: 'sec', group: 'app', title: cf.en ? 'Summary' : '요약', body: [
+        { type: 'table', cols: [1500, 2100, 1500, W - 5100], align: ['left', 'left', 'left', 'left'],
+          rows: Array.from({ length: Math.ceil(pairs.length / 2) }, (_, i) => { const a = pairs[i * 2], b = pairs[i * 2 + 1] || ['', '']; return { cells: [a[0], a[1], b[0], b[1]], cellOpts: [{ label: true }, {}, { label: true }, {}] }; }) },
+        { type: 'table', cols: [1900, W - 1900], align: ['left', 'left'], rows: cf.assumptions.map(a => ({ cells: [a[0], a[1]], cellOpts: [{ label: true }] })) },
+        { type: 'note', text: cf.unit }
+      ] });
+      cf.sections.forEach(sec => {
+        blocks.push({ type: 'sec', group: sec.group, title: sec.title, body: [{
+          type: 'table', cols, align: ['left', ...Array.from({ length: nCol }, () => 'center')],
+          rows: [{ head: true, cells: cf.cols }, ...sec.rows.map(r => ({ bold: r.bold, cells: [(r.indent ? '   ' : '') + r.label, ...r.vals.map(v => cell(v, r)), r.total == null ? '' : cell(r.total, r)], cellOpts: [{ label: true }] }))]
+        }] });
+      });
+      blocks.push({ type: 'sec', group: 'app', title: cf.en ? 'Notes' : '유의사항', body: cf.notes.map(text => ({ type: 'note', text })) });
+      return rptCleanDash({ blocks, ymd: cf.ymd, header: `${cf.en ? 'Rev. Date: ' : '전략사업실 Rev. Date: '}${cf.ymd}`, title: cf.title });
+    }
+    // ---- Excel(.xlsx): 숫자는 실제 숫자 셀로 기록 (서식만 지정) ----
+    function buildCashflowXlsx() {
+      const cf = buildCashflowData();
+      if (!cf) return null;
+      const colName = i => String.fromCharCode(65 + i);
+      const sCell = (ref, text, st) => `<c r="${ref}" t="inlineStr"${st ? ` s="${st}"` : ''}><is><t xml:space="preserve">${xEsc(text)}</t></is></c>`;
+      const nCell = (ref, v, st) => (v == null || !isFinite(v) ? `<c r="${ref}" s="${st}"/>` : `<c r="${ref}" s="${st}"><v>${Math.round(v * 1e6) / 1e6}</v></c>`);
+      const nC = cf.cols.length;
+      const rows = []; let r = 0;
+      const push = (cells, ht) => { r++; rows.push(`<row r="${r}"${ht ? ` ht="${ht}" customHeight="1"` : ''}>${cells(r).join('')}</row>`); };
+      push(n => [sCell(`A${n}`, cf.title, 1)], 24);
+      push(n => [sCell(`A${n}`, cf.sub, 9)]);
+      push(n => [sCell(`A${n}`, `${cf.unit} · ${cf.en ? 'Rev. Date' : '작성일'} ${cf.ymd}`, 9)]);
+      push(() => []);
+      const merges = [`A1:${colName(nC - 1)}1`, `A2:${colName(nC - 1)}2`, `A3:${colName(nC - 1)}3`];
+      cf.sections.forEach(sec => {
+        push(n => [sCell(`A${n}`, sec.title, 7), ...Array.from({ length: nC - 1 }, (_, i) => `<c r="${colName(i + 1)}${n}" s="7"/>`)]);
+        push(n => cf.cols.map((c, i) => sCell(`${colName(i)}${n}`, c, 2)));
+        sec.rows.forEach(rw => {
+          const ns = rw.ratio ? 8 : (rw.bold ? 6 : (rw.info ? 11 : 5));
+          push(n => [sCell(`A${n}`, rw.label, rw.bold ? 4 : (rw.indent ? 10 : 3)), ...rw.vals.map((v, i) => nCell(`${colName(i + 1)}${n}`, v, ns)), nCell(`${colName(nC - 1)}${n}`, rw.total, ns)]);
+        });
+        push(() => []);
+      });
+      cf.notes.forEach(text => push(n => [sCell(`A${n}`, `※ ${text}`, 9)]));
+      const sheet1 = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="16.5"/><cols><col min="1" max="1" width="${cf.en ? 52 : 46}" customWidth="1"/><col min="2" max="${nC}" width="14" customWidth="1"/></cols><sheetData>${rows.join('')}</sheetData><mergeCells count="${merges.length}">${merges.map(m => `<mergeCell ref="${m}"/>`).join('')}</mergeCells><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+      // 시트 2: 요약 지표 · 가정
+      const r2 = []; let k = 0;
+      const p2 = cells => { k++; r2.push(`<row r="${k}">${cells(k).join('')}</row>`); };
+      p2(n => [sCell(`A${n}`, cf.en ? 'Key metrics' : '주요 지표', 7), `<c r="B${n}" s="7"/>`]);
+      cf.kpis.forEach(a => p2(n => [sCell(`A${n}`, a[0], 3), sCell(`B${n}`, a[1], 4)]));
+      p2(() => []);
+      p2(n => [sCell(`A${n}`, cf.en ? 'Assumptions' : '주요 가정', 7), `<c r="B${n}" s="7"/>`]);
+      cf.assumptions.forEach(a => p2(n => [sCell(`A${n}`, a[0], 3), sCell(`B${n}`, a[1], 3)]));
+      const sheet2 = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="16.5"/><cols><col min="1" max="1" width="30" customWidth="1"/><col min="2" max="2" width="110" customWidth="1"/></cols><sheetData>${r2.join('')}</sheetData></worksheet>`;
+      const font = (b, sz, color) => `<font>${b ? '<b/>' : ''}<sz val="${sz}"/><color rgb="FF${color}"/><name val="Malgun Gothic"/><family val="2"/></font>`;
+      const fill = c => `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`;
+      const NUM = 'numFmtId="164" applyNumberFormat="1"';
+      const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`
+        + `<numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.00;[Red]-#,##0.00;&quot;-&quot;"/><numFmt numFmtId="165" formatCode="0.00&quot;x&quot;"/></numFmts>`
+        + `<fonts count="5">${font(0, 10, '111111')}${font(1, 10, '111111')}${font(1, 14, '111111')}${font(0, 9, '7F7F7F')}${font(0, 10, '7F7F7F')}</fonts>`
+        + `<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fill('E4E4E4')}${fill('F2F2F2')}</fills>`
+        + `<borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FFBFBFBF"/></bottom><diagonal/></border><border><left/><right/><top style="thin"><color rgb="FF7F7F7F"/></top><bottom style="thin"><color rgb="FF7F7F7F"/></bottom><diagonal/></border></borders>`
+        + `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>`
+        + `<cellXfs count="12">`
+        + `<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>`                                                                                   // 0 기본
+        + `<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="center"/></xf>`                                    // 1 제목
+        + `<xf numFmtId="0" fontId="1" fillId="2" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>`   // 2 표 머리
+        + `<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"><alignment vertical="center" wrapText="1"/></xf>`                      // 3 항목
+        + `<xf numFmtId="0" fontId="1" fillId="0" borderId="2" xfId="0" applyFont="1" applyBorder="1"><alignment vertical="center" wrapText="1"/></xf>`         // 4 항목(굵게)
+        + `<xf ${NUM} fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/>`                                                                           // 5 숫자
+        + `<xf ${NUM} fontId="1" fillId="0" borderId="2" xfId="0" applyFont="1" applyBorder="1"/>`                                                             // 6 숫자(굵게)
+        + `<xf numFmtId="0" fontId="1" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1"><alignment vertical="center"/></xf>`                       // 7 섹션 제목
+        + `<xf numFmtId="165" applyNumberFormat="1" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/>`                                             // 8 배수
+        + `<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="center"/></xf>`                                     // 9 주석
+        + `<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"><alignment vertical="center" indent="1" wrapText="1"/></xf>`           // 10 항목(들여쓰기)
+        + `<xf ${NUM} fontId="4" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1"/>`                                                             // 11 참고 숫자
+        + `</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+      const n1 = cf.en ? 'Cash Flow' : '현금흐름표', n2 = cf.en ? 'Assumptions' : '지표·가정';
+      const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+      return zipStore([
+        { name: '[Content_Types].xml', data: `${X}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>` },
+        { name: '_rels/.rels', data: `${X}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+        { name: 'xl/workbook.xml', data: `${X}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${xEsc(n1)}" sheetId="1" r:id="rId1"/><sheet name="${xEsc(n2)}" sheetId="2" r:id="rId2"/></sheets></workbook>` },
+        { name: 'xl/_rels/workbook.xml.rels', data: `${X}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+        { name: 'xl/styles.xml', data: styles },
+        { name: 'xl/worksheets/sheet1.xml', data: sheet1 },
+        { name: 'xl/worksheets/sheet2.xml', data: sheet2 }
+      ], 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    }
+    function exportCashflowXlsx() {
+      const blob = buildCashflowXlsx();
+      if (blob) downloadBlob(blob, `aidc_cashflow_${state.lang}_${new Date().toISOString().slice(0, 10)}.xlsx`);
+    }
+    async function exportCashflowPdf() {
+      try {
+        const model = buildCashflowReportModel();
+        if (!model) return;
+        const blob = await buildReportPdf(model);
+        downloadBlob(blob, `aidc_cashflow_${state.lang}_${new Date().toISOString().slice(0, 10)}.pdf`);
+      } catch (e) {
+        alert(state.lang === 'en' ? 'Could not load the report fonts (assets/fonts/report). Open the page from the web server and try again.' : '보고서 글꼴(assets/fonts/report)을 불러오지 못해 PDF를 만들 수 없습니다. 웹 서버에서 페이지를 열어 다시 시도해 주세요.');
       }
     }
 
@@ -8114,6 +8364,8 @@
       if (event.target.closest('[data-reset-selected]')) { resetSelectedSystemDefaults(); return; }
       if (event.target.closest('[data-export-docx]')) exportWordReport();
       if (event.target.closest('[data-export-pdf]')) exportPdfReport();
+      if (event.target.closest('[data-export-cf-xlsx]')) exportCashflowXlsx();
+      if (event.target.closest('[data-export-cf-pdf]')) exportCashflowPdf();
     });
     // 카드 선택은 mousedown 시점에 처리 — 포커스된 입력의 change → 재렌더가 click 전에 일어나도 선택이 유실되지 않음
     let cardPickAt = 0;
@@ -9159,7 +9411,7 @@ const PODFIN = (function () {
     return `
       <div class="fin-kpis remote"><div class="sg-inner" id="pfinKpis${id}"></div><button type="button" class="sg-toggle" aria-label="${L('접기/펴기', 'Collapse/expand')}" title="${L('접기/펴기', 'Collapse/expand')}"></button></div>
       <section class="sec fin-title">
-        ${secHead(L('재무구조 · 주주수익률 (레버리지 반영)', 'Financing & equity returns (levered)') + (typeof infoIcon === 'function' ? infoIcon(t('tipFinance'), L('재무구조 · 주주수익률', 'Financing & equity returns'), true) : ''), { tri: false })}
+        ${secHead(L('재무구조 · 주주수익률 (레버리지 반영)', 'Financing & equity returns (levered)') + (typeof infoIcon === 'function' ? infoIcon(t('tipFinance'), L('재무구조 · 주주수익률', 'Financing & equity returns'), true) : ''), { tri: false, tools: `<button type="button" class="lnk muted" data-export-cf-xlsx>${L('현금흐름표 Excel', 'Cash flow Excel')} ↓</button><button type="button" class="lnk muted" data-export-cf-pdf>${L('현금흐름표 PDF', 'Cash flow PDF')} ↓</button>` })}
         <div class="sec-desc">${L('좌측 입력값으로 산출된 CAPEX·매출·운영비·감가상각에 조달구조와 법인세를 얹어 계산된 주주 관점 수익률. SU 수·환율·단가·가동률을 바꾸면 즉시 반영됩니다.', 'Shareholder returns computed by applying the funding structure and corporate tax to the capex, revenue, operating cost and depreciation produced by the inputs at left. Updates instantly with SU count, FX, rates and utilization.')}</div>
         <div class="chips"><span id="pfinChips${id}" style="display:contents"></span><span id="pfinFlags${id}" style="display:contents"></span></div>
         <div class="fin-assume" id="pfinAssume${id}"></div>
