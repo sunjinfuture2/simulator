@@ -723,8 +723,11 @@
     .sys-grid .sys-card .su-big.card-price .u { font-size: 44px; font-weight: 400; line-height: 55px; letter-spacing: 0; }
     .sys-grid .sys-card .su-big.card-price .u::after { bottom: 0.235em; left: 2px; right: 2px; }
     .sys-grid .sys-card .su-big.card-price .unit { font-size: 14px; font-weight: 600; color: var(--g60); margin-left: 1px; }
-    .card-buy { margin-top: 83px; }
-    .card-buy-h { font-size: 13px; font-weight: 400; color: var(--ga0); line-height: 16px; padding-bottom: 2px; border-bottom: 1px solid #d3d3d3; }
+    .card-buy { margin-top: 29px; }
+    .card-price-blk + .card-buy { margin-top: 83px; }
+    .card-buy-h { font-size: 14px; font-weight: 600; color: var(--g60); line-height: 16px; padding-bottom: 4px; border-bottom: 1px solid var(--g77); }
+    .card-buy-h.card-buy-h2 { margin-top: 26px; }
+    .card-buy .fac-big { margin-top: 8px; margin-left: -3px; }
     .card-buy-basis { margin-top: 10px; font-size: 12px; font-weight: 400; color: var(--g77); line-height: 17px; white-space: normal; word-break: keep-all; }
     .card-buy-row { display: flex; align-items: center; margin-top: 17px; font-size: 16px; font-weight: 700; color: #4f4f4f; line-height: 20px; white-space: nowrap; }
     .card-buy-row .lead { flex: 1 1 auto; height: 3px; margin: 0 11px 0 12px; background-image: radial-gradient(circle, #9a9a9a 1.1px, transparent 1.4px); background-size: 6px 3px; background-repeat: repeat-x; background-position: 0 center; }
@@ -1483,6 +1486,12 @@
       cardRowEquip: { ko: 'GPU당 적용 단가', en: 'Applied price per GPU' },
       cardRowCdu: { ko: 'CDU (공용 {n}대 N+1 · SU당 배분)', en: 'CDU ({n} shared, N+1 · per-SU share)' },
       cardRowTotal: { ko: 'SU당 장비 구매비', en: 'Equipment per SU' },
+      cardRowInteg: { ko: '초기 설치·통합비 (1회)', en: 'Initial install & integration (one-off)' },
+      cardRowIntegX: { ko: '40M/M × 월 2,000만원 + 예비비 2억', en: '40 man-months × KRW 20M + KRW 0.2B contingency' },
+      cardIntegBasis: { ko: '프로젝트 전체 고정(SU 수와 무관) · IT 장비 CAPEX에 1회 계상 · 사이드바 「SW 초기 설치·통합비」에서 조정', en: 'Fixed per project (independent of SU count) · booked once in IT equipment capex · edit under "SW initial install & integration" in the sidebar' },
+      cardItcTotal: { ko: '총 IT 장비 CAPEX', en: 'Total IT equipment capex' },
+      cardItcFormula: { ko: '= 장비 구매비 {e} + 초기 설치·통합비 {i}', en: '= equipment {e} + initial integration {i}' },
+      cardItcFormulaCdu: { ko: ' + CDU {c}', en: ' + CDU {c}' },
       cardCountLab: { ko: '서버 구성', en: 'Server config' },
       tipCduShare: { ko: 'CDU 구매비는 부지 공용(N+1)으로 계상하고, 카드에는 전체 CDU 구매비 ÷ 전체 SU 수로 나눈 SU당 배분액을 표시합니다. 산식·대수·단가는 아래 도입 구성 상세 참조.', en: 'CDU purchase is costed at site level (N+1); the card shows total CDU cost ÷ total SUs. See the deployment detail below for the formula, count and unit price.' },
       labelSwInitial: { ko: 'SW 초기 설치·통합비 (1회)', en: 'SW initial install & integration (one-off)' },
@@ -3954,17 +3963,36 @@
             </div>
             <input type="range" class="track" min="0" max="${sliderMax}" step="1" value="${Math.min(n, sliderMax)}" data-gpu-count="${key}" aria-label="${escAttr(gpuLabel(g, key))} slider" ${ok ? '' : 'disabled'} />
             <div class="card-max"><span class="max ${overNow ? 'text-danger' : ''}" data-gpu-chip="${key}">${maxNote}</span></div>
-            <div class="card-price-blk">
-              <div class="card-lab">${t('cardPriceLab')}${infoIcon(neo ? t('tipNetRate') : t('tipMixRate'), t('cardPriceLab'), true)}</div>
+            ${neo ? '' : `<div class="card-price-blk">
+              <div class="card-lab">${t('cardPriceLab')}${infoIcon(t('tipMixRate'), t('cardPriceLab'), true)}</div>
               <div class="su-big card-price">${priceInput}<span class="unit">$/GPU/h</span></div>
-            </div>
+            </div>`}
             <div class="card-buy">
-              <div class="card-buy-h">${t('cardRowTotal')}</div>
+              <div class="card-buy-h">1) ${t('cardRowTotal')}</div>
               <div class="card-buy-row"><span class="lab">${t('cardRowEquipX', { g: nf.format(Number(g.gpusPerUnit) || 0) })}</span><span class="lead"></span><b data-gpu-capex-total="${key}">${usdWithKrw(perUnit)}</b></div>
               ${key === 'b300' ? `<div class="card-buy-basis ${perUnit > 0 ? '' : 'hidden'}" data-equip-basis="${key}">${t('equipBasisB300')}</div>` : ''}
+              <div class="card-buy-h card-buy-h2">2) ${t('cardRowInteg')}</div>
+              <div class="card-buy-row"><span class="lab">${t('cardRowIntegX')}</span><span class="lead"></span><b data-card-integ>${integCardAmount(data)}</b></div>
+              <div class="card-buy-basis">${t('cardIntegBasis')}</div>
+              <div class="card-buy-h card-buy-h2">${t('cardItcTotal')}</div>
+              <div class="fac-big"><span class="big-num" data-itc-total>${bigNumInner(eokF(data.itCapexEok || 0))}</span></div>
+              <div class="card-buy-basis" data-itc-formula>${itcFormulaText(data)}</div>
             </div>
           </div>
         </article>`;
+    }
+    // 카드 하단: 2) 초기 설치·통합비 금액 · 총 IT 장비 CAPEX 산식 — 총액에서 장비·CDU를 뺀 값이 초기 설치·통합비(GPU 0이면 0)
+    function integOf(data) { return Math.max(0, (Number(data.itCapexEok) || 0) - (Number(data.equipCapexEok) || 0) - (Number(data.cduCapexEok) || 0)); }
+    function integCardAmount(data) { const v = integOf(data); return state.lang === 'en' ? eok(v) : `${nf1.format(v)}억원`; }
+    function itcFormulaText(data) {
+      let s = t('cardItcFormula', { e: eokF(Number(data.equipCapexEok) || 0), i: eokF(integOf(data)) });
+      if ((Number(data.cduCapexEok) || 0) > 0) s += t('cardItcFormulaCdu', { c: eokF(Number(data.cduCapexEok) || 0) });
+      return s;
+    }
+    function refreshCardItc(data) {
+      document.querySelectorAll('[data-card-integ]').forEach(el => { el.textContent = integCardAmount(data); });
+      document.querySelectorAll('[data-itc-total]').forEach(el => { el.innerHTML = bigNumInner(eokF(Number(data.itCapexEok) || 0)); });
+      document.querySelectorAll('[data-itc-formula]').forEach(el => { el.textContent = itcFormulaText(data); });
     }
     function renderGpuSelector(data) {
       const cards = GPU_KEYS.map(key => {
@@ -8222,6 +8250,7 @@
           tot.innerHTML = usdWithKrw(gpuCapexPerUnitUsd(g));
         });
         document.querySelectorAll(`[data-equip-basis="${key}"]`).forEach(el => { el.classList.toggle('hidden', !(gpuCapexPerUnitUsd(g) > 0)); });
+        refreshCardItc(data);
         const share = cduShareUsd(data);
         document.querySelectorAll('[data-card-cdu-n]').forEach(el => { el.textContent = nf.format(data.cduUnits || 0); });
         document.querySelectorAll(`[data-card-cdu="${key}"]`).forEach(el => { el.textContent = share > 0 ? usdM(share) : '—'; });
@@ -8559,7 +8588,7 @@
         if (EOK_KIND[inputId] && state.lang === 'en') v = v * 1e6 * fx() / EOK;
         if (def) v = Math.max(def.min, Math.min(def.max, v));
         state[inputId] = v;
-        if (inputId === 'initIntegrationEok') document.querySelectorAll('[data-integ-val]').forEach(el => { el.textContent = eokF(Math.max(0, v)); });
+        if (inputId === 'initIntegrationEok') { document.querySelectorAll('[data-integ-val]').forEach(el => { el.textContent = eokF(Math.max(0, v)); }); refreshCardItc(getActiveData()); }
         syncOpexLive();
         refreshLiveMetrics();
         return;
