@@ -6765,10 +6765,35 @@
             frow(L('세후 순이익', 'Net income'), x => x.ni, { bold: true }),
             frow(L('PF 원금상환', 'PF principal repayment'), x => x.P),
             frow(L('주주 현금흐름(FCFE)', 'Free cash flow to equity'), x => x.fcfe, { bold: true, zero: -RInv }),
-            { cells: [L('부채잔액 / DSCR', 'Debt balance / DSCR'), `${eok(R.D0)} / -`, ...R.rows.map(x => `${eok(x.bal)} / ${x.dscr == null ? '-' : x.dscr.toFixed(2)}`), '-'] }
+            { cells: [L('부채잔액 / DSCR', 'Debt balance / DSCR'), `${eok(R.D0)} / -`, ...R.rows.map(x => `${eok(Math.abs(x.bal) < 1e-9 ? 0 : x.bal)} / ${x.dscr == null ? '-' : x.dscr.toFixed(2)}`), '-'] }
           ], { align: ctr(6) }),
           note(L('0년차 = 투자 실행 시점(자기자본 납입·PF 인출' + ((R.deposit || 0) > 0 ? '·임차 보증금 ' + eok(R.deposit) + ' 납입' : '') + '). FCFE = EBITDA − PF 이자 − 법인세 − 원금상환, 3년차에는 감가상각 잔존가액 회수분 ' + eok(R.resid) + ((R.deposit || 0) > 0 ? '과 보증금 회수 ' + eok(R.deposit) : '') + ' 포함.', 'Yr 0 = investment date (equity paid in, PF drawn). FCFE = EBITDA − PF interest − tax − principal; Yr 3 adds ' + eok(R.resid) + ' recovered as undepreciated residual.')),
           note(L('지표 정의: Equity IRR = 자기자본 대비 3년 FCFE의 내부수익률 · MIRR = 재투자 3% 가정 · NPV@12% = 12% 할인 FCFE − 자기자본 · MoIC = 회수 현금 합계 ÷ 자기자본 · 최소 DSCR = (EBITDA − 법인세) ÷ 연간 원리금의 3개년 최저값 (PF 요건 1.20 이상)', 'Definitions: Equity IRR = IRR of 3-yr FCFE vs equity · MIRR = reinvestment at 3% · NPV@12% = FCFE discounted at 12% less equity · MoIC = cash returned ÷ equity · Min DSCR = lowest annual (EBITDA − tax) ÷ debt service (covenant ≥ 1.20)'))
+        );
+      }
+      // [post] rev104: 연차별 재무상태표(BS)
+      if (R) {
+        const bsd = buildBalanceSheet(d, R);
+        const nB = R.rows.length + 1;
+        const cb = Math.floor((W - 2400) / nB);
+        const colsB = [W - cb * nB, ...Array.from({ length: nB }, () => cb)];
+        const brow = (lab, arr, opt = {}) => ({ bold: opt.bold, cells: [lab, ...arr.map(v => (opt.bold ? { t: eok(v), b: true, color: opt.total ? RPT.OR : undefined } : eok(v)))] });
+        sec('post', L('연차별 재무상태표 (기말)', 'Balance sheet (year-end)'),
+          table(colsB, [
+            head([L('구분', 'Item'), L('0년차', 'Yr 0'), ...R.rows.map(x => (en ? `Yr ${x.y}` : `${x.y}년차`))]),
+            brow(L('현금 및 현금성자산', 'Cash and cash equivalents'), bsd.cash),
+            brow(L('유형자산 (취득가 − 감가상각누계액)', 'PP&E (cost − accumulated depreciation)'), bsd.ppe),
+            ...((R.deposit || 0) > 0 ? [brow(L('임차 보증금', 'Lease deposit'), bsd.deposit)] : []),
+            brow(L('자산 총계', 'Total assets'), bsd.assets, { bold: true, total: true }),
+            brow(L('PF 차입금 (부채 총계)', 'PF debt (total liabilities)'), bsd.debt),
+            brow(L('납입자본', 'Paid-in capital'), bsd.paidIn),
+            brow(L('이익잉여금 (세후 순이익 누계)', 'Retained earnings (cumulative net income)'), bsd.retained),
+            brow(L('자본 총계', 'Total equity'), bsd.equity, { bold: true }),
+            brow(L('부채와 자본 총계', 'Total liabilities and equity'), bsd.total, { bold: true, total: true }),
+            { cells: [L('부채비율 (부채 ÷ 자본)', 'Debt-to-equity'), ...bsd.lev.map(v => (v == null ? '-' : `${nf.format(Math.round(v * 100))}%`))] }
+          ], { align: ctr(nB + 1) }),
+          note(L('각 연차 말 기준이며 배당 없이 현금을 사내에 유보한다고 가정합니다. 현금 = 영업 현금흐름(EBITDA − PF 이자 − 법인세 − 원금상환) 누계, 납입자본 = 자기자본' + ((R.deposit || 0) > 0 ? ' + 임차 보증금 재원' : '') + '. 3년차 말 유형자산 장부가 ' + eok(bsd.ppe[bsd.ppe.length - 1]) + ((R.deposit || 0) > 0 ? '과 임차 보증금' : '') + '은 자산으로 남아 있으며, 주주 현금흐름(FCFE)에서는 3년차에 회수하는 것으로 봅니다.',
+                 'As of each year-end, assuming cash is retained with no dividends. Cash = cumulative operating cash flow (EBITDA − PF interest − tax − principal); paid-in capital = equity' + ((R.deposit || 0) > 0 ? ' + lease-deposit funding' : '') + '. The Year-3 PP&E book value of ' + eok(bsd.ppe[bsd.ppe.length - 1]) + ((R.deposit || 0) > 0 ? ' and the lease deposit' : '') + ' remain as assets, while FCFE treats them as recovered in Year 3.'))
         );
       }
       // [post] 타사위탁 판매수수료율 민감도
@@ -7426,6 +7451,32 @@
     // rev102: 항목별 상세 현금흐름표 (0년차 ~ 3년차 · 누계) — Excel / PDF 내보내기
     //   매출 → 운영비(항목별) → 손익 → 주주 현금흐름(FCFE) → 조달·부채. 수치는 화면의 재무구조 모델(PODFIN)과 동일
     // ═════════════════════════════════════════════════════════════════════
+    // rev104: 연차별 재무상태표(기말, 억원) — 인덱스 0 = 0년차(투자 실행 시점), 1..n = 각 연차 말
+    //   현금 = 영업 현금흐름 누계(EBITDA − 이자 − 법인세 − 원금상환), 배당 없이 사내 유보 가정
+    //   유형자산 = 취득가 − 감가상각누계액, 임차 보증금은 회수 전 자산, 자본 = 납입자본(자기자본 + 보증금 재원) + 이익잉여금
+    //   항등식: 자산 총계 = 부채 총계 + 자본 총계 (세후 순이익 = EBITDA − 감가상각 − 이자 − 법인세 이므로 항상 성립)
+    function buildBalanceSheet(d, R) {
+      const n = R.rows.length;
+      const itShare = d.totalCapexEok > 0 ? d.itCapexEok / d.totalCapexEok : 0;
+      const itCost = R.capex * itShare, facCost = R.capex - itCost;
+      const bs = { cash: [0], itCost: [itCost], itAcc: [0], facCost: [facCost], facAcc: [0], ppe: [R.capex], deposit: [R.deposit], assets: [], debt: [R.D0], liab: [], paidIn: [R.E + R.deposit], retained: [0], equity: [], total: [], lev: [] };
+      let cash = 0, acc = 0, re = 0;
+      R.rows.forEach(x => {
+        cash += x.EB - x.I - x.tax - x.P; acc += x.dep; re += x.ni;
+        bs.cash.push(cash); bs.itCost.push(itCost); bs.itAcc.push(-acc * itShare); bs.facCost.push(facCost); bs.facAcc.push(-acc * (1 - itShare));
+        bs.ppe.push(R.capex - acc); bs.deposit.push(R.deposit); bs.debt.push(x.bal); bs.paidIn.push(R.E + R.deposit); bs.retained.push(re);
+      });
+      for (let i = 0; i <= n; i++) {
+        bs.assets.push(bs.cash[i] + bs.ppe[i] + bs.deposit[i]);
+        bs.liab.push(bs.debt[i]);
+        bs.equity.push(bs.paidIn[i] + bs.retained[i]);
+        bs.total.push(bs.liab[i] + bs.equity[i]);
+        bs.lev.push(bs.equity[i] > 0 ? bs.liab[i] / bs.equity[i] : null);
+      }
+      // 부동소수 잔차(-0, 1e-13 등)는 0으로 정리 — '-0억' 표기 방지
+      Object.keys(bs).forEach(k => { bs[k] = bs[k].map(v => (v != null && Math.abs(v) < 1e-9 ? 0 : v)); });
+      return bs;
+    }
     function buildCashflowData() {
       const en = state.lang === 'en';
       const L = (ko, e) => (en ? e : ko);
@@ -7524,6 +7575,26 @@
         row('DSCR', null, i => R.rows[i].dscr, { ratio: true, noTotal: true })
       ];
       sections.push({ group: 'post', title: L('5. 조달 · 부채', '5. Funding & debt'), rows: fin });
+      // ── 6. 재무상태표 (기말) ──
+      const bsd = buildBalanceSheet(d, R);
+      const bsRow = (label, arr, o = {}) => row(label, arr[0], i => arr[i + 1], { noTotal: true, ...o });
+      const bsRows = [
+        bsRow(L('현금 및 현금성자산', 'Cash and cash equivalents'), bsd.cash, { indent: 1 }),
+        bsRow(L('유형자산 · IT 장비 (취득가)', 'PP&E · IT equipment (cost)'), bsd.itCost, { indent: 1 }),
+        bsRow(L('(−) 감가상각누계액 · IT 장비', '(−) Accumulated depreciation · IT'), bsd.itAcc, { indent: 1 }),
+        bsRow(L('유형자산 · 시설 (취득가)', 'PP&E · facility (cost)'), bsd.facCost, { indent: 1 }),
+        bsRow(L('(−) 감가상각누계액 · 시설', '(−) Accumulated depreciation · facility'), bsd.facAcc, { indent: 1 }),
+        bsRow(L('임차 보증금', 'Lease deposit'), bsd.deposit, { indent: 1 }),
+        bsRow(L('자산 총계', 'Total assets'), bsd.assets, { bold: true }),
+        bsRow(L('PF 차입금', 'PF debt'), bsd.debt, { indent: 1 }),
+        bsRow(L('부채 총계', 'Total liabilities'), bsd.liab, { bold: true }),
+        bsRow(L('납입자본 (자기자본 + 보증금 재원)', 'Paid-in capital (equity + deposit funding)'), bsd.paidIn, { indent: 1 }),
+        bsRow(L('이익잉여금 (세후 순이익 누계)', 'Retained earnings (cumulative net income)'), bsd.retained, { indent: 1 }),
+        bsRow(L('자본 총계', 'Total equity'), bsd.equity, { bold: true }),
+        bsRow(L('부채와 자본 총계', 'Total liabilities and equity'), bsd.total, { bold: true }),
+        bsRow(L('부채비율 (부채 ÷ 자본, 배)', 'Debt-to-equity (x)'), bsd.lev, { ratio: true })
+      ].filter(r => r.bold || r.ratio || r.vals.some(v => v != null && Math.abs(v) > 1e-9));
+      sections.push({ group: 'cmp', title: L('6. 재무상태표 (기말)', '6. Balance sheet (year-end)'), rows: bsRows });
 
       const activeTypes = d.types.filter(td => td.ok && td.n > 0);
       const cfgLine = activeTypes.map(td => `${gpuLabel(td.type, td.key)} ${nf.format(td.n)}${gpuUnitLabel(td.type)}(${nf.format(td.gpus)} GPU)`).join(' + ') || '-';
@@ -7549,14 +7620,15 @@
       ];
       return {
         en, ymd, sections, assumptions, kpis,
-        title: L('AI Data Center GPU 임대 · 항목별 현금흐름표', 'AI Data Center GPU Leasing · Detailed Cash Flow Statement'),
+        title: L('AI Data Center GPU 임대 · 항목별 현금흐름표 · 재무상태표', 'AI Data Center GPU Leasing · Detailed Cash Flow Statement & Balance Sheet'),
         sub: `${cfgLine} · ${neo ? t('opModeNeo') : t('opModeCsp')}`,
         unit: L('단위: 억원 (VAT 별도)', `Unit: USD million (FX ${nf.format(state.fxKrwUsd)} KRW/USD, VAT excluded)`),
         cols: [L('구분', 'Item'), L('0년차', 'Year 0'), ...yrs.map(i => L(`${i + 1}년차`, `Year ${i + 1}`)), L('누계', 'Total')],
         notes: [
           L('매출·운영비·감가상각은 시뮬레이터 입력값을, 이자·법인세·원금상환은 재무구조(자기자본 비율·PF 금리·상환방식·사업기구) 설정을 그대로 따릅니다.', 'Revenue, operating cost and depreciation follow the simulator inputs; interest, tax and principal follow the financing settings (equity share, PF rate, repayment, vehicle).'),
           L('FCFE = EBITDA − PF 이자 − 법인세 − PF 원금상환 (+ 3년차 잔존가액·임차 보증금 회수). 0년차는 자기자본과 임차 보증금 납입액입니다.', 'FCFE = EBITDA − PF interest − corporate tax − PF principal (+ residual value and lease deposit returned in Year 3). Year 0 is equity plus the lease deposit paid.'),
-          L('감가상각은 비현금 비용이라 손익에만 반영되고 현금흐름에서는 차감하지 않습니다. DSCR = (EBITDA − 법인세) ÷ (이자 + 원금상환).', 'Depreciation is non-cash: it reduces profit but not cash flow. DSCR = (EBITDA − tax) ÷ (interest + principal).')
+          L('감가상각은 비현금 비용이라 손익에만 반영되고 현금흐름에서는 차감하지 않습니다. DSCR = (EBITDA − 법인세) ÷ (이자 + 원금상환).', 'Depreciation is non-cash: it reduces profit but not cash flow. DSCR = (EBITDA − tax) ÷ (interest + principal).'),
+          L('재무상태표는 각 연차 말 기준이며 배당 없이 현금을 사내에 유보한다고 가정합니다. 3년차 말의 유형자산 장부가(잔존가액)와 임차 보증금은 자산으로 남아 있고, 주주 현금흐름(FCFE)에서는 같은 금액을 3년차에 회수하는 것으로 봅니다. 이월결손금에 대한 이연법인세자산은 계상하지 않습니다.', 'The balance sheet is as of each year-end and assumes cash is retained with no dividends. The Year-3 book value of PP&E (residual value) and the lease deposit remain as assets, while FCFE treats the same amounts as recovered in Year 3. No deferred tax asset is recognised for loss carry-forwards.')
         ]
       };
     }
@@ -7570,7 +7642,7 @@
       const nCol = cf.cols.length - 1;
       const cw = Math.floor((W - 1900) / nCol);   // 숫자 열을 넓혀 '1,984.35' 같은 값이 줄바꿈되지 않게
       const cols = [W - cw * nCol, ...Array.from({ length: nCol }, () => cw)];
-      const blocks = [{ type: 'title', lines: [cf.en ? 'AI Data Center GPU Leasing' : 'AI Data Center GPU 임대', cf.en ? 'Detailed Cash Flow Statement' : '항목별 현금흐름표'], sub: cf.sub }];
+      const blocks = [{ type: 'title', lines: [cf.en ? 'AI Data Center GPU Leasing' : 'AI Data Center GPU 임대', cf.en ? 'Detailed Cash Flow Statement & Balance Sheet' : '항목별 현금흐름표 · 재무상태표'], sub: cf.sub }];
       const lab = (k, v) => [k, v];
       const pairs = [];
       cf.kpis.forEach(k => pairs.push(lab(k[0], { t: k[1], b: true })));
