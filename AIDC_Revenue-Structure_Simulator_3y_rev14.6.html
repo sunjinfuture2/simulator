@@ -98,11 +98,12 @@
 
     /* ---------- 공통: 인포 아이콘 ---------- */
     .ico-i {
-      display: inline-block; vertical-align: middle; width: 18.7px; height: 18.7px; flex: 0 0 auto;
-      color: var(--g77); cursor: help; user-select: none; margin-left: 5px; position: relative; top: -1px;
+      display: inline-block; vertical-align: middle; width: 18px; height: 18px; flex: 0 0 auto;
+      color: var(--g77); cursor: help; user-select: none; margin-left: 5px; position: relative; top: 0;
     }
-    .ico-i svg { display: block; width: 100%; height: 100%; }
-    .ico-i.sm { width: 16.5px; height: 16.5px; color: var(--g60); margin-left: 4.5px; }
+    /* rev101: 원 테두리가 viewBox 가장자리에 닿아 잘리던 문제 — viewBox 여백 + overflow 허용, 크기는 정수 px */
+    .ico-i svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .ico-i.sm { width: 16px; height: 16px; color: var(--g60); margin-left: 5px; }
     .ico-i:hover { color: var(--k100); }
 
     /* ---------- 공통: 검정 박스 배지 / 라인 박스 배지 ---------- */
@@ -614,12 +615,17 @@
     .s-group.neo-top .neo-net + .s-slider { margin-top: 60px; }
     .s-group.neo-top .neo-disc { margin-top: 30px; }
     .s-group.neo-top .neo-disc + .s-slider { margin-top: 30px; }
-    .s-group.neo-top .neo-disc .s-cols { margin-top: 18px; grid-template-columns: 1fr 1fr; }
-    .s-group.neo-top .neo-disc .s-cols .s-col + .s-col { position: relative; padding-left: 28px; }
+    /* rev101: 두 열의 경계가 바의 분할점을 따라 움직임(글자가 겹치지 않게 26~74%로 제한) */
+    .s-group.neo-top .neo-disc { --mix-od: #64788c; --mix-3y: #b9ab94; }
+    .s-group.neo-top .neo-disc .s-cols { margin-top: 18px; grid-template-columns: clamp(26%, var(--od, 50%), 74%) 1fr; }
+    .s-group.neo-top .neo-disc .s-cols .s-col + .s-col { position: relative; padding-left: 18px; }
     .s-group.neo-top .neo-disc .s-cols .s-col + .s-col::before { content: ""; position: absolute; left: 0; top: 1.8px; width: var(--hair); height: 41.2px; background: var(--gcc); }
     .neo-disc .neo-disc-avg { font-size: 13px; font-weight: 400; color: var(--g77); line-height: 17.1px; white-space: nowrap; }
-    .neo-disc .neo-mix-lab { display: flex; justify-content: space-between; margin-top: 22px; font-size: 13px; font-weight: 500; color: var(--g60); line-height: 16.3px; }
-    .neo-disc .neo-mix-lab + .track { margin-top: 10px; }
+    .neo-disc .s-col-val { white-space: nowrap; }
+    .neo-disc .neo-w { margin-left: 12px; font-size: 15px; font-weight: 600; line-height: 20px; }
+    .neo-disc .s-col.od .neo-w { color: var(--mix-od); }
+    .neo-disc .s-col.y3 .neo-w { color: var(--mix-3y); }
+    .neo-disc .track.mix { margin-top: 16px; background: linear-gradient(to right, var(--mix-od) 0, var(--mix-od) calc(var(--od, 50%) - 1px), #fff calc(var(--od, 50%) - 1px), #fff calc(var(--od, 50%) + 1px), var(--mix-3y) calc(var(--od, 50%) + 1px), var(--mix-3y) 100%); }
     .neo-net .neo-net-num { font-size: 24px; font-weight: 500; color: var(--k100); line-height: 30px; }
     .s-group.mix .s-slider + .s-slider { margin-top: 30px; }
     .dt.neo tbody tr.mx-rev td { font-weight: 600; }
@@ -1524,6 +1530,7 @@
       labelNeoMixOD: { ko: '온디맨드 비중', en: 'On-demand share' },
       labelNeoOD: { ko: '온디맨드', en: 'On-demand' },
       labelNeo3Y: { ko: '3Y', en: '3Y' },
+      labelNeoMixW: { ko: '판매 비중 (합 10)', en: 'Sales mix (out of 10)' },
       neoDiscHint: { ko: '평균 할인율 {e}%', en: 'Blended discount {e}%' },
       labelNeoNet: { ko: '순단가', en: 'Net rate' },
       neoNetSub: { ko: '판매단가 ${p} − 평균 할인 {d}% = ${s} · 판매수수료 {m}% 차감 = 순단가 ${n}', en: 'List ${p} − {d}% blended discount = ${s} · less {m}% commission = net ${n}' },
@@ -3278,7 +3285,8 @@
       return (o * c(s.neoDiscODPct) + (100 - o) * c(s.neoDisc3YPct)) / 100 / 100;
     }
     function neoDiscHintHtml() { return t('neoDiscHint', { e: nf1.format(Math.round(neoDiscount() * 1000) / 10) }); }
-    function neoMixLabHtml() { const o = neoMixOdPct(); return `<span>${t('labelNeoOD')} ${nf.format(o)}%</span><span>${t('labelNeo3Y')} ${nf.format(100 - o)}%</span>`; }
+    // 비중 숫자: 10 기준 비율(50% → 5, 55% → 5.5)
+    function neoMixW(k) { const o = neoMixOdPct(); return nf1.format((k === 'od' ? o : 100 - o) / 10); }
     function neoSoldUsd(key, s = state) { return neoPriceOf(key, s) * (1 - neoDiscount(s)); }
     function neoNetUsd(key, s = state) { return neoSoldUsd(key, s) * (1 - neoMargin(s)); }
     function neoNetRowHtml() {
@@ -3291,7 +3299,8 @@
     function syncNeoNet() {
       document.querySelectorAll('[data-neo-net]').forEach(el => { el.innerHTML = neoNetRowHtml(); });
       document.querySelectorAll('[data-neo-disc-hint]').forEach(el => { el.innerHTML = neoDiscHintHtml(); });
-      document.querySelectorAll('[data-neo-mix-lab]').forEach(el => { el.innerHTML = neoMixLabHtml(); });
+      document.querySelectorAll('[data-neo-w]').forEach(el => { el.textContent = neoMixW(el.dataset.neoW); });
+      document.querySelectorAll('[data-neo-disc]').forEach(el => { el.style.setProperty('--od', `${neoMixOdPct()}%`); });
     }
     function neoUtil(s = state) { return Math.max(0, Math.min(100, Number(s.neoUtilPct) || 0)) / 100; }
     // rev58: CDU 증설 방식 — 'perSu'(SU당 운전 1 + 예비 1) | 'n1'(부지 전체 운전 N + 예비 1)
@@ -3525,7 +3534,50 @@
 
     // ---------- rev15 UI helpers ----------
     // 인포 아이콘(SVG) — 시안: 원 18.7px / 2px stroke, 점 3.7px, 기둥 3px
-    const ICO_I_SVG = '<svg viewBox="0 0 18.7 18.7" aria-hidden="true"><circle cx="9.35" cy="9.35" r="8.35" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9.35" cy="4.2" r="1.85" fill="currentColor"/><line x1="9.35" y1="7.1" x2="9.35" y2="15.2" stroke="currentColor" stroke-width="3"/></svg>';
+    // rev101: 정보 아이콘을 바로 앞 글자의 실제 글리프(잉크) 중심에 맞춘다.
+    //   줄 상자 중심과 글자 중심은 글꼴·크기·정렬 방식마다 0.1~1.5px씩 어긋나므로, 렌더 후 측정해 translateY로 보정
+    const icoInkCache = {};
+    function icoInkMetrics(cs) {
+      const key = `${cs.fontStyle}|${cs.fontWeight}|${cs.fontFamily}`;
+      if (!icoInkCache[key]) {
+        const cv = document.createElement('canvas').getContext('2d');
+        cv.font = `${cs.fontStyle} ${cs.fontWeight} 200px ${cs.fontFamily}`;
+        const m = cv.measureText('\uD55CH');   // 한글 + 대문자 기준
+        icoInkCache[key] = { asc: m.fontBoundingBoxAscent / 200, desc: m.fontBoundingBoxDescent / 200, ink: (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2 / 200 };
+      }
+      return icoInkCache[key];
+    }
+    function alignInfoIcons(force) {
+      if (force) Object.keys(icoInkCache).forEach(k => { delete icoInkCache[k]; });   // 웹폰트 로드 전 측정값 폐기
+      document.querySelectorAll(force ? '.ico-i.info-dot' : '.ico-i.info-dot:not([data-al])').forEach(ic => {
+        if (force) { ic.style.transform = ''; delete ic.dataset.al; }
+        const r = ic.getBoundingClientRect();
+        if (!r.height) return;                               // 접힌 섹션 등 — 보일 때 다시 시도
+        let n = ic.previousSibling, tn = null;
+        while (n && !tn) {
+          if (n.nodeType === 3 && n.textContent.trim()) tn = n;
+          else if (n.nodeType === 1) { const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = w.nextNode())) if (x.textContent.trim()) tn = x; }
+          n = n.previousSibling;
+        }
+        ic.dataset.al = '1';
+        if (!tn) return;
+        const rg = document.createRange(); rg.selectNodeContents(tn);
+        const rects = rg.getClientRects(); const tr = rects[rects.length - 1];
+        if (!tr || !tr.height) return;
+        const cs = getComputedStyle(tn.parentElement); const fs = parseFloat(cs.fontSize) || 0;
+        const k = icoInkMetrics(cs);
+        const base = tr.top + (tr.height - (k.asc + k.desc) * fs) / 2 + k.asc * fs;
+        const dy = (r.top + r.height / 2) - (base - k.ink * fs);
+        if (Math.abs(dy) > 0.05 && Math.abs(dy) < 6) ic.style.transform = `translateY(${(-dy).toFixed(2)}px)`;
+      });
+    }
+    let icoAlignFrame = null;
+    function queueAlignInfoIcons() { if (icoAlignFrame) return; icoAlignFrame = requestAnimationFrame(() => { icoAlignFrame = null; alignInfoIcons(false); }); }
+    if (typeof MutationObserver !== 'undefined') {
+      new MutationObserver(queueAlignInfoIcons).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    }
+    window.addEventListener('resize', () => alignInfoIcons(true));
+    const ICO_I_SVG = '<svg viewBox="-0.5 -0.5 19.7 19.7" aria-hidden="true"><circle cx="9.35" cy="9.35" r="8.35" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9.35" cy="4.2" r="1.85" fill="currentColor"/><line x1="9.35" y1="7.1" x2="9.35" y2="15.2" stroke="currentColor" stroke-width="3"/></svg>';
     function infoIcon(text, title, small) {
       return `<span class="ico-i ${small ? 'sm' : ''} info-dot" tabindex="0" role="button" aria-label="info" data-tip="${escAttr(text)}"${title ? ` data-tip-title="${escAttr(title)}"` : ''}>${ICO_I_SVG}</span>`;
     }
@@ -5852,17 +5904,16 @@
             <span class="s-lab md">${t('labelNeoPrice')}${infoIcon(t('tipPriceIndex'), t('labelNeoPrice'), true)}</span>
             <span class="s-val"><span class="s-selwrap"><select class="s-sel" data-neo-key aria-label="${escAttr(t('labelNeoPrice'))}">${priceOpts}</select></span><span class="u"><input type="number" min="0" max="100" step="0.01" value="${priceVal}" data-input="neoPrice_${priceKey}" aria-label="${escAttr(t('labelNeoPrice'))}" /></span><span class="unit ins">$/GPU·h</span></span>
           </div>
-          <div class="neo-disc">
+          <div class="neo-disc" data-neo-disc style="--od:${neoMixOdPct()}%">
             <div class="s-row"><span class="s-lab md">${t('labelNeoDiscount')}</span><span class="neo-disc-avg" data-neo-disc-hint>${neoDiscHintHtml()}</span></div>
             <div class="s-cols neo-disc-cols">
-              ${[['neoDiscODPct', t('labelNeoOD')], ['neoDisc3YPct', t('labelNeo3Y')]].map(([id, lab]) => `
-              <div class="s-col">
+              ${[['neoDiscODPct', t('labelNeoOD'), 'od'], ['neoDisc3YPct', t('labelNeo3Y'), 'y3']].map(([id, lab, k]) => `
+              <div class="s-col ${k}">
                 <span class="s-col-lab">${lab}</span>
-                <span class="s-col-val">${numInputHtml(id)}<span class="unit">%</span></span>
+                <span class="s-col-val">${numInputHtml(id)}<span class="unit">%</span><b class="neo-w" data-neo-w="${k}" title="${escAttr(t('labelNeoMixW'))}">${neoMixW(k)}</b></span>
               </div>`).join('')}
             </div>
-            <div class="neo-mix-lab" data-neo-mix-lab>${neoMixLabHtml()}</div>
-            <input type="range" class="track" min="0" max="100" step="5" value="${neoMixOdPct()}" data-input="neoMixOD" aria-label="${escAttr(t('labelNeoMixOD'))}" />
+            <input type="range" class="track mix" min="0" max="100" step="5" value="${neoMixOdPct()}" data-input="neoMixOD" aria-label="${escAttr(t('labelNeoMixOD'))}" />
           </div>
           ${ctlSlider('neoMarginPct', t('labelNeoMargin'))}
           <div class="s-row neo-net" data-neo-net>${neoNetRowHtml()}</div>
@@ -5997,7 +6048,7 @@
         tab.style.width = `${Math.ceil(Math.max(a, i)) + 1}px`;
       });
     }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitTabWidths(); fitInputs(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitTabWidths(); fitInputs(); alignInfoIcons(true); });
     function refreshTabs() {
       document.querySelectorAll('.view-tab[data-view]').forEach(tab => {
         tab.classList.toggle('active', tab.dataset.view === state.activeView);
