@@ -611,7 +611,11 @@
     .s-group.neo-top .s-row + .s-slider { margin-top: 22px; }
     .s-group.neo-top .s-slider + .s-slider { margin-top: 30px; }
     .s-group.neo-top .neo-net { margin-top: 30px; flex-wrap: wrap; }
-    .s-group.neo-top .neo-net + .s-slider { margin-top: 30px; }
+    .s-group.neo-top .neo-net + .s-slider { margin-top: 60px; }
+    .s-group.neo-top .neo-disc { margin-top: 30px; }
+    .s-group.neo-top .neo-disc + .s-slider { margin-top: 30px; }
+    .s-group.neo-top .neo-disc .s-cols { margin-top: 18px; }
+    .s-group.neo-top .neo-disc .s-hint { margin-top: 12px; }
     .neo-net .neo-net-num { font-size: 24px; font-weight: 500; color: var(--k100); line-height: 30px; }
     .s-group.mix .s-slider + .s-slider { margin-top: 30px; }
     .dt.neo tbody tr.mx-rev td { font-weight: 600; }
@@ -1350,7 +1354,9 @@
       neoPrice_vr: 0,
       neoPrice_custom: 0,
       neoMarginPct: 20,        // 위탁 사업자 판매수수료(%) — 할인 후 판매가에서 차감
-      neoDiscountPct: 0,       // rev94: 고객 판매단가 할인율(%) — 공개가에서 먼저 차감
+      // rev97: 판매 구성 — 온디맨드/3Y 예약의 비중(비율)과 할인율(%). 실효 할인율 = 비중 가중 평균
+      neoMixOD: 5, neoDiscODPct: 0,
+      neoMix3Y: 5, neoDisc3YPct: 30,
       neoUtilPct: 90,          // 가동비중(%) — 연차 구분 없이 고정, 나머지는 정비·유휴
       neoSwUsdPerGpuYear: 4500, // rev58: 타사위탁도 AI Enterprise GPU당 연 $4,500 적용
       neoTargetIrrPct: 15      // 협상 판단용 목표 Equity IRR(%)
@@ -1505,11 +1511,17 @@
       opModeNeoHint: { ko: '타사 CSP 사업자에게 영업·운영을 위탁하고 당사는 인프라를 공급합니다.<br>공개 판매단가에서 위탁 사업자 판매수수료를 뺀 금액을 매출로 인식합니다.', en: 'Sales and operations are outsourced to a third-party CSP on our infrastructure. Revenue is the public list price less the operator commission.' },
       labelNeoPrice: { ko: 'GPU 고객 판매단가 (온디맨드)', en: 'GPU customer price (on-demand)' },
       labelNeoMargin: { ko: '판매수수료', en: 'Sales commission' },
-      labelNeoDiscount: { ko: '3Y 할인율', en: '3Y discount' },
+      labelNeoDiscount: { ko: '할인율 · 판매 비중', en: 'Discount · sales mix' },
+      labelNeoDiscOD: { ko: '온디맨드 할인', en: 'On-demand disc.' },
+      labelNeoDisc3Y: { ko: '3Y 할인', en: '3Y disc.' },
+      labelNeoMixOD: { ko: '온디맨드 비중', en: 'On-demand weight' },
+      labelNeoMix3Y: { ko: '3Y 비중', en: '3Y weight' },
+      labelNeoMixW: { ko: '비중', en: 'Weight' },
+      neoDiscHint: { ko: '온디맨드 {o}% : 3Y {y}% → 평균 할인율 {e}%', en: 'On-demand {o}% : 3Y {y}% → blended discount {e}%' },
       labelNeoNet: { ko: '순단가', en: 'Net rate' },
-      neoNetSub: { ko: '판매단가 ${p} − 3Y 할인 {d}% = ${s} · 판매수수료 {m}% 차감 = 순단가 ${n}', en: 'List ${p} − {d}% 3Y discount = ${s} · less {m}% commission = net ${n}' },
+      neoNetSub: { ko: '판매단가 ${p} − 평균 할인 {d}% = ${s} · 판매수수료 {m}% 차감 = 순단가 ${n}', en: 'List ${p} − {d}% blended discount = ${s} · less {m}% commission = net ${n}' },
       tipPriceIndex: { ko: 'B300 온디맨드 판매단가는 Silicon Data의 「Silicon Index · B300」을 추종합니다 (silicondata.com/products/silicon-index/b300).\n· 여러 클라우드·GPU 임대 사업자의 시간당 임대료를 수집해 사양 차이를 표준화한 뒤 하루 단위로 산출하는 GPU 임대료 지수입니다.\n· 같은 회사의 GPU 임대료 지수는 블룸버그 터미널 등 금융 정보 단말에 공급되어, 개별 사업자 호가가 아닌 시장 기준가로 인용됩니다.\n· 현재는 지수 값을 수동으로 입력하며, 입력칸에서 언제든 바꿀 수 있습니다.', en: 'The B300 on-demand price tracks Silicon Data\'s "Silicon Index · B300" (silicondata.com/products/silicon-index/b300).\n· A GPU rental index computed daily from hourly rental prices collected across many cloud and GPU rental providers, normalised for spec differences.\n· The same firm\'s GPU rental indices are distributed on Bloomberg Terminal and similar financial data platforms and are cited as a market benchmark rather than a single vendor quote.\n· The value is entered manually for now and can be changed in the input at any time.' },
-      rptPriceIndexNote: { ko: 'B300 온디맨드 판매단가는 Silicon Data 「Silicon Index · B300」을 추종합니다. 여러 클라우드·GPU 임대 사업자의 시간당 임대료를 수집·표준화해 하루 단위로 산출하는 지수이며, 동사 GPU 임대료 지수는 블룸버그 터미널 등 금융 정보 단말에 공급되는 시장 기준가입니다. 3Y 할인과 판매수수료를 차감한 순단가로 매출을 인식합니다.', en: 'The B300 on-demand price tracks Silicon Data\'s "Silicon Index · B300", a daily index built from hourly rental prices collected and normalised across many cloud and GPU rental providers; the firm\'s GPU rental indices are distributed on Bloomberg Terminal and similar platforms as a market benchmark. Revenue is recognised on the net rate after the 3Y discount and sales commission.' },
+      rptPriceIndexNote: { ko: 'B300 온디맨드 판매단가는 Silicon Data 「Silicon Index · B300」을 추종합니다. 여러 클라우드·GPU 임대 사업자의 시간당 임대료를 수집·표준화해 하루 단위로 산출하는 지수이며, 동사 GPU 임대료 지수는 블룸버그 터미널 등 금융 정보 단말에 공급되는 시장 기준가입니다. 온디맨드·3Y 비중으로 가중 평균한 할인과 판매수수료를 차감한 순단가로 매출을 인식합니다.', en: 'The B300 on-demand price tracks Silicon Data\'s "Silicon Index · B300", a daily index built from hourly rental prices collected and normalised across many cloud and GPU rental providers; the firm\'s GPU rental indices are distributed on Bloomberg Terminal and similar platforms as a market benchmark. Revenue is recognised on the net rate after the blended on-demand/3Y discount and sales commission.' },
       labelNeoUtil: { ko: '가동비중', en: 'Utilized share' },
       labelNeoSw: { ko: 'AI Enterprise 구독단가 (GPU당·년)', en: 'AI Enterprise subscription (per GPU·yr)' },
       labelNeoOpex: { ko: '기타 운영비(연간)', en: 'Other opex (per yr)' },
@@ -1967,7 +1979,7 @@
       tipFinance: { ko: '총 CAPEX를 자기자본과 PF로 조달한 뒤 주주 현금흐름(FCFE) = EBITDA − PF 이자 − 법인세 − 원금상환으로 IRR·MIRR·NPV·MoIC·DSCR을 계산합니다.', en: 'Total capex is funded by equity and PF debt; FCFE = EBITDA − interest − tax − principal drives IRR, MIRR, NPV, MoIC and DSCR.' },
       tipCardCapexServer: { ko: '랙당 CAPEX = (서버 본체 + 네트워크 + 스토리지·관리 + CDU + SW Setup·SI × 할증) × 랙당 서버 수. 원화 환산 = × 환율.', en: 'Per-rack capex = (server + network + storage/mgmt + CDU + SW setup·SI × premium) × servers per rack; KRW = × FX.' },
       tipCardCapexSu: { ko: 'SU당 장비 구매비 = GPU당 적용 단가 × SU당 GPU 수(576). 원화 환산 = × 환율. CDU·초기 설치·통합비는 부지 단위로 따로 더합니다.', en: 'Equipment per SU = price per GPU × GPUs per SU (576); KRW = × FX. CDUs and initial integration are added at site level.' },
-      tipNetRate: { ko: '순단가 = 판매단가 × (1 − 할인율) × (1 − 판매수수료). 당사 매출은 순단가 × GPU·시간 × 환율.', en: 'Net rate = list price × (1 − discount) × (1 − commission). Our revenue = net rate × GPU-hours × FX.' },
+      tipNetRate: { ko: '순단가 = 판매단가 × (1 − 평균 할인율) × (1 − 판매수수료). 평균 할인율은 온디맨드·3Y 할인율을 비중으로 가중 평균한 값입니다. 당사 매출은 순단가 × GPU·시간 × 환율.', en: 'Net rate = list price × (1 − discount) × (1 − commission). Our revenue = net rate × GPU-hours × FX.' },
       tipMixRate: { ko: '단가 = 기초단가($) × (1 + 입지 프리미엄) × (1 − 예약 할인) × 환율', en: 'Rate = base rate × (1 + location premium) × (1 − reserve discount) × FX' },
       tipMixRevenue: { ko: '연간 매출 = Σ 계약유형별 (GPU 수 × 8,760h × 계약 비중 × 가동률 계수 × 단가)', en: 'Annual revenue = Σ by contract (GPUs × 8,760h × share × utilization × rate)' },
       tipNeoHours: { ko: 'GPU·시간 = GPU 수 × 8,760h × 가동비중', en: 'GPU-hours = GPUs × 8,760h × utilized share' },
@@ -2679,7 +2691,10 @@
           { id: 'neoPrice_vr', labelKey: 'labelNeoPrice', min: 0, max: 100, step: 0.01 },
           { id: 'neoPrice_custom', labelKey: 'labelNeoPrice', min: 0, max: 100, step: 0.01 },
           { id: 'neoMarginPct', labelKey: 'labelNeoMargin', min: 0, max: 100, step: 1 },
-          { id: 'neoDiscountPct', labelKey: 'labelNeoDiscount', min: 0, max: 100, step: 1 },
+          { id: 'neoDiscODPct', labelKey: 'labelNeoDiscOD', min: 0, max: 100, step: 1, numberOnly: true },
+          { id: 'neoDisc3YPct', labelKey: 'labelNeoDisc3Y', min: 0, max: 100, step: 1, numberOnly: true },
+          { id: 'neoMixOD', labelKey: 'labelNeoMixOD', min: 0, max: 100, step: 1, numberOnly: true },
+          { id: 'neoMix3Y', labelKey: 'labelNeoMix3Y', min: 0, max: 100, step: 1, numberOnly: true },
           { id: 'neoUtilPct', labelKey: 'labelNeoUtil', min: 0, max: 100, step: 1 },
           { id: 'neoSwUsdPerGpuYear', labelKey: 'labelNeoSw', min: 0, max: 20000, step: 100 },
           { id: 'neoTargetIrrPct', labelKey: 'neoTargetIrr', min: 0, max: 200, step: 0.5 }
@@ -3250,7 +3265,17 @@
     function neoPriceOf(key, s = state) { return Math.max(0, Number(s['neoPrice_' + key]) || 0); }
     function neoMargin(s = state) { return Math.max(0, Math.min(100, Number(s.neoMarginPct) || 0)) / 100; }
     // rev94: 순단가 = 판매단가 × (1 − 할인율) × (1 − 판매수수료)
-    function neoDiscount(s = state) { return Math.max(0, Math.min(100, Number(s.neoDiscountPct) || 0)) / 100; }
+    function neoDiscount(s = state) {
+      const c = v => Math.max(0, Math.min(100, Number(v) || 0));
+      const wO = Math.max(0, Number(s.neoMixOD) || 0), w3 = Math.max(0, Number(s.neoMix3Y) || 0);
+      const w = wO + w3;
+      return w > 0 ? (wO * c(s.neoDiscODPct) + w3 * c(s.neoDisc3YPct)) / w / 100 : 0;
+    }
+    function neoDiscHintHtml() {
+      const wO = Math.max(0, Number(state.neoMixOD) || 0), w3 = Math.max(0, Number(state.neoMix3Y) || 0), w = wO + w3;
+      const sh = v => (w > 0 ? nf.format(Math.round(v / w * 100)) : '0');
+      return t('neoDiscHint', { o: sh(wO), y: sh(w3), e: nf1.format(Math.round(neoDiscount() * 1000) / 10) });
+    }
     function neoSoldUsd(key, s = state) { return neoPriceOf(key, s) * (1 - neoDiscount(s)); }
     function neoNetUsd(key, s = state) { return neoSoldUsd(key, s) * (1 - neoMargin(s)); }
     function neoNetRowHtml() {
@@ -3260,7 +3285,10 @@
       const tip = p > 0 ? t('neoNetSub', { p: f(p), d: nf1.format(neoDiscount() * 100), s: f(sold), m: nf1.format(neoMargin() * 100), n: f(net) }) : t('neoPriceBlank');
       return `<span class="s-lab md">${t('labelNeoNet')}${infoIcon(tip + '\n' + t('tipNetRate'), t('labelNeoNet'), true)}</span><span class="s-val"><b class="neo-net-num">${p > 0 ? f(net) : '–'}</b><span class="unit ins">$/GPU·h</span></span>`;
     }
-    function syncNeoNet() { document.querySelectorAll('[data-neo-net]').forEach(el => { el.innerHTML = neoNetRowHtml(); }); }
+    function syncNeoNet() {
+      document.querySelectorAll('[data-neo-net]').forEach(el => { el.innerHTML = neoNetRowHtml(); });
+      document.querySelectorAll('[data-neo-disc-hint]').forEach(el => { el.innerHTML = neoDiscHintHtml(); });
+    }
     function neoUtil(s = state) { return Math.max(0, Math.min(100, Number(s.neoUtilPct) || 0)) / 100; }
     // rev58: CDU 증설 방식 — 'perSu'(SU당 운전 1 + 예비 1) | 'n1'(부지 전체 운전 N + 예비 1)
     function applyCduMode(mode) {
@@ -5819,7 +5847,17 @@
             <span class="s-lab md">${t('labelNeoPrice')}${infoIcon(t('tipPriceIndex'), t('labelNeoPrice'), true)}</span>
             <span class="s-val"><span class="s-selwrap"><select class="s-sel" data-neo-key aria-label="${escAttr(t('labelNeoPrice'))}">${priceOpts}</select></span><span class="u"><input type="number" min="0" max="100" step="0.01" value="${priceVal}" data-input="neoPrice_${priceKey}" aria-label="${escAttr(t('labelNeoPrice'))}" /></span><span class="unit ins">$/GPU·h</span></span>
           </div>
-          ${ctlSlider('neoDiscountPct', t('labelNeoDiscount'))}
+          <div class="neo-disc">
+            <span class="s-lab md">${t('labelNeoDiscount')}</span>
+            <div class="s-cols c4 neo-disc-cols">
+              ${[['neoDiscODPct', t('labelNeoDiscOD'), '%'], ['neoMixOD', t('labelNeoMixW'), ''], ['neoDisc3YPct', t('labelNeoDisc3Y'), '%'], ['neoMix3Y', t('labelNeoMixW'), '']].map(([id, lab, u]) => `
+              <div class="s-col">
+                <span class="s-col-lab">${lab}</span>
+                <span class="s-col-val">${numInputHtml(id)}<span class="unit">${u}</span></span>
+              </div>`).join('')}
+            </div>
+            <div class="s-hint" data-neo-disc-hint>${neoDiscHintHtml()}</div>
+          </div>
           ${ctlSlider('neoMarginPct', t('labelNeoMargin'))}
           <div class="s-row neo-net" data-neo-net>${neoNetRowHtml()}</div>
           ${ctlSlider('neoUtilPct', t('labelNeoUtil'))}
@@ -6416,7 +6454,7 @@
           { label: t('cardCumRevenue', { n: YEARS }), value: eok(d.cumRevenue[last]) },
           { label: L(`${YEARS}년 누적 지출`, `${YEARS}-yr cum. expense`), value: eok(d.cumExpense[last]), color: RPT.RED },
           { label: L(`${YEARS}년 누적 손익`, `${YEARS}-yr cum. profit`), value: eok(profit3), color: colorOf(profit3) },
-          { label: L('손익분기점', 'Break-even'), value: bepIdx >= 0 ? L(`${bepIdx + 1}년차`, `Yr ${bepIdx + 1}`) : L('3년 내 미달', 'Not in 3 yrs'), color: bepIdx >= 0 ? RPT.GREEN : RPT.RED }
+          { label: L('손익분기점', 'Break-even'), value: bepIdx >= 0 ? L(`${bepIdx + 1}년차`, `Yr ${bepIdx + 1}`) : L('미달', 'None'), color: bepIdx >= 0 ? RPT.GREEN : RPT.RED }
         ]),
         para(L('1년차 매출 ', 'Year-1 revenue is '), B(eok(d.annualRevenue[0])), L(`, 연간 지출 `, ' against annual expense of '), B(eok(d.annualExpense[0])),
           L(`입니다. ${YEARS}년간 매출 `, `. Over ${YEARS} years, revenue of `), B(eok(d.cumRevenue[last])),
@@ -6436,7 +6474,7 @@
             { label: L('PF 차입', 'PF debt'), value: eok(R.D0) },
             { label: L(`${YEARS}년 세후 순이익`, `${YEARS}-yr net income`), value: eok(R.cumNI), color: colorOf(R.cumNI) },
             { label: t('cmpFinFcfe'), value: fm('fcfe'), color: colorOf(R.cumFcfe) },
-            { label: L('투자원금 회수', 'Equity payback'), value: payback === null ? L('3년 내 미회수', 'Not in 3 yrs') : L(`${payback.toFixed(1)}년차`, `Yr ${payback.toFixed(1)}`), color: payback === null ? RPT.RED : RPT.GREEN }
+            { label: L('투자원금 회수', 'Equity payback'), value: payback === null ? L('미회수', 'None') : L(`${payback.toFixed(1)}년차`, `Yr ${payback.toFixed(1)}`), color: payback === null ? RPT.RED : RPT.GREEN }
           ]),
           para(L('총 CAPEX ', 'Of total capex '), B(eok(d.totalCapexEok)), L(' 중 자기자본 ', ', equity of '), B(eok(R.E)), ` (${pc(P.eq)})`,
             L('을 투입하고 PF ', ' is invested and PF debt of '), B(eok(R.D0)), ` (${L('금리', 'rate')} ${pc(P.ir)} · ${repayName} · ${vehName})`,
