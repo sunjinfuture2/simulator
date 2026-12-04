@@ -6,7 +6,13 @@
 //   2. fetch:     /api/{model}?range=latest|30d|all 로 저장된 일별 단가를 JSON으로 돌려준다.
 //                 그 외 경로는 public/ 폴더의 정적 자산(index.html, 폰트)을 그대로 서빙한다.
 //
-// 바인딩(wrangler.jsonc): DB = D1 `aidc-simulator-prices`, ASSETS = public/ 정적 자산.
+// 바인딩(wrangler.jsonc): DB = D1 `aidc-simulator-prices`, ASSETS = public/ 정적 자산(폰트).
+//
+// 시뮬레이터 화면(index.html)은 정적 자산이 아니라 이 모듈에 텍스트로 포함해 Worker가 직접 서빙한다.
+// (정적 자산 업로드는 일회용 JWT 인증을 쓰는데, Claude 작업 환경의 프록시가 그 헤더를 API 토큰으로
+//  덮어써 자산 갱신이 불가능하다. 코드에 포함하면 Worker 스크립트 업로드만으로 화면이 갱신된다.)
+
+import INDEX_HTML from "./index.html";
 
 const FIRST_DATE = "2026-11-04";
 const SOURCE = "https://www.silicondata.com/products/silicon-index/";
@@ -99,6 +105,25 @@ async function collect(env, now, model) {
   return prices.size;
 }
 
+// 시뮬레이터 화면. 정적 자산 서빙과 같은 캐시 정책(재검증 필수)과 ETag/304를 제공한다.
+let indexEtag;
+async function serveIndex(request) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
+  }
+  if (!indexEtag) {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(INDEX_HTML));
+    indexEtag = '"' + Array.from(new Uint8Array(digest).slice(0, 16), (b) => b.toString(16).padStart(2, "0")).join("") + '"';
+  }
+  const headers = {
+    "Content-Type": "text/html; charset=utf-8",
+    "Cache-Control": "public, max-age=0, must-revalidate",
+    ETag: indexEtag
+  };
+  if (request.headers.get("If-None-Match") === indexEtag) return new Response(null, { status: 304, headers });
+  return new Response(request.method === "HEAD" ? null : INDEX_HTML, { headers });
+}
+
 export default {
   async scheduled(event, env) {
     const results = await Promise.allSettled(MODELS.map((model) => collect(env, event.scheduledTime, model)));
@@ -107,6 +132,12 @@ export default {
   },
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/index.html") {
+      const to = new URL(url);
+      to.pathname = "/";
+      return Response.redirect(to.href, 307);
+    }
+    if (url.pathname === "/") return serveIndex(request);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     const model = url.pathname.slice("/api/".length);
     if (!MODELS.includes(model)) return new Response(null, { status: 404 });

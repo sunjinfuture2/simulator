@@ -7,12 +7,15 @@
   "compatibility_date": "2026-06-01",
   "workers_dev": true,
 
-  // 정적 자산: public/index.html(시뮬레이터 화면)과 public/assets/fonts/ (Pretendard 폰트).
-  // /api/* 만 Worker 코드가 먼저 처리하고, 나머지 경로는 자산을 바로 서빙한다.
+  // 시뮬레이터 화면(index.html)은 텍스트 모듈로 Worker에 포함된다 (worker.mjs 참고).
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+
+  // 정적 자산: public/assets/fonts/ (Pretendard 폰트). 모든 요청은 Worker 코드가 먼저 받고,
+  // /, /index.html, /api/* 외의 경로만 자산으로 넘긴다.
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": true
   },
 
   // GPU 임대단가 일별 데이터 (schema.sql 참고)
