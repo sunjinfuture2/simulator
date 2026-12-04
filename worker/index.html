@@ -6875,7 +6875,9 @@
           { cells: [L('투자비', 'Capex'), [B(`${L('총 CAPEX', 'Total capex')} ${eok(d.totalCapexEok)}`, RPT.OR), ` = IT ${eok(d.itCapexEok)} + ${L('시설', 'facility')} ${eok(d.facilityEok)}`]] },
           { cells: [L('연간 운영비(1년차)', 'Annual opex (Y1)'), `${L('전기료', 'Electricity')} ${eok(d.electricityByYear[0])} · AI Enterprise ${eok(d.swOpexByYear ? d.swOpexByYear[0] : d.swOpexEok)} · ${L('임차', 'lease')} ${eok(leaseSum)} · ${L('인건비', 'labor')} ${eok(laborSum)} · ${L('유지·보험·회선', 'maint./ins./lines')} ${eok(dcOpsSum)} · ${L('감가상각', 'depreciation')} ${eok(d.capexByYear[0])}`] },
           ...(R ? [{ cells: [L('조달 구조', 'Financing'), `${L('자기자본', 'Equity')} ${pc(P.eq)} (${eok(R.E)}) · PF ${eok(R.D0)} · ${L('금리', 'rate')} ${pc(P.ir)} · ${repayName} · ${vehName}`] }] : [])
-        ], { align: ['left', 'left'] })
+        ], { align: ['left', 'left'] }),
+        // GPU 임대단가 근거 — B300이 구성에 있을 때 개요 아래에 표기
+        ...(activeKeys.includes('b300') ? [note(L('B300 온디맨드 판매단가는 Silicon Data 「Silicon Index · B300」을 추종합니다. 여러 클라우드·GPU 임대 사업자의 시간당 임대료를 수집·표준화해 하루 단위로 산출하는 지수이며, 동사 GPU 임대료 지수는 블룸버그 터미널 등 금융 정보 단말에 공급되는 시장 기준가입니다.', 'The B300 on-demand price tracks Silicon Data\'s "Silicon Index · B300", a daily index built from hourly rental prices collected and normalised across many cloud and GPU rental providers; the firm\'s GPU rental indices are distributed on Bloomberg Terminal and similar financial data platforms as a market benchmark.'))] : [])
       );
       // [app] 주요 설정값
       const settingRows = [
