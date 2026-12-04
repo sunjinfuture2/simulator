@@ -614,8 +614,12 @@
     .s-group.neo-top .neo-net + .s-slider { margin-top: 60px; }
     .s-group.neo-top .neo-disc { margin-top: 30px; }
     .s-group.neo-top .neo-disc + .s-slider { margin-top: 30px; }
-    .s-group.neo-top .neo-disc .s-cols { margin-top: 18px; }
-    .s-group.neo-top .neo-disc .s-hint { margin-top: 12px; }
+    .s-group.neo-top .neo-disc .s-cols { margin-top: 18px; grid-template-columns: 1fr 1fr; }
+    .s-group.neo-top .neo-disc .s-cols .s-col + .s-col { position: relative; padding-left: 28px; }
+    .s-group.neo-top .neo-disc .s-cols .s-col + .s-col::before { content: ""; position: absolute; left: 0; top: 1.8px; width: var(--hair); height: 41.2px; background: var(--gcc); }
+    .neo-disc .neo-disc-avg { font-size: 13px; font-weight: 400; color: var(--g77); line-height: 17.1px; white-space: nowrap; }
+    .neo-disc .neo-mix-lab { display: flex; justify-content: space-between; margin-top: 22px; font-size: 13px; font-weight: 500; color: var(--g60); line-height: 16.3px; }
+    .neo-disc .neo-mix-lab + .track { margin-top: 10px; }
     .neo-net .neo-net-num { font-size: 24px; font-weight: 500; color: var(--k100); line-height: 30px; }
     .s-group.mix .s-slider + .s-slider { margin-top: 30px; }
     .dt.neo tbody tr.mx-rev td { font-weight: 600; }
@@ -1355,8 +1359,8 @@
       neoPrice_custom: 0,
       neoMarginPct: 20,        // 위탁 사업자 판매수수료(%) — 할인 후 판매가에서 차감
       // rev97: 판매 구성 — 온디맨드/3Y 예약의 비중(비율)과 할인율(%). 실효 할인율 = 비중 가중 평균
-      neoMixOD: 5, neoDiscODPct: 0,
-      neoMix3Y: 5, neoDisc3YPct: 30,
+      neoMixOD: 50, neoDiscODPct: 0,   // rev98: neoMixOD = 온디맨드 비중(%), 3Y 비중 = 100 − 온디맨드
+      neoDisc3YPct: 30,
       neoUtilPct: 90,          // 가동비중(%) — 연차 구분 없이 고정, 나머지는 정비·유휴
       neoSwUsdPerGpuYear: 4500, // rev58: 타사위탁도 AI Enterprise GPU당 연 $4,500 적용
       neoTargetIrrPct: 15      // 협상 판단용 목표 Equity IRR(%)
@@ -1512,12 +1516,12 @@
       labelNeoPrice: { ko: 'GPU 고객 판매단가 (온디맨드)', en: 'GPU customer price (on-demand)' },
       labelNeoMargin: { ko: '판매수수료', en: 'Sales commission' },
       labelNeoDiscount: { ko: '할인율 · 판매 비중', en: 'Discount · sales mix' },
-      labelNeoDiscOD: { ko: '온디맨드 할인', en: 'On-demand disc.' },
-      labelNeoDisc3Y: { ko: '3Y 할인', en: '3Y disc.' },
-      labelNeoMixOD: { ko: '온디맨드 비중', en: 'On-demand weight' },
-      labelNeoMix3Y: { ko: '3Y 비중', en: '3Y weight' },
-      labelNeoMixW: { ko: '비중', en: 'Weight' },
-      neoDiscHint: { ko: '온디맨드 {o}% : 3Y {y}% → 평균 할인율 {e}%', en: 'On-demand {o}% : 3Y {y}% → blended discount {e}%' },
+      labelNeoDiscOD: { ko: '온디맨드 할인율', en: 'On-demand discount' },
+      labelNeoDisc3Y: { ko: '3Y 할인율', en: '3Y discount' },
+      labelNeoMixOD: { ko: '온디맨드 비중', en: 'On-demand share' },
+      labelNeoOD: { ko: '온디맨드', en: 'On-demand' },
+      labelNeo3Y: { ko: '3Y', en: '3Y' },
+      neoDiscHint: { ko: '평균 할인율 {e}%', en: 'Blended discount {e}%' },
       labelNeoNet: { ko: '순단가', en: 'Net rate' },
       neoNetSub: { ko: '판매단가 ${p} − 평균 할인 {d}% = ${s} · 판매수수료 {m}% 차감 = 순단가 ${n}', en: 'List ${p} − {d}% blended discount = ${s} · less {m}% commission = net ${n}' },
       tipPriceIndex: { ko: 'B300 온디맨드 판매단가는 Silicon Data의 「Silicon Index · B300」을 추종합니다 (silicondata.com/products/silicon-index/b300).\n· 여러 클라우드·GPU 임대 사업자의 시간당 임대료를 수집해 사양 차이를 표준화한 뒤 하루 단위로 산출하는 GPU 임대료 지수입니다.\n· 같은 회사의 GPU 임대료 지수는 블룸버그 터미널 등 금융 정보 단말에 공급되어, 개별 사업자 호가가 아닌 시장 기준가로 인용됩니다.\n· 현재는 지수 값을 수동으로 입력하며, 입력칸에서 언제든 바꿀 수 있습니다.', en: 'The B300 on-demand price tracks Silicon Data\'s "Silicon Index · B300" (silicondata.com/products/silicon-index/b300).\n· A GPU rental index computed daily from hourly rental prices collected across many cloud and GPU rental providers, normalised for spec differences.\n· The same firm\'s GPU rental indices are distributed on Bloomberg Terminal and similar financial data platforms and are cited as a market benchmark rather than a single vendor quote.\n· The value is entered manually for now and can be changed in the input at any time.' },
@@ -2693,8 +2697,7 @@
           { id: 'neoMarginPct', labelKey: 'labelNeoMargin', min: 0, max: 100, step: 1 },
           { id: 'neoDiscODPct', labelKey: 'labelNeoDiscOD', min: 0, max: 100, step: 1, numberOnly: true },
           { id: 'neoDisc3YPct', labelKey: 'labelNeoDisc3Y', min: 0, max: 100, step: 1, numberOnly: true },
-          { id: 'neoMixOD', labelKey: 'labelNeoMixOD', min: 0, max: 100, step: 1, numberOnly: true },
-          { id: 'neoMix3Y', labelKey: 'labelNeoMix3Y', min: 0, max: 100, step: 1, numberOnly: true },
+          { id: 'neoMixOD', labelKey: 'labelNeoMixOD', min: 0, max: 100, step: 5 },
           { id: 'neoUtilPct', labelKey: 'labelNeoUtil', min: 0, max: 100, step: 1 },
           { id: 'neoSwUsdPerGpuYear', labelKey: 'labelNeoSw', min: 0, max: 20000, step: 100 },
           { id: 'neoTargetIrrPct', labelKey: 'neoTargetIrr', min: 0, max: 200, step: 0.5 }
@@ -3265,17 +3268,14 @@
     function neoPriceOf(key, s = state) { return Math.max(0, Number(s['neoPrice_' + key]) || 0); }
     function neoMargin(s = state) { return Math.max(0, Math.min(100, Number(s.neoMarginPct) || 0)) / 100; }
     // rev94: 순단가 = 판매단가 × (1 − 할인율) × (1 − 판매수수료)
+    function neoMixOdPct(s = state) { const v = Number(s.neoMixOD); return Number.isFinite(v) ? Math.max(0, Math.min(100, v)) : 50; }
     function neoDiscount(s = state) {
       const c = v => Math.max(0, Math.min(100, Number(v) || 0));
-      const wO = Math.max(0, Number(s.neoMixOD) || 0), w3 = Math.max(0, Number(s.neoMix3Y) || 0);
-      const w = wO + w3;
-      return w > 0 ? (wO * c(s.neoDiscODPct) + w3 * c(s.neoDisc3YPct)) / w / 100 : 0;
+      const o = neoMixOdPct(s);
+      return (o * c(s.neoDiscODPct) + (100 - o) * c(s.neoDisc3YPct)) / 100 / 100;
     }
-    function neoDiscHintHtml() {
-      const wO = Math.max(0, Number(state.neoMixOD) || 0), w3 = Math.max(0, Number(state.neoMix3Y) || 0), w = wO + w3;
-      const sh = v => (w > 0 ? nf.format(Math.round(v / w * 100)) : '0');
-      return t('neoDiscHint', { o: sh(wO), y: sh(w3), e: nf1.format(Math.round(neoDiscount() * 1000) / 10) });
-    }
+    function neoDiscHintHtml() { return t('neoDiscHint', { e: nf1.format(Math.round(neoDiscount() * 1000) / 10) }); }
+    function neoMixLabHtml() { const o = neoMixOdPct(); return `<span>${t('labelNeoOD')} ${nf.format(o)}%</span><span>${t('labelNeo3Y')} ${nf.format(100 - o)}%</span>`; }
     function neoSoldUsd(key, s = state) { return neoPriceOf(key, s) * (1 - neoDiscount(s)); }
     function neoNetUsd(key, s = state) { return neoSoldUsd(key, s) * (1 - neoMargin(s)); }
     function neoNetRowHtml() {
@@ -3288,6 +3288,7 @@
     function syncNeoNet() {
       document.querySelectorAll('[data-neo-net]').forEach(el => { el.innerHTML = neoNetRowHtml(); });
       document.querySelectorAll('[data-neo-disc-hint]').forEach(el => { el.innerHTML = neoDiscHintHtml(); });
+      document.querySelectorAll('[data-neo-mix-lab]').forEach(el => { el.innerHTML = neoMixLabHtml(); });
     }
     function neoUtil(s = state) { return Math.max(0, Math.min(100, Number(s.neoUtilPct) || 0)) / 100; }
     // rev58: CDU 증설 방식 — 'perSu'(SU당 운전 1 + 예비 1) | 'n1'(부지 전체 운전 N + 예비 1)
@@ -5848,15 +5849,16 @@
             <span class="s-val"><span class="s-selwrap"><select class="s-sel" data-neo-key aria-label="${escAttr(t('labelNeoPrice'))}">${priceOpts}</select></span><span class="u"><input type="number" min="0" max="100" step="0.01" value="${priceVal}" data-input="neoPrice_${priceKey}" aria-label="${escAttr(t('labelNeoPrice'))}" /></span><span class="unit ins">$/GPU·h</span></span>
           </div>
           <div class="neo-disc">
-            <span class="s-lab md">${t('labelNeoDiscount')}</span>
-            <div class="s-cols c4 neo-disc-cols">
-              ${[['neoDiscODPct', t('labelNeoDiscOD'), '%'], ['neoMixOD', t('labelNeoMixW'), ''], ['neoDisc3YPct', t('labelNeoDisc3Y'), '%'], ['neoMix3Y', t('labelNeoMixW'), '']].map(([id, lab, u]) => `
+            <div class="s-row"><span class="s-lab md">${t('labelNeoDiscount')}</span><span class="neo-disc-avg" data-neo-disc-hint>${neoDiscHintHtml()}</span></div>
+            <div class="s-cols neo-disc-cols">
+              ${[['neoDiscODPct', t('labelNeoOD')], ['neoDisc3YPct', t('labelNeo3Y')]].map(([id, lab]) => `
               <div class="s-col">
                 <span class="s-col-lab">${lab}</span>
-                <span class="s-col-val">${numInputHtml(id)}<span class="unit">${u}</span></span>
+                <span class="s-col-val">${numInputHtml(id)}<span class="unit">%</span></span>
               </div>`).join('')}
             </div>
-            <div class="s-hint" data-neo-disc-hint>${neoDiscHintHtml()}</div>
+            <div class="neo-mix-lab" data-neo-mix-lab>${neoMixLabHtml()}</div>
+            <input type="range" class="track" min="0" max="100" step="5" value="${neoMixOdPct()}" data-input="neoMixOD" aria-label="${escAttr(t('labelNeoMixOD'))}" />
           </div>
           ${ctlSlider('neoMarginPct', t('labelNeoMargin'))}
           <div class="s-row neo-net" data-neo-net>${neoNetRowHtml()}</div>
