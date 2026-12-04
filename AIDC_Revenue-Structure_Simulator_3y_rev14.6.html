@@ -610,6 +610,10 @@
     .s-group.neo-top { padding-bottom: 48px; }
     .s-group.neo-top .s-row + .s-slider { margin-top: 22px; }
     .s-group.neo-top .s-slider + .s-slider { margin-top: 30px; }
+    .s-group.neo-top .neo-net { margin-top: 30px; flex-wrap: wrap; }
+    .s-group.neo-top .neo-net + .s-slider { margin-top: 30px; }
+    .neo-net .neo-net-num { font-size: 24px; font-weight: 500; color: var(--k100); line-height: 30px; }
+    .neo-net .neo-net-sub { flex-basis: 100%; margin-top: 8px; font-size: 13px; font-weight: 400; color: var(--g77); line-height: 17.1px; text-align: right; }
     .s-group.mix .s-slider + .s-slider { margin-top: 30px; }
     .dt.neo tbody tr.mx-rev td { font-weight: 600; }
     /* rev58: IT 장비 CAPEX 구성 · 카드 SU 환산 · 임차 조건 */
@@ -1346,7 +1350,8 @@
       neoPrice_gb300: 11.19,   // NeoCloud 판매단가 ($/GPU·h) — GB300 (rev88: 11.19)
       neoPrice_vr: 0,
       neoPrice_custom: 0,
-      neoMarginPct: 20,        // NeoCloud 사업자 마진율(%) — 공개가에서 차감
+      neoMarginPct: 20,        // 위탁 사업자 판매수수료(%) — 할인 후 판매가에서 차감
+      neoDiscountPct: 0,       // rev94: 고객 판매단가 할인율(%) — 공개가에서 먼저 차감
       neoUtilPct: 90,          // 가동비중(%) — 연차 구분 없이 고정, 나머지는 정비·유휴
       neoSwUsdPerGpuYear: 4500, // rev58: 타사위탁도 AI Enterprise GPU당 연 $4,500 적용
       neoTargetIrrPct: 15      // 협상 판단용 목표 Equity IRR(%)
@@ -1500,7 +1505,10 @@
       opModeCspHint: { ko: '당사가 GPU 클라우드를 직접 영업·운영합니다.<br>계약 포트폴리오(예약·온디맨드)와 할인율로 매출을 산출합니다.', en: 'We sell and operate the GPU cloud ourselves. Revenue follows the contract portfolio (reserve / on-demand) and discounts.' },
       opModeNeoHint: { ko: '타사 CSP 사업자에게 영업·운영을 위탁하고 당사는 인프라를 공급합니다.<br>공개 판매단가에서 위탁 사업자 마진을 뺀 금액을 매출로 인식합니다.', en: 'Sales and operations are outsourced to a third-party CSP on our infrastructure. Revenue is the public list price less the operator margin.' },
       labelNeoPrice: { ko: 'GPU 고객 판매단가', en: 'GPU customer price' },
-      labelNeoMargin: { ko: '마진율', en: 'Operator margin' },
+      labelNeoMargin: { ko: '판매수수료', en: 'Sales commission' },
+      labelNeoDiscount: { ko: '할인율', en: 'Discount' },
+      labelNeoNet: { ko: '순단가', en: 'Net rate' },
+      neoNetSub: { ko: '판매단가 ${p} − 할인 {d}% = ${s} · 수수료 {m}% 차감', en: 'List ${p} − {d}% discount = ${s} · less {m}% commission' },
       labelNeoUtil: { ko: '가동비중', en: 'Utilized share' },
       labelNeoSw: { ko: 'AI Enterprise 구독단가 (GPU당·년)', en: 'AI Enterprise subscription (per GPU·yr)' },
       labelNeoOpex: { ko: '기타 운영비(연간)', en: 'Other opex (per yr)' },
@@ -1958,7 +1966,7 @@
       tipFinance: { ko: '총 CAPEX를 자기자본과 PF로 조달한 뒤 주주 현금흐름(FCFE) = EBITDA − PF 이자 − 법인세 − 원금상환으로 IRR·MIRR·NPV·MoIC·DSCR을 계산합니다.', en: 'Total capex is funded by equity and PF debt; FCFE = EBITDA − interest − tax − principal drives IRR, MIRR, NPV, MoIC and DSCR.' },
       tipCardCapexServer: { ko: '랙당 CAPEX = (서버 본체 + 네트워크 + 스토리지·관리 + CDU + SW Setup·SI × 할증) × 랙당 서버 수. 원화 환산 = × 환율.', en: 'Per-rack capex = (server + network + storage/mgmt + CDU + SW setup·SI × premium) × servers per rack; KRW = × FX.' },
       tipCardCapexSu: { ko: 'SU당 장비 구매비 = GPU당 적용 단가 × SU당 GPU 수(576). 원화 환산 = × 환율. CDU·초기 설치·통합비는 부지 단위로 따로 더합니다.', en: 'Equipment per SU = price per GPU × GPUs per SU (576); KRW = × FX. CDUs and initial integration are added at site level.' },
-      tipNetRate: { ko: '순단가 = 판매단가 × (1 − 마진율). 당사 매출은 순단가 × GPU·시간 × 환율.', en: 'Net rate = list price × (1 − margin). Our revenue = net rate × GPU-hours × FX.' },
+      tipNetRate: { ko: '순단가 = 판매단가 × (1 − 할인율) × (1 − 판매수수료). 당사 매출은 순단가 × GPU·시간 × 환율.', en: 'Net rate = list price × (1 − discount) × (1 − commission). Our revenue = net rate × GPU-hours × FX.' },
       tipMixRate: { ko: '단가 = 기초단가($) × (1 + 입지 프리미엄) × (1 − 예약 할인) × 환율', en: 'Rate = base rate × (1 + location premium) × (1 − reserve discount) × FX' },
       tipMixRevenue: { ko: '연간 매출 = Σ 계약유형별 (GPU 수 × 8,760h × 계약 비중 × 가동률 계수 × 단가)', en: 'Annual revenue = Σ by contract (GPUs × 8,760h × share × utilization × rate)' },
       tipNeoHours: { ko: 'GPU·시간 = GPU 수 × 8,760h × 가동비중', en: 'GPU-hours = GPUs × 8,760h × utilized share' },
@@ -2670,6 +2678,7 @@
           { id: 'neoPrice_vr', labelKey: 'labelNeoPrice', min: 0, max: 100, step: 0.01 },
           { id: 'neoPrice_custom', labelKey: 'labelNeoPrice', min: 0, max: 100, step: 0.01 },
           { id: 'neoMarginPct', labelKey: 'labelNeoMargin', min: 0, max: 100, step: 1 },
+          { id: 'neoDiscountPct', labelKey: 'labelNeoDiscount', min: 0, max: 100, step: 1 },
           { id: 'neoUtilPct', labelKey: 'labelNeoUtil', min: 0, max: 100, step: 1 },
           { id: 'neoSwUsdPerGpuYear', labelKey: 'labelNeoSw', min: 0, max: 20000, step: 100 },
           { id: 'neoTargetIrrPct', labelKey: 'neoTargetIrr', min: 0, max: 200, step: 0.5 }
@@ -3239,7 +3248,18 @@
     function isRemodelOnly(s = state) { return s.facMode !== 'both' || s.spaceMode === 'b1'; }
     function neoPriceOf(key, s = state) { return Math.max(0, Number(s['neoPrice_' + key]) || 0); }
     function neoMargin(s = state) { return Math.max(0, Math.min(100, Number(s.neoMarginPct) || 0)) / 100; }
-    function neoNetUsd(key, s = state) { return neoPriceOf(key, s) * (1 - neoMargin(s)); }
+    // rev94: 순단가 = 판매단가 × (1 − 할인율) × (1 − 판매수수료)
+    function neoDiscount(s = state) { return Math.max(0, Math.min(100, Number(s.neoDiscountPct) || 0)) / 100; }
+    function neoSoldUsd(key, s = state) { return neoPriceOf(key, s) * (1 - neoDiscount(s)); }
+    function neoNetUsd(key, s = state) { return neoSoldUsd(key, s) * (1 - neoMargin(s)); }
+    function neoNetRowHtml() {
+      const key = GPU_KEYS.includes(state.neoPriceKey) ? state.neoPriceKey : 'b300';
+      const p = neoPriceOf(key), sold = neoSoldUsd(key), net = neoNetUsd(key);
+      const f = v => nfEn(2).format(v);
+      return `<span class="s-lab md">${t('labelNeoNet')}</span><span class="s-val"><b class="neo-net-num">${p > 0 ? f(net) : '–'}</b><span class="unit ins">$/GPU·h</span></span>
+          <div class="neo-net-sub">${p > 0 ? t('neoNetSub', { p: f(p), d: nf1.format(neoDiscount() * 100), s: f(sold), m: nf1.format(neoMargin() * 100) }) : ''}</div>`;
+    }
+    function syncNeoNet() { document.querySelectorAll('[data-neo-net]').forEach(el => { el.innerHTML = neoNetRowHtml(); }); }
     function neoUtil(s = state) { return Math.max(0, Math.min(100, Number(s.neoUtilPct) || 0)) / 100; }
     // rev58: CDU 증설 방식 — 'perSu'(SU당 운전 1 + 예비 1) | 'n1'(부지 전체 운전 N + 예비 1)
     function applyCduMode(mode) {
@@ -3285,7 +3305,7 @@
         const netUsd = neo ? neoNetUsd(key, inputState) : 0;
         const gpuHours = utils.map(u => gpuN * HOURS * u);
         const rev = neo ? gpuHours.map(h => h * netUsd * fxv / EOK) : blended.map(r => gpuN * HOURS * r / EOK);
-        const gross = neo ? gpuHours.map(h => h * priceUsd * fxv / EOK) : rev.slice();
+        const gross = neo ? gpuHours.map(h => h * neoSoldUsd(key, inputState) * fxv / EOK) : rev.slice();   // 과금액 = 할인 후 판매가 기준
         const take = gross.map((v, i) => v - rev[i]);
         for (let y = 0; y < YEARS; y++) grossByYear[y] += gross[y];
         const perUnitUsd = gpuCapexPerUnitUsd(g, inputState);
@@ -3449,6 +3469,7 @@
 
     // ---------- renderers ----------
     function renderCards(data) {
+      if (typeof syncNeoNet === 'function') syncNeoNet();   // rev94: 사이드바 순단가 표시 갱신
       const root = document.getElementById('summaryCards');
       const isRack = data.key === 'rack';
       const baseline = getBaselineData();
@@ -5797,7 +5818,9 @@
             <span class="s-lab md">${t('labelNeoPrice')}</span>
             <span class="s-val"><span class="s-selwrap"><select class="s-sel" data-neo-key aria-label="${escAttr(t('labelNeoPrice'))}">${priceOpts}</select></span><span class="u"><input type="number" min="0" max="100" step="0.01" value="${priceVal}" data-input="neoPrice_${priceKey}" aria-label="${escAttr(t('labelNeoPrice'))}" /></span><span class="unit ins">$/GPU·h</span></span>
           </div>
+          ${ctlSlider('neoDiscountPct', t('labelNeoDiscount'))}
           ${ctlSlider('neoMarginPct', t('labelNeoMargin'))}
+          <div class="s-row neo-net" data-neo-net>${neoNetRowHtml()}</div>
           ${ctlSlider('neoUtilPct', t('labelNeoUtil'))}
         </section>
 `;
@@ -7373,6 +7396,7 @@
       liveMetricsFrame = requestAnimationFrame(() => {
         liveMetricsFrame = null;
         const data = getActiveData();
+        syncNeoNet();
         renderCards(data);
         if ((state.activeView === 'superpod' || state.activeView === 'gpu') && typeof PODFIN !== 'undefined') PODFIN.refresh(data);
         if (!document.getElementById('chartWrap')) return;
