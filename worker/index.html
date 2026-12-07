@@ -160,44 +160,67 @@
     body:has(.is-rental) .side-thumb { display: none; }
     .ri-model-sidebar { display: none; }
     .dashboard-grid.is-rental .ri-model-sidebar { display: block; flex: 0 0 var(--side-w); position: sticky; top: 0; padding: 65px var(--side-pad) 35px; }
-    .ri-model-sidebar h2 { margin: 0 0 18px; font-size: 21px; font-weight: 650; color: #17282d; }
-    .ri-model-list { display: grid; gap: 6px; }
-    .ri-model-list button { display: block; width: 100%; background: #fff; border: 1px solid #d8e1e2; padding: 13px 17px; color: #263b40; text-align: left; font: inherit; font-weight: 600; cursor: pointer; }
-    .ri-model-list button:hover { border-color: #477d84; }
-    .ri-model-list button[aria-pressed="true"] { background: #182629; color: white; border-color: #182629; }
-    .ri-model-list button:focus-visible { outline: 2px solid #00899c; outline-offset: 2px; }
+    .ri-model-sidebar h2 { margin: 0 0 17.3px; font-size: 18px; font-weight: 600; color: var(--g60); line-height: 24.4px; }
+    .ri-model-list { display: grid; gap: 8px; }
+    .ri-model-list button { display: flex; align-items: center; width: 100%; height: 42px; background: #fff; border: var(--hair) solid var(--gcc); padding: 0 16px; color: var(--g77); text-align: left; font: inherit; font-size: 15px; font-weight: 500; line-height: 1; cursor: pointer; }
+    .ri-model-list button:hover { color: var(--k100); border-color: var(--g77); }
+    .ri-model-list button[aria-pressed="true"] { background: var(--k100); color: #fff; border-color: var(--k100); font-weight: 600; }
+    .ri-model-list button:focus-visible { outline: 2px solid var(--k100); outline-offset: 2px; }
     .dashboard-grid.is-rental .results-area { margin-left: 150px; padding-top: 65px; }
-    .rental-index { color: #17282d; font-variant-numeric: tabular-nums; }
-    .ri-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 0 0 18px; border-bottom: 1px solid #c6d5d8; }
-    .ri-head h2 { margin: 0 0 6px; font-size: 30px; letter-spacing: -.025em; }
-    .ri-head p { margin: 0; color: #546a70; font-size: 15px; }
-    .ri-chart { background: white; }
-    .ri-chart svg { display: block; width: 100%; height: auto; margin-top: 15px; overflow: visible; }
-    .ri-chart svg:focus-visible { outline: 2px solid #4797a2; outline-offset: 3px; }
-    .ri-axis { font-size: 13px; fill: #597078; }
-    .ri-status { margin: 15px 0; color: #526569; }
+    .rental-index { color: var(--g60); font-variant-numeric: tabular-nums; }
+    .ri-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 0 0 20px; border-bottom: var(--hair) solid var(--gcc); }
+    .ri-head h2 { margin: 0 0 8px; font-size: 28px; font-weight: 700; color: var(--k100); line-height: 1.2; letter-spacing: -0.015em; }
+    .ri-head p { margin: 0; color: var(--g77); font-size: 13px; line-height: 17.1px; }
+    .ri-chart { background: #fff; }
+    .ri-chart svg { display: block; width: 100%; height: auto; margin-top: 18px; overflow: visible; }
+    .ri-chart svg:focus-visible { outline: 2px solid var(--k100); outline-offset: 3px; }
+    .ri-axis { font-size: 12px; fill: var(--g77); }
+    .ri-status { margin: 15px 0; color: var(--g77); font-size: 13px; }
     .ri-status:empty { display: none; }
-    .ri-status button { background: white; border: 1px solid #91a4a9; padding: 4px 12px; }
-    .ri-actions { display: flex; gap: 8px; margin: 18px 0 0; }
-    .ri-actions button { background: #fff; color: #111; border: 1px solid #222; padding: 8px 18px; cursor: pointer; font: inherit; font-weight: 600; }
-    .ri-actions button[aria-expanded="true"] { background: #111; color: #fff; }
-    .ri-actions button:focus-visible { outline: 2px solid #00899c; outline-offset: 3px; }
+    .ri-status button { background: #fff; border: var(--hair) solid var(--gcc); padding: 4px 12px; color: var(--g60); font: inherit; cursor: pointer; }
+    .ri-actions { display: flex; gap: 8px; margin: 22px 0 0; }
+    .ri-actions button { height: 42px; min-width: 110px; background: #fff; color: var(--g77); border: var(--hair) solid var(--gcc); padding: 0 18px; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; line-height: 1; }
+    .ri-actions button:hover { color: var(--k100); border-color: var(--g77); }
+    .ri-actions button[aria-expanded="true"] { background: var(--k100); color: #fff; border-color: var(--k100); font-weight: 600; }
+    .ri-actions button:focus-visible { outline: 2px solid var(--k100); outline-offset: 3px; }
     .ri-summary { margin-top: 12px; }
     .ri-summary[hidden] { display: none; }
-    #ri-today { padding: 14px 16px; background: #f4f8f8; font-weight: 600; }
-    .ri-data h3 { margin: 25px 0 12px; font-size: 21px; }
-    .ri-export-row { display: flex; align-items: center; justify-content: flex-end; gap: 16px; margin: 10px 0; }
-    .ri-export-row h3 { flex: 1; margin: 12px 0 0; }
-    .ri-export-row button { color: #233b40; background: white; border: 1px solid #9badb0; cursor: pointer; font: inherit; padding: 6px 13px; }
-    .ri-export-row button:focus-visible { outline: 2px solid #00899c; outline-offset: 2px; }
+    #ri-today { padding: 15px 16px; background: var(--gf9); color: var(--k100); font-size: 15px; font-weight: 600; }
+    .ri-data h3 { margin: 25px 0 12px; font-size: 18px; font-weight: 600; color: var(--g60); line-height: 24.4px; }
+    .ri-export-row { display: flex; align-items: center; justify-content: flex-end; gap: 16px; margin: 28px 0 12px; }
+    #ri-month .ri-export-row { margin-top: 10px; }
+    .ri-export-row h3 { flex: 1; margin: 0; }
+    .ri-export-row button { height: 32px; color: var(--g60); background: #fff; border: var(--hair) solid var(--gcc); cursor: pointer; font: inherit; font-size: 13px; font-weight: 500; padding: 0 14px; }
+    .ri-export-row button:hover { color: var(--k100); border-color: var(--g77); }
+    .ri-export-row button:focus-visible { outline: 2px solid var(--k100); outline-offset: 2px; }
     .ri-export-row button:disabled { opacity: .5; cursor: default; }
-    .ri-table { max-height: 430px; overflow: auto; }
+    .ri-table { max-height: 430px; overflow: auto; border-top: 2px solid var(--k100); }
     .ri-table table { border-collapse: separate; border-spacing: 0; width: 100%; }
-    .ri-table td,.ri-table th { border-bottom: 1px solid #e2e9ea; padding: 10px 16px; text-align: right; }
+    .ri-table td,.ri-table th { border-bottom: var(--hair) solid var(--gcc); padding: 11px 16px; text-align: right; font-size: 15px; }
+    .ri-table td { color: var(--k100); font-weight: 500; }
+    .ri-table td:first-child { color: var(--g60); font-weight: 400; }
     .ri-table td:first-child,.ri-table th:first-child { text-align: left; }
-    .ri-table th { position: sticky; top: 0; background: #f4f8f8; }
+    .ri-table th { position: sticky; top: 0; background: var(--gf4); color: var(--g60); font-size: 13px; font-weight: 600; }
+    /* 헤더 프리셋 바: 현재 입력값을 이름 붙여 저장(브라우저 localStorage) · 클릭으로 불러오기 */
+    .presets { position: absolute; left: 820px; right: 135px; top: 97px; max-height: 76px; overflow-y: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; align-content: flex-start; gap: 8px; z-index: 3; }
+    .preset { display: inline-flex; align-items: center; height: 34px; border: var(--hair) solid var(--gcc); background: #fff; }
+    .preset:hover { border-color: var(--g77); }
+    .preset button { border: 0; background: transparent; cursor: pointer; font: inherit; height: 100%; }
+    .preset-apply { max-width: 220px; padding: 0 4px 0 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 500; color: var(--g60); line-height: 1; }
+    .preset-apply:hover { color: var(--k100); }
+    .preset-ico { width: 24px; display: inline-flex; align-items: center; justify-content: center; color: var(--ga5); }
+    .preset-ico:last-child { margin-right: 3px; }
+    .preset-ico:hover { color: var(--k100); }
+    .preset-ico svg { width: 12px; height: 12px; display: block; }
+    .preset.applied { background: var(--k100); border-color: var(--k100); }
+    .preset.applied .preset-apply { color: #fff; font-weight: 600; }
+    .preset.applied .preset-ico { color: var(--ga5); }
+    .preset.applied .preset-ico:hover { color: #fff; }
+    .preset-name { width: 170px; height: 100%; border: 0; outline: 0; padding: 0 12px; background: transparent; font: inherit; font-size: 14px; font-weight: 600; color: var(--k100); box-shadow: inset 0 -2px 0 var(--pantone-1585c); }
+    .preset-save { height: 34px; padding: 0 14px; border: var(--hair) solid var(--k100); background: var(--k100); color: #fff; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; }
+    .preset-save:hover { background: #fff; color: var(--k100); }
     .view-tabs { position: absolute; left: 667.5px; right: 135px; bottom: -2px; display: flex; align-items: flex-end; gap: 16.4px; z-index: 2; }
-    .view-tab[data-view="finance"] { margin-left: auto; }
+    .view-tab[data-view="rental-index"] { margin-left: auto; }
     .view-tab {
       height: 35.1px; padding: 5px 22.7px 0; border: 2px solid #909090; border-bottom: 0; background: #fff;
       color: #909090; font-size: 19px; font-weight: 500; line-height: 1; white-space: nowrap;
@@ -1175,11 +1198,10 @@
         <button type="button" class="lang-link on" data-lang="ko">KOR</button>
         <button type="button" class="lang-link" data-lang="en">ENG</button>
       </div>
+      <div class="presets" id="presetBar" role="group" aria-label="Presets"></div>
       <nav class="view-tabs" aria-label="Model tabs">
         <button type="button" class="view-tab active" data-view="superpod">GPU 임대</button>
-        <button type="button" class="view-tab" data-view="compare">모델 비교</button>
         <button type="button" class="view-tab" data-view="rental-index">Rental Price Index</button>
-        <button type="button" class="view-tab" data-view="finance">재무구조</button>
       </nav>
     </header>
 
@@ -2478,6 +2500,84 @@
     let gpuTypes = cloneGpuTypes(GPU_DEFAULTS);
     let facility = { pod: makeFacilityModel('pod'), rack: makeFacilityModel('rack') };
     let state = { ...DEFAULTS };
+
+    // ---- 프리셋: 현재 설정값 전체(입력 상태 · 카드 단가/스펙 · 시설비 모델 · 조달 가정)를 이름 붙여 저장 ----
+    // 저장 위치는 이 브라우저의 localStorage — 보고 있는 탭과 언어는 프리셋에 포함하지 않는다
+    const PRESET_KEY = 'aidc.presets.v1';
+    let presets = [];
+    try { const saved = JSON.parse(localStorage.getItem(PRESET_KEY)); if (Array.isArray(saved)) presets = saved.filter(p => p && p.id && p.data); } catch { /* 저장소 사용 불가 시 빈 목록 */ }
+    let presetEditingId = null, presetAppliedId = null;
+    function presetPersist() { try { localStorage.setItem(PRESET_KEY, JSON.stringify(presets)); return true; } catch { return false; } }
+    function presetSnapshot() {
+      const { activeView, lang, ...rest } = state;
+      const fin = (typeof PODFIN !== 'undefined' && PODFIN.getP) ? { ...PODFIN.getP() } : null;
+      return JSON.parse(JSON.stringify({ v: 1, state: rest, systems, rackTypes, gpuTypes, facility, customRates: [...customB300Rates], fin }));
+    }
+    function presetApply(id) {
+      const p = presets.find(x => x.id === id); if (!p) return;
+      const d = JSON.parse(JSON.stringify(p.data));
+      const view = state.activeView, lang = state.lang;
+      systems = d.systems; rackTypes = d.rackTypes; gpuTypes = d.gpuTypes; facility = d.facility;
+      state = { ...DEFAULTS, ...d.state, activeView: view, lang };
+      // 저장 당시 B300 단가를 그대로 유지 — 이후 도착하는 지수 값이 덮어쓰지 않도록 수동값으로 표시
+      customB300Rates.clear(); ['neo', 'A', 'B', ...(d.customRates || [])].forEach(k => customB300Rates.add(k));
+      if (d.fin && typeof PODFIN !== 'undefined' && PODFIN.getP) { Object.assign(PODFIN.getP(), d.fin); if (PODFIN.syncSidebar) PODFIN.syncSidebar(); }
+      presetAppliedId = id;
+      buildControls(); render(); renderPresets();
+    }
+    function presetSave() {
+      const en = state.lang === 'en';
+      let n = presets.length + 1; const base = en ? 'Preset ' : '프리셋 ';
+      while (presets.some(p => p.name === base + n)) n++;
+      const p = { id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: base + n, savedAt: new Date().toISOString(), data: presetSnapshot() };
+      presets.push(p);
+      if (!presetPersist()) { presets.pop(); alert(en ? 'Could not save the preset in this browser.' : '이 브라우저에 프리셋을 저장하지 못했습니다.'); return; }
+      presetAppliedId = p.id; presetEditingId = p.id; renderPresets();
+    }
+    function presetRenameCommit(id, value) {
+      const p = presets.find(x => x.id === id); const name = String(value || '').trim().slice(0, 40);
+      if (p && name) { p.name = name; presetPersist(); }
+      presetEditingId = null; renderPresets();
+    }
+    function renderPresets() {
+      const bar = document.getElementById('presetBar'); if (!bar) return;
+      const en = state.lang === 'en';
+      const pen = '<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1.5 10.5 L2 8 L8.5 1.5 L10.5 3.5 L4 10 Z"/></svg>';
+      const x = '<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 2 L10 10 M10 2 L2 10"/></svg>';
+      bar.innerHTML = presets.map(p => p.id === presetEditingId
+        ? `<span class="preset editing"><input class="preset-name" type="text" maxlength="40" value="${escAttr(p.name)}" data-preset-name="${p.id}" aria-label="${en ? 'Preset name' : '프리셋 이름'}" /></span>`
+        : `<span class="preset ${p.id === presetAppliedId ? 'applied' : ''}"><button type="button" class="preset-apply" data-preset-apply="${p.id}" title="${escAttr(p.name)} — ${en ? 'click to load' : '클릭하면 불러옵니다'}">${escAttr(p.name)}</button><button type="button" class="preset-ico" data-preset-rename="${p.id}" title="${en ? 'Rename' : '이름 수정'}" aria-label="${en ? 'Rename' : '이름 수정'}">${pen}</button><button type="button" class="preset-ico" data-preset-del="${p.id}" title="${en ? 'Delete' : '삭제'}" aria-label="${en ? 'Delete' : '삭제'}">${x}</button></span>`
+      ).join('') + `<button type="button" class="preset-save" data-preset-save title="${en ? 'Save the current settings as a preset' : '지금 설정된 값을 프리셋으로 저장'}">${en ? '+ Save current settings' : '+ 현재 설정 저장'}</button>`;
+      const input = bar.querySelector('.preset-name');
+      if (input) { input.focus(); input.select(); }
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const bar = document.getElementById('presetBar'); if (!bar) return;
+      bar.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        e.stopPropagation();
+        if (b.dataset.presetSave !== undefined) presetSave();
+        else if (b.dataset.presetApply) presetApply(b.dataset.presetApply);
+        else if (b.dataset.presetRename) { presetEditingId = b.dataset.presetRename; renderPresets(); }
+        else if (b.dataset.presetDel) {
+          const p = presets.find(q => q.id === b.dataset.presetDel);
+          if (p && confirm(state.lang === 'en' ? `Delete preset "${p.name}"?` : `프리셋 "${p.name}"을(를) 삭제할까요?`)) {
+            presets = presets.filter(q => q !== p); if (presetAppliedId === p.id) presetAppliedId = null; presetPersist(); renderPresets();
+          }
+        }
+      });
+      bar.addEventListener('keydown', e => {
+        const i = e.target.closest('.preset-name'); if (!i) return;
+        e.stopPropagation();
+        if (e.key === 'Enter') { e.preventDefault(); presetRenameCommit(i.dataset.presetName, i.value); }
+        else if (e.key === 'Escape') { presetEditingId = null; renderPresets(); }
+      });
+      bar.addEventListener('focusout', e => { const i = e.target.closest('.preset-name'); if (i && presetEditingId === i.dataset.presetName) presetRenameCommit(i.dataset.presetName, i.value); });
+      // 값을 바꾸면 '적용됨' 표시 해제 (프리셋과 달라졌으므로)
+      const clearApplied = e => { if (presetAppliedId && !e.target.closest('#presetBar')) { presetAppliedId = null; renderPresets(); } };
+      document.addEventListener('input', clearApplied); document.addEventListener('change', clearApplied);
+      renderPresets();
+    });
 
     // ---- 공통 물리 제약 (연면적·부대공간) ----
     // 부대공간 = 전력비례분 x (IT수전/4,800kW) + 고정분(코어·복도 등, 전력과 무관)
@@ -5872,7 +5972,7 @@
   const grids = [];
   for (let i=0; i<=Math.round((high-low)/step); i++) {
     const value = low+i*step, v=y(value);
-    grids.push(`<line x1="${left}" x2="${right}" y1="${v}" y2="${v}" stroke="#dce6e9" stroke-dasharray="3 5"/><text x="${left-13}" y="${v+5}" text-anchor="end">$${value.toFixed(2)}</text>`);
+    grids.push(`<line x1="${left}" x2="${right}" y1="${v}" y2="${v}" stroke="#e2e2e2" stroke-dasharray="2 4"/><text x="${left-13}" y="${v+5}" text-anchor="end">$${value.toFixed(2)}</text>`);
   }
   const span = Math.round((end-start)/day), ticks = Math.min(span, 9);
   for (let i=0; i<=ticks; i++) {
@@ -5887,18 +5987,18 @@
     const points = rows.slice(runStart,i+1).map((r,j)=>`${x(dates[runStart+j])} ${y(r.price)}`);
     const line='M'+points.join(' L');
     lines.push(line);
-    if (runStart===i) singles.push(`<circle cx="${x(dates[i])}" cy="${y(rows[i].price)}" r="3" fill="#008aa0"/>`);
+    if (runStart===i) singles.push(`<circle cx="${x(dates[i])}" cy="${y(rows[i].price)}" r="3" fill="#000"/>`);
     else areas.push(`${line} L${x(dates[i])} ${bottom} L${x(dates[runStart])} ${bottom} Z`);
     runStart=i+1;
   }
   container.innerHTML=`<svg viewBox="0 0 1110 321" tabindex="0" role="img" aria-label="${modelLabel} ${label('일별 임대료. 좌우 방향키로 날짜별 가격 확인','daily rental price. Use arrow keys to explore daily prices')}">
-    <defs><linearGradient id="ri-fill" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0%" stop-color="#38bbcd" stop-opacity=".35"/><stop offset="100%" stop-color="#a8e6eb" stop-opacity=".12"/></linearGradient></defs>
+    <defs><linearGradient id="ri-fill" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0%" stop-color="#000" stop-opacity=".10"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
     <g class="ri-axis">${grids.join('')}</g><path d="${areas.join(' ')}" fill="url(#ri-fill)"/>
-    <path d="${lines.join(' ')}" fill="none" stroke="#00899c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>${singles.join('')}
+    <path d="${lines.join(' ')}" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${singles.join('')}
     <g class="ri-detail" visibility="hidden" pointer-events="none">
-      <circle r="5" fill="#00899c" stroke="white" stroke-width="2.5"/>
-      <g class="ri-bubble"><rect width="134" height="51" rx="6" fill="white" stroke="#a4ced4"/>
-      <text x="12" y="19" fill="#475d63" font-size="13"></text><text x="12" y="39" fill="#005b68" font-size="16" font-weight="700"></text></g>
+      <circle r="5" fill="#ff6a13" stroke="white" stroke-width="2.5"/>
+      <g class="ri-bubble"><rect width="134" height="51" fill="white" stroke="#000" stroke-width="1"/>
+      <text x="12" y="19" fill="#777" font-size="12"></text><text x="12" y="39" fill="#000" font-size="16" font-weight="600"></text></g>
     </g></svg>`;
   const svg=container.querySelector('svg'), detail=svg.querySelector('.ri-detail');
   const bubble=detail.querySelector('.ri-bubble'), fields=bubble.querySelectorAll('text');
@@ -6417,6 +6517,7 @@
       });
       document.querySelectorAll('.lang-link').forEach(b => b.classList.toggle('on', b.dataset.lang === state.lang));
       fitTabWidths();
+      renderPresets();
       const f = document.getElementById('siteFooter');
       if (f) f.textContent = t('footer');
       document.documentElement.lang = state.lang;
@@ -6601,6 +6702,7 @@
     // rev11: 시나리오 프리셋 제거 — '기본값' 재적용만 유지
     function applyScenario() {
       customB300Rates.clear();
+      presetAppliedId = null; presetEditingId = null;
       const currentView = state.activeView;
       const currentLang = state.lang;
       systems = cloneSystems(SYSTEM_DEFAULTS);
@@ -8767,7 +8869,7 @@
       if (scenarioButton) {
         scenarioButton.classList.remove('spin'); void scenarioButton.offsetWidth; scenarioButton.classList.add('spin');
         scenarioButton.addEventListener('animationend', () => scenarioButton.classList.remove('spin'), { once: true });
-        applyScenario(scenarioButton.dataset.scenario); return;
+        applyScenario(scenarioButton.dataset.scenario); renderPresets(); return;
       }
 
       const opButton = event.target.closest('[data-op-mode]');
