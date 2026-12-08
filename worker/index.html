@@ -6012,17 +6012,17 @@
     const points = rows.slice(runStart,i+1).map((r,j)=>`${x(dates[runStart+j])} ${y(r.price)}`);
     const line='M'+points.join(' L');
     lines.push(line);
-    if (runStart===i) singles.push(`<circle cx="${x(dates[i])}" cy="${y(rows[i].price)}" r="3" fill="#000"/>`);
+    if (runStart===i) singles.push(`<circle cx="${x(dates[i])}" cy="${y(rows[i].price)}" r="3" fill="#76b900"/>`);
     else areas.push(`${line} L${x(dates[i])} ${bottom} L${x(dates[runStart])} ${bottom} Z`);
     runStart=i+1;
   }
   container.innerHTML=`<svg viewBox="0 0 1110 321" tabindex="0" role="img" aria-label="${modelLabel} ${label('일별 임대료. 좌우 방향키로 날짜별 가격 확인','daily rental price. Use arrow keys to explore daily prices')}">
-    <defs><linearGradient id="ri-fill" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0%" stop-color="#000" stop-opacity=".10"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
+    <defs><linearGradient id="ri-fill" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0%" stop-color="#76b900" stop-opacity=".30"/><stop offset="100%" stop-color="#76b900" stop-opacity="0"/></linearGradient></defs>
     <g class="ri-axis">${grids.join('')}</g><path d="${areas.join(' ')}" fill="url(#ri-fill)"/>
-    <path d="${lines.join(' ')}" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${singles.join('')}
+    <path d="${lines.join(' ')}" fill="none" stroke="#76b900" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${singles.join('')}
     <g class="ri-detail" visibility="hidden" pointer-events="none">
-      <circle r="5" fill="#ff6a13" stroke="white" stroke-width="2.5"/>
-      <g class="ri-bubble"><rect width="134" height="51" fill="white" stroke="#000" stroke-width="1"/>
+      <circle r="5" fill="#76b900" stroke="white" stroke-width="2.5"/>
+      <g class="ri-bubble"><rect width="134" height="51" fill="white" stroke="#76b900" stroke-width="1"/>
       <text x="12" y="19" fill="#777" font-size="12"></text><text x="12" y="39" fill="#000" font-size="16" font-weight="600"></text></g>
     </g></svg>`;
   const svg=container.querySelector('svg'), detail=svg.querySelector('.ri-detail');
