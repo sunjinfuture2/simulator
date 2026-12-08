@@ -202,27 +202,29 @@
     .ri-table td:first-child,.ri-table th:first-child { text-align: left; }
     .ri-table th { position: sticky; top: 0; background: var(--gf4); color: var(--g60); font-size: 13px; font-weight: 600; }
     /* 헤더 프리셋 바: 현재 입력값을 이름 붙여 저장(브라우저 localStorage) · 클릭으로 불러오기 */
-    .presets { position: absolute; left: 820px; right: 135px; top: 97px; display: flex; flex-wrap: wrap; justify-content: flex-end; align-content: flex-start; gap: 8px; z-index: 3; }
+    .presets { position: absolute; left: 820px; right: 135px; top: 97px; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; row-gap: 8px; z-index: 3; }
     .app:has(.dashboard-grid.is-rental) .presets { display: none; }
-    .preset { position: relative; display: inline-flex; align-items: center; height: 34px; border: var(--hair) solid var(--gcc); background: #fff; }
-    .preset:hover { border-color: var(--g77); }
-    .preset button { border: 0; background: transparent; cursor: pointer; font: inherit; height: 100%; }
-    .preset-apply { max-width: 220px; padding: 0 4px 0 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 500; color: var(--g60); line-height: 1; }
-    .preset-apply:hover { color: var(--k100); }
-    .preset-ico { width: 24px; display: inline-flex; align-items: center; justify-content: center; color: var(--ga5); }
-    .preset-ico:last-child { margin-right: 3px; }
-    .preset-ico:hover { color: var(--k100); }
-    .preset-ico svg { width: 13px; height: 13px; display: block; }
-    .preset-menu { position: absolute; top: calc(100% + 4px); right: -0.5px; min-width: 116px; padding: 4px 0; background: #fff; border: var(--hair) solid var(--k100); z-index: 20; display: flex; flex-direction: column; }
+    /* 시안: 박스 없는 텍스트형 — 선택된 프리셋만 검정 + 저장 아이콘, 나머지는 회색 · 끝에 세로선과 + */
+    .preset { position: relative; display: inline-flex; align-items: center; height: 28px; margin-right: 20px; color: var(--ga5); }
+    .preset.applied { color: var(--k100); }
+    .preset button { border: 0; background: transparent; cursor: pointer; font: inherit; color: inherit; height: 100%; }
+    .preset .preset-apply { max-width: 240px; padding: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 20px; font-weight: 700; line-height: 27px; letter-spacing: -0.015em; }
+    .preset:not(.applied):hover { color: var(--g60); }
+    .preset-ico { display: inline-flex; align-items: center; justify-content: center; }
+    .preset-ico.disk { width: 15px; margin-left: 10px; }
+    .preset-ico.disk svg { width: 15px; height: 15px; display: block; }
+    .preset-ico.dots { width: 12px; margin-left: 4px; }
+    .preset.applied .preset-ico.dots { margin-left: 6px; }
+    .preset-ico.dots svg { width: 4px; height: 14px; display: block; }
+    .preset.applied .preset-ico:hover { color: var(--g60); }
+    .preset-menu { position: absolute; top: calc(100% + 6px); right: 0; min-width: 116px; padding: 4px 0; background: #fff; border: var(--hair) solid var(--k100); z-index: 20; display: flex; flex-direction: column; }
     .preset .preset-menu button { height: 34px; padding: 0 14px; text-align: left; font-size: 14px; font-weight: 500; color: var(--g60); white-space: nowrap; }
     .preset .preset-menu button:hover { background: var(--gf4); color: var(--k100); }
-    .preset.applied { background: var(--k100); border-color: var(--k100); }
-    .preset.applied .preset-apply { color: #fff; font-weight: 600; }
-    .preset.applied .preset-ico { color: var(--ga5); }
-    .preset.applied .preset-ico:hover { color: #fff; }
-    .preset-name { width: 170px; height: 100%; border: 0; outline: 0; padding: 0 12px; background: transparent; font: inherit; font-size: 14px; font-weight: 600; color: var(--k100); box-shadow: inset 0 -2px 0 var(--pantone-1585c); }
-    .preset-save { height: 34px; padding: 0 14px; border: var(--hair) solid var(--k100); background: var(--k100); color: #fff; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; }
-    .preset-save:hover { background: #fff; color: var(--k100); }
+    .preset-name { width: 170px; height: 100%; border: 0; outline: 0; padding: 0; background: transparent; font: inherit; font-size: 20px; font-weight: 700; letter-spacing: -0.015em; color: var(--k100); box-shadow: inset 0 -2px 0 var(--pantone-1585c); }
+    .preset-save { display: inline-flex; align-items: center; height: 28px; padding: 0; border: 0; background: transparent; color: var(--k100); cursor: pointer; }
+    .presets.has-items .preset-save::before { content: ""; width: 1px; height: 13px; background: var(--ga5); margin-right: 17px; }
+    .preset-save svg { width: 17px; height: 17px; display: block; }
+    .preset-save:hover { color: var(--g60); }
     .view-tabs { position: absolute; left: 667.5px; right: 135px; bottom: -2px; display: flex; align-items: flex-end; gap: 16.4px; z-index: 2; }
     .view-tab[data-view="rental-index"] { margin-left: auto; }
     .view-tab {
@@ -2546,13 +2548,15 @@
     function renderPresets() {
       const bar = document.getElementById('presetBar'); if (!bar) return;
       const en = state.lang === 'en';
-      const disk = '<svg viewBox="0 0 13 13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="miter"><path d="M1.5 1.5 H9.5 L11.5 3.5 V11.5 H1.5 Z"/><path d="M4 1.5 V4.5 H8.5 V1.5"/><path d="M3.8 11.5 V7.5 H9.2 V11.5"/></svg>';
-      const dots = '<svg viewBox="0 0 13 13" aria-hidden="true" fill="currentColor"><circle cx="6.5" cy="2.2" r="1.2"/><circle cx="6.5" cy="6.5" r="1.2"/><circle cx="6.5" cy="10.8" r="1.2"/></svg>';
+      const disk = '<svg viewBox="0 0 15 15" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1 H11.2 L14 3.8 V14 H1 Z M3.6 2.4 V5.6 H10 V2.4 Z M3.4 8.6 V12.6 H11.6 V8.6 Z"/><rect x="7.6" y="2.4" width="1.5" height="2.2"/></svg>';
+      const dots = '<svg viewBox="0 0 4 14" aria-hidden="true" fill="currentColor"><circle cx="2" cy="2" r="1.3"/><circle cx="2" cy="7" r="1.3"/><circle cx="2" cy="12" r="1.3"/></svg>';
+      const plus = '<svg viewBox="0 0 17 17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 0 V17 M0 8.5 H17"/></svg>';
+      bar.classList.toggle('has-items', presets.length > 0);
       const L = (ko, e) => en ? e : ko;
       bar.innerHTML = presets.map(p => p.id === presetEditingId
         ? `<span class="preset editing"><input class="preset-name" type="text" maxlength="40" value="${escAttr(p.name)}" data-preset-name="${p.id}" aria-label="${L('프리셋 이름', 'Preset name')}" /></span>`
-        : `<span class="preset ${p.id === presetAppliedId ? 'applied' : ''}"><button type="button" class="preset-apply" data-preset-apply="${p.id}" title="${escAttr(p.name)} — ${L('클릭하면 불러옵니다', 'click to load')}">${escAttr(p.name)}</button><button type="button" class="preset-ico" data-preset-overwrite="${p.id}" title="${L('현재 설정을 이 프리셋에 저장', 'Save current settings to this preset')}" aria-label="${L('저장', 'Save')}">${disk}</button><button type="button" class="preset-ico" data-preset-menu="${p.id}" title="${L('더보기', 'More')}" aria-label="${L('더보기', 'More')}" aria-haspopup="menu" aria-expanded="${p.id === presetMenuId}">${dots}</button>${p.id === presetMenuId ? `<span class="preset-menu" role="menu"><button type="button" role="menuitem" data-preset-rename="${p.id}">${L('이름 수정', 'Rename')}</button><button type="button" role="menuitem" data-preset-del="${p.id}">${L('삭제', 'Delete')}</button></span>` : ''}</span>`
-      ).join('') + `<button type="button" class="preset-save" data-preset-save title="${L('지금 설정된 값을 새 프리셋으로 저장', 'Save the current settings as a new preset')}">${L('+ 새 프리셋', '+ New preset')}</button>`;
+        : `<span class="preset ${p.id === presetAppliedId ? 'applied' : ''}"><button type="button" class="preset-apply" data-preset-apply="${p.id}" title="${escAttr(p.name)} — ${L('클릭하면 불러옵니다', 'click to load')}">${escAttr(p.name)}</button>${p.id === presetAppliedId ? `<button type="button" class="preset-ico disk" data-preset-overwrite="${p.id}" title="${L('현재 설정을 이 프리셋에 저장', 'Save current settings to this preset')}" aria-label="${L('저장', 'Save')}">${disk}</button>` : ''}<button type="button" class="preset-ico dots" data-preset-menu="${p.id}" title="${L('더보기', 'More')}" aria-label="${L('더보기', 'More')}" aria-haspopup="menu" aria-expanded="${p.id === presetMenuId}">${dots}</button>${p.id === presetMenuId ? `<span class="preset-menu" role="menu"><button type="button" role="menuitem" data-preset-rename="${p.id}">${L('이름 수정', 'Rename')}</button><button type="button" role="menuitem" data-preset-del="${p.id}">${L('삭제', 'Delete')}</button></span>` : ''}</span>`
+      ).join('') + `<button type="button" class="preset-save" data-preset-save title="${L('새 프리셋 — 지금 설정된 값을 저장', 'New preset — save the current settings')}" aria-label="${L('새 프리셋', 'New preset')}">${plus}</button>`;
       const input = bar.querySelector('.preset-name');
       if (input) { input.focus(); input.select(); }
     }
@@ -2590,9 +2594,6 @@
         else if (e.key === 'Escape') { presetEditingId = null; renderPresets(); }
       });
       bar.addEventListener('focusout', e => { const i = e.target.closest('.preset-name'); if (i && presetEditingId === i.dataset.presetName) presetRenameCommit(i.dataset.presetName, i.value); });
-      // 값을 바꾸면 '적용됨' 표시 해제 (프리셋과 달라졌으므로)
-      const clearApplied = e => { if (presetAppliedId && !e.target.closest('#presetBar')) { presetAppliedId = null; renderPresets(); } };
-      document.addEventListener('input', clearApplied); document.addEventListener('change', clearApplied);
       document.addEventListener('click', e => { if (presetMenuId && !e.target.closest('#presetBar')) { presetMenuId = null; renderPresets(); } });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && presetMenuId) { presetMenuId = null; renderPresets(); } });
       renderPresets();
