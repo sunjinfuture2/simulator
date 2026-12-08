@@ -208,7 +208,8 @@
     .preset { position: relative; display: inline-flex; align-items: center; height: 28px; margin-right: 20px; color: var(--ga5); }
     .preset.applied { color: var(--k100); }
     .preset button { border: 0; background: transparent; cursor: pointer; font: inherit; color: inherit; height: 100%; }
-    .preset .preset-apply { max-width: 240px; padding: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 20px; font-weight: 700; line-height: 27px; letter-spacing: -0.015em; }
+    .preset .preset-apply { max-width: 240px; padding: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 20px; font-weight: 600; line-height: 27px; letter-spacing: -0.015em; }
+    .preset.applied .preset-apply { font-weight: 700; }
     .preset:not(.applied):hover { color: var(--g60); }
     .preset-ico { display: inline-flex; align-items: center; justify-content: center; }
     .preset-ico.disk { width: 15px; margin-left: 10px; }
@@ -220,7 +221,7 @@
     .preset-menu { position: absolute; top: calc(100% + 6px); right: 0; min-width: 116px; padding: 4px 0; background: #fff; border: var(--hair) solid var(--k100); z-index: 20; display: flex; flex-direction: column; }
     .preset .preset-menu button { height: 34px; padding: 0 14px; text-align: left; font-size: 14px; font-weight: 500; color: var(--g60); white-space: nowrap; }
     .preset .preset-menu button:hover { background: var(--gf4); color: var(--k100); }
-    .preset-name { width: 170px; height: 100%; border: 0; outline: 0; padding: 0; background: transparent; font: inherit; font-size: 20px; font-weight: 700; letter-spacing: -0.015em; color: var(--k100); box-shadow: inset 0 -2px 0 var(--pantone-1585c); }
+    .preset-name { width: 170px; height: 100%; border: 0; outline: 0; padding: 0; background: transparent; font: inherit; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; color: var(--k100); box-shadow: inset 0 -1px 0 var(--k100); }
     .preset-save { display: inline-flex; align-items: center; height: 28px; padding: 0; border: 0; background: transparent; color: var(--k100); cursor: pointer; }
     .presets.has-items .preset-save::before { content: ""; width: 1px; height: 13px; background: var(--ga5); margin-right: 17px; }
     .preset-save svg { width: 17px; height: 17px; display: block; }
@@ -2555,7 +2556,7 @@
       const L = (ko, e) => en ? e : ko;
       bar.innerHTML = presets.map(p => p.id === presetEditingId
         ? `<span class="preset editing"><input class="preset-name" type="text" maxlength="40" value="${escAttr(p.name)}" data-preset-name="${p.id}" aria-label="${L('프리셋 이름', 'Preset name')}" /></span>`
-        : `<span class="preset ${p.id === presetAppliedId ? 'applied' : ''}"><button type="button" class="preset-apply" data-preset-apply="${p.id}" title="${escAttr(p.name)} — ${L('클릭하면 불러옵니다', 'click to load')}">${escAttr(p.name)}</button>${p.id === presetAppliedId ? `<button type="button" class="preset-ico disk" data-preset-overwrite="${p.id}" title="${L('현재 설정을 이 프리셋에 저장', 'Save current settings to this preset')}" aria-label="${L('저장', 'Save')}">${disk}</button>` : ''}<button type="button" class="preset-ico dots" data-preset-menu="${p.id}" title="${L('더보기', 'More')}" aria-label="${L('더보기', 'More')}" aria-haspopup="menu" aria-expanded="${p.id === presetMenuId}">${dots}</button>${p.id === presetMenuId ? `<span class="preset-menu" role="menu"><button type="button" role="menuitem" data-preset-rename="${p.id}">${L('이름 수정', 'Rename')}</button><button type="button" role="menuitem" data-preset-del="${p.id}">${L('삭제', 'Delete')}</button></span>` : ''}</span>`
+        : `<span class="preset ${p.id === presetAppliedId ? 'applied' : ''}"><button type="button" class="preset-apply" data-preset-apply="${p.id}" title="${escAttr(p.name)} — ${p.id === presetAppliedId ? L('한 번 더 누르면 선택 해제', 'click again to deselect') : L('클릭하면 불러옵니다', 'click to load')}">${escAttr(p.name)}</button>${p.id === presetAppliedId ? `<button type="button" class="preset-ico disk" data-preset-overwrite="${p.id}" title="${L('현재 설정을 이 프리셋에 저장', 'Save current settings to this preset')}" aria-label="${L('저장', 'Save')}">${disk}</button>` : ''}<button type="button" class="preset-ico dots" data-preset-menu="${p.id}" title="${L('더보기', 'More')}" aria-label="${L('더보기', 'More')}" aria-haspopup="menu" aria-expanded="${p.id === presetMenuId}">${dots}</button>${p.id === presetMenuId ? `<span class="preset-menu" role="menu"><button type="button" role="menuitem" data-preset-rename="${p.id}">${L('이름 수정', 'Rename')}</button><button type="button" role="menuitem" data-preset-del="${p.id}">${L('삭제', 'Delete')}</button></span>` : ''}</span>`
       ).join('') + `<button type="button" class="preset-save" data-preset-save title="${L('새 프리셋 — 지금 설정된 값을 저장', 'New preset — save the current settings')}" aria-label="${L('새 프리셋', 'New preset')}">${plus}</button>`;
       const input = bar.querySelector('.preset-name');
       if (input) { input.focus(); input.select(); }
@@ -2567,7 +2568,11 @@
         e.stopPropagation();
         const menuWas = presetMenuId; presetMenuId = null;
         if (b.dataset.presetSave !== undefined) presetSave();
-        else if (b.dataset.presetApply) presetApply(b.dataset.presetApply);
+        else if (b.dataset.presetApply) {
+          // 선택된 프리셋을 한 번 더 누르면 선택 해제(값은 그대로)
+          if (b.dataset.presetApply === presetAppliedId) { presetAppliedId = null; renderPresets(); }
+          else presetApply(b.dataset.presetApply);
+        }
         else if (b.dataset.presetMenu) { presetMenuId = menuWas === b.dataset.presetMenu ? null : b.dataset.presetMenu; renderPresets(); }
         else if (b.dataset.presetOverwrite) {
           const p = presets.find(q => q.id === b.dataset.presetOverwrite);
