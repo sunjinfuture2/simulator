@@ -45,3 +45,9 @@ npm run deploy
 - `AIDC_Revenue-Structure_Simulator_3y_rev14.6.html`(루트): GitHub Pages용 단일 파일 버전. Rental Price Index 기능과 API 연동이 없습니다.
 - `worker/index.html`(이 폴더): 위 파일에 Rental Price Index 탭·모델 사이드바·API 연동을 더하고 CDN 글꼴 링크를 제거한 배포용 버전입니다.
 - 시뮬레이터 화면을 고칠 때는 두 파일 중 어느 쪽을 바꿀지 정해야 하며, 실제 서비스 주소에 반영되는 것은 `worker/index.html` 입니다.
+
+## 프리셋 공유 저장소
+
+헤더의 프리셋은 D1 `presets` 테이블에 저장되어 어느 기기에서 열어도 같은 목록이 보인다.
+Worker의 `/api/presets`(GET 목록, PUT `/api/presets/{id}` 저장, DELETE 삭제)가 이를 처리한다.
+로그인 절차가 없으므로 사이트 주소를 아는 사람은 누구나 프리셋을 읽고 고치거나 지울 수 있다.

@@ -2509,12 +2509,41 @@
     let state = { ...DEFAULTS };
 
     // ---- 프리셋: 현재 설정값 전체(입력 상태 · 카드 단가/스펙 · 시설비 모델 · 조달 가정)를 이름 붙여 저장 ----
-    // 저장 위치는 이 브라우저의 localStorage — 보고 있는 탭과 언어는 프리셋에 포함하지 않는다
+    // 저장 위치는 서버(D1, /api/presets) — 어느 기기에서 열어도 같은 목록이 보인다. localStorage 는 오프라인 대비 사본.
+    // 보고 있는 탭과 언어는 프리셋에 포함하지 않는다
     const PRESET_KEY = 'aidc.presets.v1';
     let presets = [];
     try { const saved = JSON.parse(localStorage.getItem(PRESET_KEY)); if (Array.isArray(saved)) presets = saved.filter(p => p && p.id && p.data); } catch { /* 저장소 사용 불가 시 빈 목록 */ }
     let presetEditingId = null, presetAppliedId = null, presetMenuId = null;
     function presetPersist() { try { localStorage.setItem(PRESET_KEY, JSON.stringify(presets)); return true; } catch { return false; } }
+    // 서버 동기화: synced 표시가 없는 로컬 프리셋은 올리고, 서버에서 지워진 것은 로컬에서도 지운다
+    function presetPush(p) {
+      return fetch('/api/presets/' + p.id, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: p.name, data: p.data, savedAt: p.savedAt }) })
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); p.synced = true; presetPersist(); return true; })
+        .catch(err => { p.synced = false; presetPersist(); console.warn('preset sync failed', err); return false; });
+    }
+    function presetRemove(id) { return fetch('/api/presets/' + id, { method: 'DELETE' }).catch(err => console.warn('preset delete failed', err)); }
+    let presetSyncing = false;
+    async function presetSync() {
+      if (presetSyncing || presetEditingId) return;
+      presetSyncing = true;
+      try {
+        const r = await fetch('/api/presets', { cache: 'no-store' });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const remote = ((await r.json()).presets || []).filter(p => p && p.id && p.data).map(p => ({ ...p, synced: true }));
+        if (presetEditingId) return;
+        const ids = new Set(remote.map(p => p.id));
+        const pending = presets.filter(p => !p.synced && !ids.has(p.id));
+        const dirty = presets.filter(p => p.synced === false && ids.has(p.id));
+        dirty.forEach(d => { const i = remote.findIndex(p => p.id === d.id); remote[i] = d; });
+        presets = remote.concat(pending);
+        if (presetAppliedId && !presets.some(p => p.id === presetAppliedId)) presetAppliedId = null;
+        if (presetMenuId && !presets.some(p => p.id === presetMenuId)) presetMenuId = null;
+        presetPersist(); renderPresets();
+        for (const p of pending.concat(dirty)) await presetPush(p);
+      } catch (err) { console.warn('preset list unavailable', err); }
+      finally { presetSyncing = false; }
+    }
     function presetSnapshot() {
       const { activeView, lang, ...rest } = state;
       const fin = (typeof PODFIN !== 'undefined' && PODFIN.getP) ? { ...PODFIN.getP() } : null;
@@ -2540,10 +2569,11 @@
       presets.push(p);
       if (!presetPersist()) { presets.pop(); alert(en ? 'Could not save the preset in this browser.' : '이 브라우저에 프리셋을 저장하지 못했습니다.'); return; }
       presetAppliedId = p.id; presetEditingId = p.id; renderPresets();
+      presetPush(p);
     }
     function presetRenameCommit(id, value) {
       const p = presets.find(x => x.id === id); const name = String(value || '').trim().slice(0, 40);
-      if (p && name) { p.name = name; presetPersist(); }
+      if (p && name) { if (p.name !== name) { p.name = name; presetPersist(); presetPush(p); } }
       presetEditingId = null; renderPresets();
     }
     function renderPresets() {
@@ -2579,7 +2609,7 @@
           if (p && confirm(state.lang === 'en' ? `Overwrite preset "${p.name}" with the current settings?` : `프리셋 "${p.name}"에 현재 설정을 덮어쓸까요?`)) {
             const prev = p.data; p.data = presetSnapshot(); p.savedAt = new Date().toISOString();
             if (!presetPersist()) { p.data = prev; alert(state.lang === 'en' ? 'Could not save the preset in this browser.' : '이 브라우저에 프리셋을 저장하지 못했습니다.'); }
-            else presetAppliedId = p.id;
+            else { presetAppliedId = p.id; presetPush(p); }
           }
           renderPresets();
         }
@@ -2587,7 +2617,7 @@
         else if (b.dataset.presetDel) {
           const p = presets.find(q => q.id === b.dataset.presetDel);
           if (p && confirm(state.lang === 'en' ? `Delete preset "${p.name}"?` : `프리셋 "${p.name}"을(를) 삭제할까요?`)) {
-            presets = presets.filter(q => q !== p); if (presetAppliedId === p.id) presetAppliedId = null; presetPersist();
+            presets = presets.filter(q => q !== p); if (presetAppliedId === p.id) presetAppliedId = null; presetPersist(); presetRemove(p.id);
           }
           renderPresets();
         }
@@ -2602,6 +2632,8 @@
       document.addEventListener('click', e => { if (presetMenuId && !e.target.closest('#presetBar')) { presetMenuId = null; renderPresets(); } });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && presetMenuId) { presetMenuId = null; renderPresets(); } });
       renderPresets();
+      presetSync();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && !presetMenuId) presetSync(); });
     });
 
     // ---- 공통 물리 제약 (연면적·부대공간) ----

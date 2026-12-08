@@ -14,3 +14,12 @@ CREATE TABLE IF NOT EXISTS b300_neo (
   price_date TEXT PRIMARY KEY NOT NULL,
   usd_cents INTEGER NOT NULL CHECK (usd_cents >= 0)
 );
+
+-- 시뮬레이터 프리셋(기기 간 공유). data = 설정값 스냅샷 JSON, created_at = 최초 생성 시각(ms, 정렬용).
+CREATE TABLE IF NOT EXISTS presets (
+  id TEXT PRIMARY KEY NOT NULL,
+  name TEXT NOT NULL,
+  data TEXT NOT NULL,
+  saved_at TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);

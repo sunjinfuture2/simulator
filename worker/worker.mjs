@@ -4,6 +4,7 @@
 //   1. scheduled: 매일 23:00 UTC(08:00 KST)에 silicondata.com의 GPU 모델별 임대단가 표를 읽어
 //      D1 데이터베이스(rental_prices 테이블)에 날짜별로 저장(upsert)한다.
 //   2. fetch:     /api/{model}?range=latest|30d|all 로 저장된 일별 단가를 JSON으로 돌려준다.
+//                 /api/presets 는 기기 간에 공유되는 프리셋 저장소(D1 presets 테이블)다.
 //                 그 외 경로는 public/ 폴더의 정적 자산(index.html, 폰트)을 그대로 서빙한다.
 //
 // 바인딩(wrangler.jsonc): DB = D1 `aidc-simulator-prices`, ASSETS = public/ 정적 자산(폰트).
@@ -105,6 +106,49 @@ async function collect(env, now, model) {
   return prices.size;
 }
 
+// 프리셋 공유 저장소: 어느 기기에서 열어도 같은 프리셋 목록이 보이도록 D1(presets 테이블)에 보관한다.
+//   GET    /api/presets        목록
+//   PUT    /api/presets/{id}   생성·이름 변경·덮어쓰기 (본문: { name, data, savedAt })
+//   DELETE /api/presets/{id}   삭제
+// 로그인 절차가 없으므로 주소를 아는 사람은 누구나 읽고 고칠 수 있다.
+const PRESET_MAX_BYTES = 400 * 1024;
+const PRESET_MAX_COUNT = 200;
+async function presetsApi(request, env, url) {
+  const headers = { "Cache-Control": "no-store" };
+  const id = url.pathname.slice("/api/presets".length).replace(/^\//, "");
+  if (!id) {
+    if (request.method !== "GET") return new Response(null, { status: 405, headers: { ...headers, Allow: "GET" } });
+    const { results } = await env.DB.prepare("SELECT id, name, data, saved_at FROM presets ORDER BY created_at, id").all();
+    const presets = [];
+    for (const r of results) {
+      try { presets.push({ id: r.id, name: r.name, savedAt: r.saved_at, data: JSON.parse(r.data) }); } catch { /* 깨진 행은 건너뜀 */ }
+    }
+    return Response.json({ presets }, { headers });
+  }
+  if (!/^[a-z0-9]{4,40}$/.test(id)) return new Response(null, { status: 400, headers });
+  if (request.method === "DELETE") {
+    await env.DB.prepare("DELETE FROM presets WHERE id = ?").bind(id).run();
+    return Response.json({ ok: true }, { headers });
+  }
+  if (request.method !== "PUT") return new Response(null, { status: 405, headers: { ...headers, Allow: "PUT, DELETE" } });
+  const text = await request.text();
+  if (text.length > PRESET_MAX_BYTES) return new Response(null, { status: 413, headers });
+  let body;
+  try { body = JSON.parse(text); } catch { return new Response(null, { status: 400, headers }); }
+  const name = String(body?.name ?? "").trim().slice(0, 40);
+  if (!name || !body.data || typeof body.data !== "object" || Array.isArray(body.data)) return new Response(null, { status: 400, headers });
+  const savedAt = /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(body.savedAt || "") ? body.savedAt : new Date().toISOString();
+  const exists = await env.DB.prepare("SELECT 1 FROM presets WHERE id = ?").bind(id).first();
+  if (!exists) {
+    const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM presets").first("n");
+    if (count >= PRESET_MAX_COUNT) return new Response(null, { status: 409, headers });
+  }
+  await env.DB.prepare(
+    "INSERT INTO presets (id, name, data, saved_at, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET name=excluded.name, data=excluded.data, saved_at=excluded.saved_at"
+  ).bind(id, name, JSON.stringify(body.data), savedAt, Date.now()).run();
+  return Response.json({ ok: true }, { headers });
+}
+
 // 시뮬레이터 화면. 정적 자산 서빙과 같은 캐시 정책(재검증 필수)과 ETag/304를 제공한다.
 let indexEtag;
 async function serveIndex(request) {
@@ -139,6 +183,7 @@ export default {
     }
     if (url.pathname === "/") return serveIndex(request);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+    if (url.pathname === "/api/presets" || url.pathname.startsWith("/api/presets/")) return presetsApi(request, env, url);
     const model = url.pathname.slice("/api/".length);
     if (!MODELS.includes(model)) return new Response(null, { status: 404 });
     const headers = { "Cache-Control": "no-store" };
