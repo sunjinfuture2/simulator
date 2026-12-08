@@ -970,6 +970,52 @@
     .fac-table.dt-wrap { border-bottom: 0; } /* 합계 행 아래 1.5px 선만 남김 (표 테두리와 겹치지 않게) */
     .dt.fac tr.fac-sub td .fac-sum-note, .dt.fac tr.fac-sum td .fac-sum-note { font-size: 13px; font-weight: 400; line-height: 20px; color: var(--ga0); }
     .dt.fac tr.fac-row.fac-overhead .fac-lab, .dt.fac tr.fac-row.fac-extra .fac-lab { font-size: 15px; }
+    /* 시설비 산정 방식 선택(비례견적 | 개략검토단가) · 행 적용/제외 · 행 추가 */
+    .fac-basis { display: flex; align-items: center; flex-wrap: wrap; column-gap: 34px; row-gap: 10px; margin-top: 22px; }
+    .fac-basis-opt { display: inline-flex; align-items: center; font-size: 15px; font-weight: 500; color: var(--ga0); cursor: pointer; line-height: 20px; white-space: nowrap; }
+    .fac-basis-opt input, .dt.fac .rc-chk { appearance: none; -webkit-appearance: none; flex: none; width: 13.9px; height: 13.9px; border: var(--hair) solid var(--g60); background: #fff; margin: 0; position: relative; cursor: pointer; }
+    .fac-basis-opt input { margin-right: 7px; }
+    .fac-basis-opt input:checked, .dt.fac .rc-chk:checked { background: var(--k100); border-color: var(--k100); }
+    .fac-basis-opt input:checked::after, .dt.fac .rc-chk:checked::after { content: ""; position: absolute; left: 4px; top: 1px; width: 3.5px; height: 7.5px; border: solid #fff; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+    .fac-basis-opt.on { color: var(--k100); font-weight: 700; }
+    .fac-basis-opt .amt { margin-left: 8px; font-weight: 500; color: var(--ga0); font-variant-numeric: tabular-nums; }
+    .fac-basis-opt.on .amt { color: var(--g60); }
+    .fac-basis-tools { margin-left: auto; display: inline-flex; column-gap: 18px; }
+    .fac-basis-tools .lnk { font: inherit; font-size: 13px; font-weight: 500; color: var(--g77); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
+    .fac-basis-tools .lnk:hover { color: var(--k100); }
+    .fac-basis + .fac-table { margin-top: 20px; }
+    .dt.fac .fac-toggles { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; row-gap: 8px; margin-top: 35.6px; }
+    .dt.fac .fac-toggles .fac-manual { margin-top: 0; }
+    .dt.fac .fac-lab + .fac-toggles { margin-top: 20px; }
+    .dt.fac .fac-del { font: inherit; font-size: 13px; color: var(--ga0); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .dt.fac .fac-del:hover { color: var(--red); }
+    .dt.fac tr.fac-row.off .fac-lab, .dt.fac tr.fac-row.off .fac-rate, .dt.fac tr.fac-row.off td > .fac-val, .dt.fac tr.fac-row.off .fac-note { opacity: .36; }
+    .dt.fac tr.fac-add-row td { padding: 12px 0 13px; }
+    .dt.fac .fac-add { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border: 1px dashed var(--gcc); background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: var(--g60); line-height: 1; white-space: nowrap; cursor: pointer; }
+    .dt.fac .fac-add:hover { color: var(--k100); border-color: var(--g77); }
+    .dt.fac .fac-est .fac-add { margin-top: 12px; }
+    .dt.fac input.fac-name { font: inherit; font-size: 15px; font-weight: 600; color: var(--k100); width: 150px; border: 0; border-bottom: 1px solid var(--gcc); background: none; padding: 0 0 2px; outline: none; }
+    .dt.fac input.fac-memo { font: inherit; font-size: 14px; line-height: 22px; color: var(--g60); width: 100%; border: 0; border-bottom: 1px solid var(--gcc); background: none; padding: 0 0 2px; outline: none; }
+    .dt.fac input.fac-name:focus, .dt.fac input.fac-memo:focus { border-bottom-color: var(--k100); }
+    /* 개략검토단가 품목 내역표 — 칸을 눌러 바로 수정 */
+    .dt.fac .rc-tbl { table-layout: fixed; }
+    .dt.fac .rc-tbl th, .dt.fac .rc-tbl td { height: auto; padding: 9px 8px 7px 0; vertical-align: top; font-size: 13px; line-height: 18px; }
+    .dt.fac .rc-tbl th { vertical-align: middle; }
+    .dt.fac .rc-tbl th.n, .dt.fac .rc-tbl td.n { padding-right: 10px; }
+    .dt.fac .rc-tbl td.c { text-align: center; padding-right: 0; }
+    .dt.fac .rc-tbl td.c .rc-chk { margin-top: 2px; }
+    .dt.fac .rc-tbl td.amt { font-weight: 600; color: var(--g60); }
+    .dt.fac .rc-ed { min-height: 18px; outline: none; border-bottom: 1px solid transparent; overflow-wrap: anywhere; cursor: text; }
+    .dt.fac .rc-ed:hover { border-bottom-color: var(--gcc); }
+    .dt.fac .rc-ed:focus { border-bottom-color: var(--k100); color: var(--k100); }
+    .dt.fac .rc-ed:empty::before { content: "\2013"; color: var(--gcc); }
+    .dt.fac .rc-ed.nm { font-weight: 600; color: var(--g60); }
+    .dt.fac .rc-ed.sp, .dt.fac .rc-ed.memo { color: var(--ga0); font-size: 12px; line-height: 17px; }
+    .dt.fac .rc-ed.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .dt.fac .rc-tbl tr.off td { opacity: .36; }
+    .dt.fac .rc-tbl tr.off td.c { opacity: 1; }
+    .dt.fac .rc-del { font: inherit; font-size: 16px; line-height: 18px; color: var(--ga0); background: none; border: 0; padding: 0; cursor: pointer; }
+    .dt.fac .rc-del:hover { color: var(--red); }
     /* rev74: OPEX 패널 입력칸 가로 배치 */
     .opex-sec .fac-rate-row { display: flex; flex-wrap: wrap; column-gap: 32px; row-gap: 12px; margin-top: 28.9px; margin-bottom: 10px; }
     .dt.fac td > .fac-rate:last-child { margin-bottom: 10px; }
@@ -1426,7 +1472,7 @@
       supportAreaBase: 300,    // (구) IT 수전용량 비례 부대공간 — greySpaceSqm으로 대체
       supportAreaFixed: 0,   // 전력과 무관한 고정 부대공간(㎡) — 코어·계단·EV·복도·샤프트·창고·벽체 // 부대공간 기준면적(㎡) @ IT 4,800kW — IT 용량 비례 환산
       spaceMode: 'expand', // 'base'([기존]) | 'expand'([확장]) | 'b1'([B1 전체]) — rev13.4 기준안: [확장](신축 전력동 700㎡ 확정)
-      facMode: 'remodel',      // rev56: 시설 공사 방식 — 'remodel'(신축 제외, 리모델링) | 'both'(신축+리모델링)
+      facBasis: 'ratio',       // 시설비 산정 방식 — 'ratio'(비례견적) | 'rough'(개략검토단가). 체크된 한 쪽만 시설 CAPEX에 반영
       energyCostRate: 121.7,
       basicChargeKwMonth: 9810,
       fxKrwUsd: 1400,           // rev58: 사업계획 계획환율 1달러 = 1,400원
@@ -1920,18 +1966,87 @@
       blSwOpex: { ko: 'AI Enterprise 구독료(연)', en: 'AI Enterprise subscription (per yr)' },
       blDep: { ko: '감가상각(누적)', en: 'Depreciation (cum.)' },
       facilityTitle: { ko: '시설비 CAPEX 세부 내역', en: 'Facility CAPEX Breakdown' },
-      facilityDesc: { ko: "신축·리모델링 기준 시설비 계산표입니다. 각 항목 수치 아래 입력칸에서 예산을 직접 조정(Scalable)할 수 있으며, 적용 중인 시설 유형의 합계가 시설 CAPEX에 자동 반영됩니다. 상단 '시설 유형' 토글로 신축/리모델링을 전환할 수 있습니다.", en: "Facility cost breakdown for new build vs. remodel. Each item's budget can be adjusted directly (scalable) in the input below its value; the total of the applied facility type feeds Facility CAPEX automatically. Use the 'Facility Type' toggle above to switch between new build and remodel." },
+      facBasisRatio: { ko: '비례견적', en: 'Proportional estimate' },
+      facBasisRough: { ko: '개략검토단가', en: 'Rough-order estimate' },
+      facBasisAria: { ko: '시설비 산정 방식 선택', en: 'Facility CAPEX basis' },
+      facOnToggle: { ko: '적용', en: 'Include' },
+      facOffCell: { ko: '제외', en: 'excluded' },
+      facRoughBadge: { ko: '내역 합산', en: 'Itemized' },
+      facAddRowDirect: { ko: '직접공사비 행 추가', en: 'Add direct-cost row' },
+      facAddRowExtra: { ko: '별도 항목 행 추가 (공통비·예비비 미적용)', en: 'Add separate row (no overhead or contingency)' },
+      facCustomName: { ko: '항목명', en: 'Item name' },
+      facCustomMemo: { ko: '내용 입력', en: 'Description' },
+      facCustomLogicDirect: { ko: '추가 항목 — 고정 금액, 직접공사비에 합산(설계/감리·공통비·예비비 적용)', en: 'Added item — fixed amount in direct cost (design/supervision, overhead and contingency apply)' },
+      facCustomLogicExtra: { ko: '추가 항목 — 고정 금액, 공통비·예비비 없이 별도 합산', en: 'Added item — fixed amount added separately (no overhead or contingency)' },
+      facDelRow: { ko: '삭제', en: 'Delete' },
+      facilityDescRatio: { ko: '[비례견적] 「공종별 개략공사비 산정보고서」(2026.11.17)의 공종별 직접공사비를 연면적(건축·구조·통신·소방)과 총 수전(기계·전기)에 비례 연동해 신축 단일 기준으로 산출합니다. 직접공사비 아래에 설계/감리 4%·직접공사 공통비 12%·예비비 20%를 가산하고, 지반조사용역(0.80억)은 공통비·예비비 없이 별도 합산합니다. 행마다 적용 여부·단가·금액(수동 전환)을 바꿀 수 있고, 행을 추가할 수 있습니다. 각 공종의 근거는 행마다 펼쳐 볼 수 있습니다.', en: '[Proportional estimate] Direct cost by trade from the detailed cost estimate (2026-11-17) is scaled with floor area (architecture, structure, telecom, fire) and total power (mechanical, electrical) on a single new-build basis. Design/supervision 4%, overhead 12% and contingency 20% are added below direct cost; the geotechnical service (0.80) is added separately. Each row can be included or excluded, re-rated or overridden, and rows can be added. Expand a row to see its basis.' },
+      facilityDescRough: { ko: '[개략검토단가] {title} — 공종별 내역(수량 × 단가)을 합산한 시설 구축예산 공급가(VAT 별도)를 시설 CAPEX로 반영합니다. 처음에는 요약이 보이고, 분야를 펼치면 품목별 수량·단가·근거를 바로 수정하거나 제외·추가할 수 있습니다. 같은 양식의 엑셀을 올리면 내용이 그대로 반영되고, 현재 내용을 같은 양식의 엑셀·PDF로 내려받을 수 있습니다.', en: '[Rough-order estimate] {title} — the facility budget at supply price (excl. VAT), summed from itemized quantities × unit prices, is used as facility CAPEX. The summary shows first; expand a discipline to edit, exclude or add items. Upload a workbook in the same format to load it, and download the current content as Excel or PDF in the same layout.' },
+      tipFacilityRough: { ko: '분야별 금액 = Σ 수량 × (장비 공급단가 + 시공·설치단가). 시설 직접공사비 → 종합현장경비 → 일반관리·이윤 → 도급공사비 → 발주자 부대비(설계·감리·기타) → 시설 예비비 순으로 가산한 시설 구축예산 공급가(VAT 별도)가 시설 CAPEX입니다. IT 구축 내역은 참고용이며 합계에 넣지 않습니다.', en: 'Discipline amount = Σ qty × (supply price + install price). Facility direct cost → site overhead → G&A and profit → contract cost → owner costs (design, supervision, other) → contingency gives the facility budget at supply price (excl. VAT), used as facility CAPEX. IT build items are for reference and not in the total.' },
+      rcUploadBtn: { ko: '엑셀 업로드', en: 'Upload Excel' },
+      rcXlsxBtn: { ko: '엑셀', en: 'Excel' },
+      rcPdfBtn: { ko: 'PDF', en: 'PDF' },
+      rcItemCount: { ko: '{n}개 항목', en: '{n} items' },
+      rcItTag: { ko: 'IT · 참고', en: 'IT · reference' },
+      rcRefCell: { ko: '참고 · 합계 미포함', en: 'reference · not in total' },
+      rcSumCell: { ko: '내역 합산', en: 'itemized' },
+      rcDiscName: { ko: '분야명', en: 'Discipline name' },
+      rcDiscLogic: { ko: '내역 합산 — Σ 수량 × (장비 공급단가 + 시공·설치단가)', en: 'Itemized — Σ qty × (supply price + install price)' },
+      rcOwnerLogic: { ko: '내역 합산 — Σ 수량 × 단가(백만원)', en: 'Itemized — Σ qty × price (KRW million)' },
+      rcDetailUnit: { ko: '단가: 원 / 금액: 백만원 · VAT·종합간접·발주자비·예비비 별도 · 칸을 눌러 바로 수정하고, 적용 체크를 풀면 합계에서 빠집니다.', en: 'Unit price: KRW / amount: KRW million · excl. VAT, overheads, owner costs and contingency · click a cell to edit; untick Include to drop a row from the total.' },
+      rcOwnerUnit: { ko: '금액·단가: 백만원 / 1식 단위 · 칸을 눌러 바로 수정', en: 'Amounts and prices: KRW million / lump sum · click a cell to edit' },
+      rcColOn: { ko: '적용', en: 'Incl.' },
+      rcColCode: { ko: '코드', en: 'Code' },
+      rcColItem: { ko: '품목 및 규격', en: 'Item & spec' },
+      rcColQty: { ko: '수량', en: 'Qty' },
+      rcColUnit: { ko: '단위', en: 'Unit' },
+      rcColSupply: { ko: '장비 공급단가', en: 'Supply price' },
+      rcColInstall: { ko: '시공·설치단가', en: 'Install price' },
+      rcColAmt: { ko: '금액(백만원)', en: 'Amount (M)' },
+      rcColBasis: { ko: '수량 구분', en: 'Qty basis' },
+      rcColMemo: { ko: '근거 메모', en: 'Basis memo' },
+      rcColRemark: { ko: '비고', en: 'Remark' },
+      rcOwnerColName: { ko: '항목', en: 'Item' },
+      rcOwnerColPrice: { ko: '단가(백만원)', en: 'Price (M)' },
+      rcSum: { ko: '합계', en: 'Total' },
+      rcAddItem: { ko: '행 추가', en: 'Add row' },
+      rcAddDisc: { ko: '분야 추가', en: 'Add discipline' },
+      rcColBudget: { ko: '금액 (공급가)', en: 'Amount (supply)' },
+      rcColNote: { ko: '내용 (주요 품목 · 산정 기준)', en: 'Content (main items & basis)' },
+      rcRowDirect: { ko: '시설 직접공사비', en: 'Facility direct cost' },
+      rcRowDirectNote: { ko: '분야별 직접공사비 소계 — 종합현장경비·일반관리·이윤 산정 기준', en: 'Subtotal of direct cost by discipline — base for site overhead, G&A and profit' },
+      rcSite: { ko: '종합현장경비', en: 'Site overhead' },
+      rcGa: { ko: '종합 일반관리·이윤', en: 'G&A and profit' },
+      rcRowContract: { ko: '시설 도급공사비', en: 'Facility contract cost' },
+      rcRowContractNote: { ko: '시설 직접공사비 + 종합현장경비 + 종합 일반관리·이윤', en: 'Direct cost + site overhead + G&A and profit' },
+      rcDesign: { ko: '설계·엔지니어링', en: 'Design & engineering' },
+      rcCm: { ko: '감리·CM', en: 'Supervision / CM' },
+      rcOwnerLump: { ko: '기타 발주자 부대비', en: 'Other owner costs' },
+      rcRowOwner: { ko: '발주자 부대비 합계', en: 'Owner cost total' },
+      rcRowOwnerNote: { ko: '설계·엔지니어링 + 감리·CM + 기타 발주자 부대비(IST·조사·인허가·인입·인수 등)', en: 'Design & engineering + supervision/CM + other owner costs (IST, surveys, permits, utilities, handover)' },
+      rcCont: { ko: '시설 예비비', en: 'Facility contingency' },
+      rcBaseDirect: { ko: '직접공사비 대비', en: 'Of direct cost' },
+      rcBaseDirectSite: { ko: '직접공사비 + 현장경비 대비', en: 'Of direct cost + site overhead' },
+      rcBaseContract: { ko: '도급공사비 대비', en: 'Of contract cost' },
+      rcBaseContOwner: { ko: '도급공사비 + 발주자 부대비 대비', en: 'Of contract + owner costs' },
+      rcBaseNameDirectSite: { ko: '직접공사비 + 현장경비', en: 'Direct cost + site overhead' },
+      rcBaseNameContOwner: { ko: '도급공사비 + 발주자 부대비', en: 'Contract + owner costs' },
+      rcBaseNameIt: { ko: 'IT 직접 구축비', en: 'IT direct cost' },
+      rcItContLabel: { ko: 'IT 조달 예비비', en: 'IT procurement contingency' },
+      rcTotalRow: { ko: '시설 CAPEX 합계', en: 'Facility capex total' },
+      rcTotalNote: { ko: '도급공사비 {a} + 발주자 부대비 {b} + 시설 예비비 {c}<br>= 시설 구축예산 공급가 {t} · VAT {p}% {v} 별도 (포함 시 {w})', en: 'Contract cost {a} + owner costs {b} + contingency {c}<br>= facility budget at supply price {t} · VAT {p}% {v} excluded ({w} incl. VAT)' },
+      rcItNote: { ko: '시설 CAPEX 합계 미포함 — IT 장비 CAPEX는 서버 카드 설정값을 사용합니다. 조달 예비비 포함 IT 구축예산 {s}', en: 'Not in the facility CAPEX total — IT equipment CAPEX follows the server card settings. IT budget incl. procurement contingency {s}' },
+      rcStatsTitle: { ko: '도면 및 산출 기준', en: 'Drawing & basis' },
+      rcNotesTitle: { ko: '예산 범위와 주요 조건', en: 'Scope and key conditions' },
+      rcFoot: { ko: '개략검토단가는 공종별 내역 기준 개략예산이며 업체 계약견적·실시설계 내역서가 아닙니다. 금액은 공급가(VAT 별도) 기준이고, 토지·금융비 등 추가 사업비는 포함하지 않습니다.', en: 'The rough-order estimate is an itemized budget, not a contractor quote or detailed-design bill. Amounts are at supply price (excl. VAT) and exclude land, financing and other project costs.' },
       facilityBadgeApplied: { ko: '적용 중', en: 'Applied' },
       facilityBadgeCustom: { ko: '사용자 지정', en: 'Custom' },
       facilityColHeader: { ko: '상세내역', en: 'Item' },
       facilityColNewbuild: { ko: '신축 예산', en: 'New Build Budget' },
-      facilityColRemodel: { ko: '리모델링 예산', en: 'Remodel Budget' },
       facilityColNote: { ko: '근거 (세부 공사항목 · 산정 해석)', en: 'Basis (detail items & rationale)' },
       factDetailHead: { ko: '[세부 내역]', en: '[Details]' },
       factCostSame: { ko: '비용 100% 동일', en: 'Cost 100% Identical' },
       factCostSave: { ko: '비용 절감', en: 'Cost Savings' },
       facilityTotalRow: { ko: '시설 CAPEX 합계', en: 'Facility capex total' },
-      facilityTotalNote: { ko: '리모델링의 경우 신축({a}) 대비 총 {b}(약 {c}%)이 절감됩니다.', en: 'Compared to new build ({a}), remodeling saves a total of {b} (about {c}%).' },
       facInputAria: { ko: '{item} {col} 직접 입력', en: 'Direct input for {item} {col}' },
       exportDocxBtn: { ko: 'Word 보고서', en: 'Word report' },
       exportPdfBtn: { ko: 'PDF 보고서', en: 'PDF report' },
@@ -2079,13 +2194,6 @@
       labelFloorArea: { ko: '연면적', en: 'Gross floor area' },
       labelWhiteSpace: { ko: '화이트스페이스', en: 'White space' },
       labelGreySpace: { ko: '그레이스페이스 및 기타', en: 'Grey space & other' },
-      labelFacMode: { ko: '시설 공사 방식', en: 'Facility works' },
-      facModeBoth: { ko: '신축', en: 'New build' },
-      facModeRemodel: { ko: '리모델링', en: 'Remodel only' },
-      facModeTip: { ko: '시설비 CAPEX 산정 방식. [리모델링] 기존 건물(B1) 용도변경·설비 개보수 견적(446.12억 기준)만 계상. [신축] 신축 전력동(700㎡) 병행안 — 신축 열에 구 모델 고정분 56억(건축/토목 40 · 소방/보안 16)을 가산하며 신축 견적은 별도 산정 전입니다.', en: 'How facility capex is costed. [Remodel] only the B1 change-of-use / MEP refurbishment estimate (446.12 base). [New build] adds a 700㎡ power building — the new-build column carries the legacy fixed 5.6B (architecture/civil 40 · fire/security 16) until a new-build estimate is prepared.' },
-      facModeHintRemodel: { ko: '기존 건물 리모델링 견적(446.12억 기준) · 직접공사비 + 설계/감리 4% + 직접공사 공통비 12% + 예비비 20% + 지반조사 0.80억', en: 'Remodel estimate of the existing building (446.12 base) · direct cost + design/supervision 4% + direct-cost overhead 12% + contingency 20% + geotechnical 0.80' },
-      facModeHintBoth: { ko: '신축 전력동(700㎡) 병행 · 신축 열(구 모델 고정분 56억) + 리모델링 열의 합이 시설비', en: 'With the new 700㎡ power building · facility capex = new-build column (legacy fixed 5.6B) + remodel column' },
-      facilityDescRemodel: { ko: '판교 B1 용도변경·설비 개보수 기준 「공종별 개략공사비 산정보고서」(2026.11.17)의 공종별 직접공사비를 연면적(건축·구조·통신·소방)과 총 수전(기계·전기)에 비례 연동해 산출합니다. 직접공사비 소계 아래에 직접공사 공통비 12%·예비비 20%를 가산하고, 지반조사용역(0.80억)은 공통비·예비비 없이 별도 합산합니다. 설계/감리는 보고서 미계상 항목으로 직접공사비의 4%를 직접공사비 바로 아래에 가산합니다(비율·금액 수정 가능). 단가 입력은 억 원 단위, 행별 수동 전환 가능하며 각 공종의 근거는 행마다 펼쳐 볼 수 있습니다.', en: 'Direct construction cost by trade from the detailed cost estimate (2026-11-17, B1 change-of-use and MEP refurbishment) is linked to floor area (architecture, structure, telecom, fire) and total power (mechanical, electrical). Direct-cost overhead 12% and contingency 20% are added below the direct-cost subtotal, and the geotechnical fee (0.08B) is added separately without overhead or contingency. Design & supervision is not in the report and is added right below direct cost at 4% of direct cost (rate or amount editable). Rates are in 0.1B KRW, each row can be switched to manual, and the basis of every trade expands in place.' },
       cardRacks: { ko: '= {n}랙', en: '= {n} racks' },
       tipSystemSelector: { ko: '켜진 카드의 SU 수 합이 IT 수전용량과 화이트스페이스 안에 들어오도록 상한을 계산합니다(완결된 SU 단위). 카드별 장비 구매비 = GPU당 적용 단가 × SU당 GPU 수 × SU 수, 매출은 GPU 수 × 시간당 단가 × 가동 시간.', en: 'Caps the total SUs of active cards to the IT power and white space (whole SUs only). Equipment per card = price per GPU × GPUs per SU × SUs; revenue = GPUs × hourly rate × hours.' },
       tipMixTable: { ko: '연매출 = GPU 수 × 8,760h × Σ(계약 비중 × 연차 가동률 계수 × 계약별 단가). 계약별 단가 = 기초단가($) × (1 + 입지 프리미엄) × (1 − 예약 할인) × 환율.', en: 'Annual revenue = GPUs × 8,760h × Σ(contract share × yearly utilization × contract rate). Contract rate = base rate × (1 + location premium) × (1 − reserve discount) × FX.' },
@@ -2167,7 +2275,6 @@
       kindAreaFixed: { ko: '면적비례+고정', en: 'Area + Fixed' },
       kindSoft: { ko: '간접비율', en: 'Indirect %' },
       rateAreaLabel: { ko: '단가', en: 'Rate' },
-      facSubtotalEqualsTotal: { ko: '= 합계', en: '= total' },
       rateAreaHeavyLabel: { ko: '고하중 단가', en: 'Heavy-load rate' },
       rateAreaGeneralLabel: { ko: '일반구간 단가', en: 'General-zone rate' },
       rateCapacityLabel: { ko: '단가', en: 'Rate' },
@@ -2177,12 +2284,9 @@
       facManualBadge: { ko: '고정값(수동)', en: 'Fixed (manual)' },
       facAutoCell: { ko: '자동', en: 'auto' },
       facManualToggle: { ko: '수동 전환', en: 'Manual override' },
-      facilityDescV7: { ko: '[신축] 신축 전력동(700㎡)을 병행하는 안입니다. 리모델링 열은 「공종별 개략공사비 산정보고서」(446.12억 기준)를 연면적·총 수전에 비례 연동한 값이고, 신축 열에는 구 모델의 신축 전력동 고정분(건축/토목 40억 · 소방/보안 16억)을 가산합니다(신축 견적 별도 산정 전). 두 열의 직접공사비 합계에 직접공사 공통비 12%·예비비 20%를 가산하고 지반조사용역(0.80억)은 별도 합산합니다.', en: '[New build] Option with a new 700㎡ power building. The remodel column is the detailed cost estimate (446.12 base) linked to floor area and total power; the new-build column carries the legacy fixed portions of the power building (architecture/civil 40 · fire/security 16) until a new-build estimate is prepared. Direct-cost overhead 12% and contingency 20% apply to the direct cost of both columns; the geotechnical fee (0.08B) is added separately.' },
       facilityGrandBadge: { ko: '합계 {v}', en: 'Total {v}' },
       facilityColShare: { ko: '구성비', en: 'Share' },
-      facilityTotalNoteV7: { ko: '신축 소계 {a} + 리모델링 소계 {b} = 시설비 CAPEX 합계 {c}', en: 'New-build subtotal {a} + remodel subtotal {b} = facility CAPEX total {c}' },
       facilityTotalNoteEst: { ko: '직접공사비 {d} + 설계/감리 {e} + 직접공사 공통비 {o} + 직접공사 예비비 {c} = 공사비 {s} · 지반조사 {g} 별도 = 시설 CAPEX {t}', en: 'Direct {d} + design/supervision {e} + direct-cost overhead {o} + direct-cost contingency {c} = construction {s} · geotechnical {g} separate = facility capex {t}' },
-      facilityTotalNoteCols: { ko: '신축 {a} + 리모델링 {b}', en: 'New build {a} + remodel {b}' },
       kindFixed: { ko: '고정', en: 'Fixed' },
       kindPct: { ko: '비율', en: 'Ratio' },
       ratePctLabel: { ko: '직접공사비 대비', en: 'Of direct cost' },
@@ -2203,8 +2307,6 @@
       facEstSource: { ko: '출처: 공종별 개략공사비 산정보고서 (2026.11.17) · 기획단계 예산가정 · 업체 견적·구조계산·실측 없음 · VAT 별도', en: 'Source: detailed cost estimate by trade (2026-11-17) · planning-stage budget assumptions · no vendor quotes, structural calculation or site measurement · VAT excluded' },
       facEstSourceFoot: { ko: '기본값은 「공종별 개략공사비 산정보고서」(2026.11.17)의 446.12억(공사비 445.32 + 지반조사 0.80)에 설계/감리 4%(13.49억)를 더한 459.61억입니다. 제시 수량·복합단가는 설계 가정이며 발주용 예정가격 또는 투자비 확정액이 아닙니다. VAT·토지·건물 취득비·금융비·GPU 서버·고속 스위치·스토리지·SW·대규모 한전 외부망은 제외입니다.', en: 'Defaults equal the 446.12 (construction 445.32 + geotechnical 0.80) of the detailed cost estimate (2026-11-17) plus 4% design & supervision (459.61). Quantities and composite rates are design assumptions, not tender prices or approved investment. VAT, land/building acquisition, financing, GPU servers, high-speed switches, storage, software and large utility grid works are excluded.' },
       facilityCduNoteEst: { ko: '※ CDU는 기계설비 5.1(1,250kW급 3대 · N+1 · 12.60억)에만 계상하며 IT 장비 CAPEX에서는 제외합니다.', en: '※ CDUs are costed only in mechanical 5.1 (three 1,250kW units, N+1, 1.26B KRW) and excluded from IT equipment capex.' },
-      facilityTotalNoteB1: { ko: '리모델링 단일 항목 {b} = 시설비 CAPEX 합계 {c} (신축 전력동 폐지로 신축분 0)', en: 'Remodel-only {b} = facility CAPEX total {c} (new-build portion is zero — the power building is dropped)' },
-      facilityDescB1: { ko: '[B1 전체] 신축 전력동을 폐지하고 수배전·UPS·비상발전기·급수탱크를 B1 내부로 흡수한 구조입니다. 전력·공조는 총액이 그대로 리모델링으로 이관되고, 건축/토목·통신/소방의 신축 고정분(40억·16억)만 소멸합니다. 면적비례 단가는 고하중(데이터홀) 구간과 일반 구간을 분리 적용합니다.', en: '[Full B1] the new power building is dropped and switchgear, UPS, emergency generators and the water tank are absorbed into B1. Power and mechanical costs transfer wholly to the remodel column at unchanged totals; only the fixed new-build portions of architecture (4.0B) and telecom/fire (1.6B) disappear. Area-proportional rates are split between the heavy-load (data hall) zone and the general zone.' },
       b1FacilityNotice: { ko: '면적비례 단가 분리 적용 중 — 고하중(화이트스페이스) 구간 {h}㎡ · 일반(그레이스페이스 및 기타) 구간 {g}㎡. 기존시설 철거비는 전 구간 동일 단가입니다.', en: 'Split area rates in effect — heavy-load (white space) {h}㎡ · general (grey space & other) {g}㎡. Demolition uses one rate across all area.' },
       facilityCduNotePod: { ko: '※ CDU 본체는 IT 장비 CAPEX(SuperPOD CAPEX 내역)에 포함되어 본 시설비에서 제외 — 이중계상 방지 (기준 합계 약 580억)', en: '※ CDU units are included in IT equipment CAPEX (SuperPOD CAPEX breakdown) and excluded here to avoid double counting (baseline total ≈ 58.0B KRW)' },
       facilityCduNoteRack: { ko: '※ CDU 본체는 랙 구매가에 포함되지 않아 본 시설비 공조/냉각에 계상 (기준 합계 약 613억)', en: '※ CDU units are not included in rack purchase prices and are carried under mechanical/cooling here (baseline total ≈ 61.3B KRW)' },
@@ -2436,16 +2538,16 @@
       ] }
     };
     function makeFacilityRows(modelKey) {
-      // 신축 열(시설 공사 방식 [신축] 선택 시)에는 구 모델의 신축 전력동 고정분(건축/토목 40억 · 소방/보안 16억)을 가산 — 신축 견적은 별도 산정 전
+      // 비례견적: 신축 단일 기준. amount = 수동 전환 시 쓰는 금액(억), 자동일 때는 단가 × 연면적/수전으로 산출
       const direct = (key, labelKo, labelEn, kind, amount, extra) => ({
-        key, labelKo, labelEn, kind, group: 'direct', remodel: amount, newbuild: 0,
+        key, labelKo, labelEn, kind, group: 'direct', amount,
         ratePerSqm: kind === 'area' ? amount / FAC_BASE_AREA_SQM : 0,
         ratePerKw: kind === 'capacity' ? amount / FAC_BASE_TOTAL_KW : 0,
         fixedEok: kind === 'fixed' ? amount : 0,
         est: key, ...(extra || {})
       });
       return [
-        direct('architecture', '건축', 'Architecture', 'area', 15.16, { newbuildFixedEok: 40, newbuild: 40,
+        direct('architecture', '건축', 'Architecture', 'area', 15.16, {
           summaryKo: '철거·구획·방화문·바닥/방수/마감 보수·관통부·반입구 9개 항목', summaryEn: '9 items: demolition, partitions, fire doors, floor/waterproofing/finish repairs, penetrations, access openings',
           logicKo: '면적비례 — 연면적 1,850㎡ 기준 15.16억을 ㎡당 단가로 환산해 계획 연면적에 연동', logicEn: 'Area-proportional — 15.16 at the 1,850㎡ base, converted to a per-㎡ rate and linked to the planned floor area' }),
         direct('structure', '구조', 'Structure', 'area', 61.00, {
@@ -2463,19 +2565,19 @@
         direct('telecom', '통신', 'Telecom', 'area', 8.50, {
           summaryKo: '광간선·구내배선·ODF·CCTV·출입통제·비상방송 (AI 네트워크 장비 제외)', summaryEn: 'Fibre backbone, structured cabling, ODF, CCTV, access control, PA (AI network gear excluded)',
           logicKo: '면적비례 — 연면적 1,850㎡ 기준 8.50억을 ㎡당 단가로 환산', logicEn: 'Area-proportional — 8.50 at the 1,850㎡ base, converted to a per-㎡ rate' }),
-        direct('fire', '소방', 'Fire protection', 'area', 11.50, { newbuildFixedEok: 16, newbuild: 16,
+        direct('fire', '소방', 'Fire protection', 'area', 11.50, {
           summaryKo: '가스계 소화 3구역 · 스프링클러 보완 · VESDA 12구역 · 수신반·과압배출·배터리 화재감시', summaryEn: 'Clean-agent 3 zones · sprinkler upgrade · VESDA 12 zones · panel, pressure relief, battery fire monitoring',
           logicKo: '면적비례 — 연면적 1,850㎡ 기준 11.50억을 ㎡당 단가로 환산', logicEn: 'Area-proportional — 11.50 at the 1,850㎡ base, converted to a per-㎡ rate' }),
-        { key: 'softCosts', labelKo: '설계/감리', labelEn: 'Design & supervision', kind: 'pct', group: 'overhead', pct: 4, newbuild: 2.24, remodel: 13.4944,
+        { key: 'softCosts', labelKo: '설계/감리', labelEn: 'Design & supervision', kind: 'pct', group: 'overhead', pct: 4, amount: 13.4944,
           summaryKo: '설계·감리비(보고서 미계상 항목) · 직접공사비의 4% 가정, 비율·금액 수정 가능', summaryEn: 'Design & supervision fee (not in the report) · assumed at 4% of direct cost, rate or amount editable',
           logicKo: '비율 — 직접공사비 소계 × 설계/감리 비율 (공통비·예비비 산정 기준에는 미포함)', logicEn: 'Ratio — direct-cost subtotal × design/supervision % (not part of the overhead/contingency base)' },
-        { key: 'overhead', labelKo: '직접공사 공통비', labelEn: 'Direct-cost overhead', kind: 'pct', group: 'overhead', pct: 12, newbuild: 6.72, remodel: 40.4832, est: 'overhead',
+        { key: 'overhead', labelKo: '직접공사 공통비', labelEn: 'Direct-cost overhead', kind: 'pct', group: 'overhead', pct: 12, amount: 40.4832, est: 'overhead',
           summaryKo: '공통가설·간접노무·법정경비·일반관리비·이윤의 예산상 대용치 — 법정·조달청 통일요율 아님(검토보고서 2026.11.18)', summaryEn: 'Budget proxy for site temporaries, indirect labor, statutory charges, G&A and profit — not a statutory or PPS uniform rate (review note 2026-11-18)',
           logicKo: '비율 — 직접공사비 소계 × 공통비율', logicEn: 'Ratio — direct-cost subtotal × overhead %' },
-        { key: 'contingency', labelKo: '직접공사 예비비', labelEn: 'Direct-cost contingency', kind: 'pct', group: 'overhead', pct: 20, newbuild: 11.2, remodel: 67.472, est: 'contingency',
+        { key: 'contingency', labelKo: '직접공사 예비비', labelEn: 'Direct-cost contingency', kind: 'pct', group: 'overhead', pct: 20, amount: 67.472, est: 'contingency',
           summaryKo: '구조·지반·냉각·전원·배치·가격 불확실성에 대한 사업주 위험예산 — 위험대장 미검증 가정비율(검토보고서 2026.11.18)', summaryEn: 'Owner risk budget for structure, ground, cooling, power, layout and price uncertainty — assumed rate not yet verified by a risk register (review note 2026-11-18)',
           logicKo: '비율 — 직접공사비 소계 × 예비비율', logicEn: 'Ratio — direct-cost subtotal × contingency %' },
-        { key: 'geotech', labelKo: '지반조사용역', labelEn: 'Geotechnical investigation', kind: 'fixed', group: 'extra', fixedEok: 0.80, newbuild: 0, remodel: 0.80, est: 'geotech',
+        { key: 'geotech', labelKo: '지반조사용역', labelEn: 'Geotechnical investigation', kind: 'fixed', group: 'extra', fixedEok: 0.80, amount: 0.80, est: 'geotech',
           summaryKo: '시추 4공·현장/실내시험·기존 자료조사 — 공통비·예비비 미적용', summaryEn: '4 borings, field/lab tests, data review — no overhead or contingency applied',
           logicKo: '고정 — 용역비(공사비 외 별도 가산)', logicEn: 'Fixed — service fee added outside construction cost' }
       ];
@@ -2483,7 +2585,7 @@
     function makeFacilityModel(modelKey) {
       return {
         rows: makeFacilityRows(modelKey),
-        manual: {} // rowKey -> true 인 행은 단가 자동 산출 대신 수동값(newbuild/remodel) 사용
+        manual: {} // rowKey -> true 인 행은 단가 자동 산출 대신 수동값(amount) 사용
       };
     }
 
@@ -2507,6 +2609,593 @@
     let gpuTypes = cloneGpuTypes(GPU_DEFAULTS);
     let facility = { pod: makeFacilityModel('pod'), rack: makeFacilityModel('rack') };
     let state = { ...DEFAULTS };
+    // ═════════════════════════════════════════════════════════════════════
+    // 시설비 CAPEX 2안: 개략검토단가 — 공종별 내역(수량 × 단가) 기반. 엑셀(예산요약·공종 시트·부대비) 양식과 1:1 대응
+    //   금액 단위: 품목 단가 = 원, 품목·부대비 금액 = 백만원, 요약 = 억원. 시설 CAPEX 반영액 = 시설 구축예산 공급가(VAT 별도)
+    //   IT구축 시트는 참고용으로만 보관(시설 합계 미포함) — IT 장비 CAPEX는 서버 카드 설정값 사용
+    // ═════════════════════════════════════════════════════════════════════
+    const RC_SEED = {"v":1,"title":"안성 AIDC 사업비 예산","caseName":"기준","asOf":"2026-12-08 / VAT 별도·포함 구분","desc":"최종 평면 기준 개략예산. 업체 계약견적 및 실시설계 내역서 아님.","status":"단가 입력 확인됨 / 토지·금융비 등 추가 사업비 별도","remarks":{"fac":"시설: 2F 3개 홀 가동 + 3F 쉘","it":"IT: GPU 서버 384대 산정","all":"토지·금융·별도 부담금 등 제외"},"stats":[{"label":"초기 IT 예약부하","value":"6.39 MW"},{"label":"차감 후 도면 면적","value":"6,735.32 ㎡"},{"label":"외곽 공사기준 면적","value":"7,190.67 ㎡"},{"label":"초기 운영 랙","value":"69"},{"label":"GPU 서버","value":"384"},{"label":"3F 신규 서버장비","value":"초기 제외"},{"label":"서버 환산환율 가정","value":"1,450 원/USD"},{"label":"예비 랙 공간","value":"6"},{"label":"GPU 합계","value":"3,072"}],"notes":["장비 수량은 DWG 계수, 내부 서버는 R29 8대/랙 산정. 구조·토공·관로는 가정량을 구분했습니다.","골조·외피·공통 소방·조명·필수 입상은 3F까지 포함합니다. 3F 서버·UPS·정밀냉각 증설은 제외합니다.","예비 6자리는 초기 전력 0kW입니다. IT 69개 운영 랙 기준으로 버스웨이·탭오프·rPDU를 반영했습니다.","최초 도면 산정 384대는 별도 4SU RFQ 288대보다 96대 많습니다. 같은 범위로 견적을 비교합니다.","저·기준·고는 같은 물량에 다른 단가를 적용한 예산 시나리오이며 통계적 신뢰구간이 아닙니다.","인허가 조건, 구조·지반, 정격 성능, 통신·스토리지 BOM, 약제량 및 인입비 확정에 따라 재산정합니다."],"src":"Anseong_AIDC_Budget_20261208.xlsx","disc":[{"key":"civil","sheet":"토목","name":"토목","title":"토목 분야 상세 내역","scope":"facility","items":[{"code":"C01","name":"부지정리·측량지원·임시진입","spec":"기존 건축물 철거 제외","qty":1,"unit":"식","supply":0,"install":180000000,"basis":"개략 가정","memo":"외부 현황 미제공 예산준비금 / 공통 현장경비의 사무실·안전관리비 제외"},{"code":"C02","name":"토사 굴착·상차·일반반출","spec":"일반 토사, 암반·오염토 별도","qty":18156,"unit":"㎥","supply":0,"install":50000,"basis":"개략 가정","memo":"가시설 포함 면적×굴착깊이 가정 /"},{"code":"C03","name":"흙막이·버팀·계측","spec":"공법 미정","qty":1554,"unit":"㎡","supply":0,"install":650000,"basis":"개략 가정","memo":"둘레 및 굴착깊이 계수 산정 /"},{"code":"C04","name":"기초지반 보강 충당금","spec":"파일 수량으로 환산하지 않음","qty":1,"unit":"식","supply":0,"install":800000000,"basis":"개략 가정","memo":"지반조사·기초설계 미확정 /"},{"code":"C05","name":"외부 우수·오수관·맨홀","spec":"대지 내 계통. 장외 대규모 공사 제외","qty":1,"unit":"식","supply":0,"install":220000000,"basis":"개략 가정","memo":"외부 관로 길이 미정 /"},{"code":"C06","name":"진입로·주차장 포장","spec":"노상·기층·포장·표시","qty":1800,"unit":"㎡","supply":0,"install":145000,"basis":"개략 가정","memo":"외부 공간 중 예산 배분 /"},{"code":"C07","name":"조경·완충녹지","spec":"식재·토양·관수 개략","qty":400,"unit":"㎡","supply":0,"install":200000,"basis":"개략 가정","memo":"예산면적 가정, 법정 면적 아님 /"},{"code":"C08","name":"외곽 담장·출입 게이트","spec":"CCTV·출입통제 전자장비 제외","qty":250,"unit":"m","supply":0,"install":450000,"basis":"개략 가정","memo":"경계 상세 전 개략길이 /"},{"code":"C09","name":"옹벽·사면·레벨 조정 충당금","spec":"대규모 절성토·재해공사 별도 검토","qty":1,"unit":"식","supply":0,"install":650000000,"basis":"개략 가정","memo":"지형·레벨 미제공 준비금 /"},{"code":"C10","name":"집수정 뚜껑·차수턱·트렌치","spec":"펌프·배관 별도, 주 RC 골조는 S01~S03","qty":1,"unit":"식","supply":0,"install":80000000,"basis":"개략 가정","memo":"집수정 1개소 및 설비실 배수 /"}]},{"key":"structure","sheet":"구조","name":"구조","title":"구조 분야 상세 내역","scope":"facility","items":[{"code":"S01","name":"콘크리트 공급·타설","spec":"철근·거푸집 제외","qty":8988.340625,"unit":"㎥","supply":0,"install":220000,"basis":"개략 가정","memo":"외곽 공사면적×1.25㎥/㎡ /"},{"code":"S02","name":"철근 공급·가공·조립","spec":"배근도 전 개략물량","qty":1438.1345,"unit":"t","supply":0,"install":1550000,"basis":"개략 가정","memo":"외곽 공사면적×0.20t/㎡ /"},{"code":"S03","name":"거푸집·동바리","spec":"고층고·중량슬래브 고려 예산단가","qty":46739.37125,"unit":"㎡","supply":0,"install":85000,"basis":"개략 가정","memo":"외곽 공사면적×6.5㎡/㎡ /"},{"code":"S04","name":"옥상 장비받침·개구부 보강철골","spec":"기계 국부 방진장치 별도","qty":180,"unit":"t","supply":0,"install":4000000,"basis":"개략 가정","memo":"구조도 전 개략물량 /"},{"code":"S05","name":"매입부·앵커·내진 및 평활도 보강","spec":"주 구조 물량 외 세부 보강 준비금","qty":1,"unit":"식","supply":0,"install":250000000,"basis":"개략 가정","memo":"기초·슬래브·장비 하중 연계 /"}]},{"key":"architecture","sheet":"건축","name":"건축","title":"건축 분야 상세 내역","scope":"facility","items":[{"code":"A01","name":"외벽 단열·불연 외장","spec":"개구부 8% 공제 가정","qty":3341.6148,"unit":"㎡","supply":0,"install":260000,"basis":"개략 가정","memo":"외벽 총면적×92% /"},{"code":"A02","name":"일반 창호·외장 개구부","spec":"발전기 대형 급배기 루버는 M33","qty":290.5752,"unit":"㎡","supply":0,"install":650000,"basis":"개략 가정","memo":"외벽 총면적×8% / 발전기 대형 급배기 루버·방음덕트는 M33"},{"code":"A03","name":"내부 방화구획·칸막이벽","spec":"RC 구조벽 제외, 3F 최소 구획","qty":5984.38,"unit":"㎡","supply":0,"install":145000,"basis":"개략 가정","memo":"B1~2F 외곽면적×1.0 + 3F×0.25 /"},{"code":"A04","name":"방화문·일반문·장비 반입문","spec":"특수 대형 개방구는 A14","qty":60,"unit":"세트","supply":0,"install":2500000,"basis":"개략 가정","memo":"문일람 미제공 개략수량 /"},{"code":"A05","name":"서버·설비·공용 바닥마감","spec":"전도성·에폭시 등 혼합단가. 이중마루 미포함","qty":6735.323125,"unit":"㎡","supply":0,"install":75000,"basis":"개략 가정","memo":"전층 차감 후 면적 /"},{"code":"A06","name":"초기 사용층 내부 도장·천장","spec":"설비실 노출천장 및 공용부 마감 혼합","qty":5243.51375,"unit":"㎡","supply":0,"install":120000,"basis":"개략 가정","memo":"B1~2F 차감 후 면적 /"},{"code":"A07","name":"지붕 방수·단열·보호마감","spec":"옥탑 상세 공제 전","qty":1951.4925,"unit":"㎡","supply":0,"install":190000,"basis":"개략 가정","memo":"주옥상+저층지붕 평면 개략 /"},{"code":"A08","name":"지하 외방수·배수판","spec":"지하수·공법 미확정","qty":3169.6,"unit":"㎡","supply":0,"install":110000,"basis":"개략 가정","memo":"B1바닥+외곽둘레×6m /"},{"code":"A09","name":"내화피복·기계 및 건축 관통부 방화충전","spec":"공종 공통 최종 방화봉합; 배관·케이블 내역과 중복 제외","qty":1,"unit":"식","supply":0,"install":130000000,"basis":"개략 가정","memo":"관통부 상세 전 준비금 / 전기관통부 방화충전은 E30. 기계·소방 배관 관통부 최종 봉합은 본 항목"},{"code":"A10","name":"건축 방음·외부 소음 차폐","spec":"발전기 소음기·흡배기 소음덕트 별도","qty":1,"unit":"식","supply":0,"install":500000000,"basis":"개략 가정","memo":"환경소음 해석 전 준비금 /"},{"code":"A11","name":"화장실·운영실 특수마감·집기","spec":"일반 바닥·문 제외, 위생기구 M28","qty":1,"unit":"식","supply":0,"install":200000000,"basis":"개략 가정","memo":"도면 규모 및 운영공간 충당금 / 일반 바닥·문 제외; 위생기구 M28, NOC 전자장비·콘솔 T10"},{"code":"A12","name":"화물용 승강기","spec":"5t 후보, B1~3F 4개층. 적재량·문 규격 최종선정","qty":1,"unit":"대","supply":300000000,"install":60000000,"basis":"도면 연계","memo":"DWG 동일 승강로 1대 /"},{"code":"A13","name":"유지관리 통로·난간·사다리","spec":"주요 철골 S04와 중복 제외","qty":1,"unit":"식","supply":0,"install":180000000,"basis":"개략 가정","memo":"옥상·설비 접근 계획 /"},{"code":"A14","name":"양중 개방구·탈착 외장 프레임","spec":"장비별 양중비는 각 공급·설치비","qty":1,"unit":"식","supply":0,"install":180000000,"basis":"개략 가정","memo":"반입 동선 계획 /"},{"code":"A15","name":"열복도 컨테인먼트·블랭킹","spec":"문·상부 패널·랙 주변 밀폐. 공조덕트 별도","qty":3,"unit":"열","supply":0,"install":70000000,"basis":"개략 가정","memo":"서버홀 3개 열복도 /"},{"code":"A16","name":"3F 기본마감·옥탑 코어 보완","spec":"3F 서버 fit-out 제외. 골조·외피·법정설비는 각 공종","qty":1,"unit":"식","supply":0,"install":200000000,"basis":"개략 가정","memo":"3F 쉘 및 RF 코어 상세 미완 / A05 바닥마감 및 각 공종 골조·외피·법정설비 제외. 코어·공용구간의 잔여 기본마감 준비금"}]},{"key":"electrical","sheet":"전기","name":"전기","title":"전기 분야 상세 내역","scope":"facility","items":[{"code":"E01","name":"몰드변압기","spec":"22.9kV/380~400V,3150kVA,고효율,온도감시,함체/팬 조건RFQ","qty":5,"unit":"대","supply":145000000,"install":18000000,"basis":"도면 연계","memo":"DWG 실제 도형·장비텍스트, 배치도 중복과3F증설층 잔존복사 제외 / 콘크리트장비기초 건축별도; MV/LV반 별도. 3150kVA용 1차정격/탭/방음 확인."},{"code":"E02","name":"특고압 수전반","spec":"22.9kV 수전·계량·보호·VCB/GIS혼합 평균단가","qty":8,"unit":"면","supply":62000000,"install":8000000,"basis":"도면 연계","memo":"DWG 실제 도형·장비텍스트, 배치도 중복과3F증설층 잔존복사 제외 / 각면 기능과 GIS/금속폐쇄형 확정시 개별단가로 교체. 전면8면 전체 GIS로 확정한 값 아님."},{"code":"E03","name":"발전기반","spec":"발전기차단·동기·병렬·보호반 평균","qty":10,"unit":"면","supply":70000000,"install":10000000,"basis":"도면 연계","memo":"DWG 실제 도형·장비텍스트, 배치도 중복과3F증설층 잔존복사 제외 / 발전기 내장제어기는 본체포함, 외부 병렬/차단반만 별도. / 비상절체·동기·부하분담 제어 포함 가정. 별도 ATS/차단기 필요시 본 행 재산정"},{"code":"E04","name":"주 저압배전반","spec":"ACB/MCCB/계량 포함,5000~6300A주반 및분기혼합","qty":15,"unit":"면","supply":65000000,"install":10000000,"basis":"도면 연계","memo":"DWG 실제 도형·장비텍스트, 배치도 중복과3F증설층 잔존복사 제외 / 변압기본체/UPS 외장반/서버분전반과 별개. 실제수전단락전류로정격확정."},{"code":"E05","name":"디젤 비상발전기 본체","spec":"60Hz,대기3000kW/연속2500kW급;냉각방식조건별","qty":5,"unit":"대","supply":1100000000,"install":90000000,"basis":"도면 연계","memo":"DWG 실제 도형·장비텍스트, 배치도 중복과3F증설층 잔존복사 제외 / 본체·발전기·기본제어·기본시운전 포함가정. 특수소음기/장거리배기/벌크유류/병렬반 별도. 규격참조만 있고 공개단가없음."},{"code":"E06","name":"발전기 부대설비","spec":"대당 배기·소음·방진·배기열차단·주야탱크/연료연결","qty":5,"unit":"대분","supply":180000000,"install":55000000,"basis":"개략 가정","memo":"발전기5대 연계 예산가정 / 실환기팬·일반덕트 기계내역; 여기에는 엔진배기가스관/소음기 포함. 배출가스후처리 요구시추가. 주야탱크는대당daytank, 벌크탱크는E07. / 발전기 냉각공기용 대형 급배기·루버·방음덕트는 M33 별도"},{"code":"E07","name":"벌크 경유저장·이송","spec":"공용저장탱크·이중관·이송펌프·누유감지;용량미정","qty":1,"unit":"식","supply":140000000,"install":40000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 탱크 용량·목표자립시간 미확정. 위험물 관련 토목/구조/방유구획은건축과중복조정."},{"code":"E08","name":"IT UPS 본체","spec":"1250kW급,정류/인버터/내장I/O/정지형바이패스;배터리제외","qty":12,"unit":"대","supply":450000000,"install":30000000,"basis":"도면 연계","memo":"DWG 실제 도형·장비텍스트, 배치도 중복과3F증설층 잔존복사 제외 / 설치는운반·양중·조립·레벨링·내장상호접속. 외장입출력/유지보수반,E09;배터리E10;현장장거리AC/DC간선별도. 2025USDMSRP를가격수준참고,한국견적아님."},{"code":"E09","name":"IT UPS 외장 전력반 4면군","spec":"입력·출력·유지보수 BYP·DC 각6면, 총24면","qty":6,"unit":"군","supply":160000000,"install":24000000,"basis":"도면 연계","memo":"DWG IT 4종 반 각6면. 4면/군×6군으로 묶어 단가 산정 / UPS내장I/O/정지형바이패스 및 배터리내장차단기와 중복금지. 제조사패키지에외장반포함시해당행차감; DC별도반불필요시감액."},{"code":"E10","name":"IT 리튬이온 배터리 캐비닛","spec":"34.68kWh 완제품=2.04kWh모듈17개+캐비닛+BMS/차단부","qty":144,"unit":"대","supply":65000000,"install":2500000,"basis":"도면 연계","memo":"DWG 실제 도형·장비텍스트, 배치도 중복과3F증설층 잔존복사 제외 / 실제화학계·인증·UPS호환·방전시간확정필요. 모듈17개를 추가 구매항목으로 중복계상금지. 650×587mm도형과규격참조일치하나제조사선정아님."},{"code":"E11","name":"냉각 UPS 본체","spec":"750kW급,배터리제외","qty":2,"unit":"대","supply":285000000,"install":23000000,"basis":"도면 연계","memo":"DWG 실제 도형·장비텍스트, 배치도 중복과3F증설층 잔존복사 제외 / E08과 동일 경계. 발전기전환중 생존해야할 냉각부하 목록 검증필요."},{"code":"E12","name":"냉각 리튬이온 배터리 캐비닛","spec":"34.68kWh 완제품","qty":12,"unit":"대","supply":65000000,"install":2500000,"basis":"도면 연계","memo":"DWG2군×6대(도형분해구간 교차확인) / 배터리 총156대=5,410.08kWh 명판에너지. 가용교류에너지·수명말기운전시간별도."},{"code":"E13","name":"배터리 DC 간선","spec":"캐비닛~DC집합/UPS;극성·루프저항대칭·종단포함","qty":156,"unit":"캐비닛분","supply":1500000,"install":700000,"basis":"개략 가정","memo":"IT144+냉각12 연계 경로미정 예산 / E10/E12설치비는캐비닛조립만; DC실간장거리배선 여기. 배터리공급견적에전체DC케이블포함시차감."},{"code":"E14","name":"서버 분전반","spec":"SDB01~16,계량·분기·차단 포함","qty":16,"unit":"면","supply":27000000,"install":4000000,"basis":"도면 연계","memo":"DWG 실제 도형·장비텍스트, 배치도 중복과3F증설층 잔존복사 제외 / 서버입력분배를 busway 직결로대체하면 상호중복된분전반은감액."},{"code":"E15","name":"기계설비 MCC","spec":"펌프·팬·일반기계 주전원제어;VFD제외","qty":6,"unit":"식","supply":28000000,"install":7000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 펌프VFD는기계장비공급가에포함. MCC수량은실측아님,부하목록확정후조정."},{"code":"E16","name":"EL-BUS 주 간선 버스덕트","spec":"Cu 5000A급 3상4선,지지/일반곡관배분","qty":250,"unit":"경로m","supply":1700000,"install":350000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 실측길이아님. 변압3150kVA400V전류약4547A이므로4000A로전용량단정불가.6300A·중성선200%·내화·IP등급요구시보정. 탭오프별도."},{"code":"E17","name":"EL-BUS 서버분기 버스웨이","spec":"A/B 별도,1000~1600A급 Cu,표준조인트/지지","qty":600,"unit":"경로m","supply":500000,"install":120000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / A/B합계경로길이예산가정. 실제분기부하·길이·단락전류에따라확정. 미계측길이를도면수량으로표시금지."},{"code":"E18","name":"GPU랙 A/B 탭오프","spec":"120kW랙,250A급잠정,보호/계량포함","qty":96,"unit":"개","supply":2300000,"install":250000,"basis":"개략 가정","memo":"48랙×A/B각1개 예산가정 / A또는B단독시120kW전체부하가능하도록선정.400V계산전류약173A,연속정격/단자/분기조건따라복수feed필요.250A확정선정아님."},{"code":"E19","name":"FAB·지원랙 A/B 탭오프","spec":"30kW랙,100A급잠정","qty":42,"unit":"개","supply":1100000,"install":200000,"basis":"개략 가정","memo":"21랙×A/B각1개 예산가정 / FAB6+NORTH지원15.예비6랙공간0kW로별도수량미계상."},{"code":"E20","name":"GPU랙 rPDU 패키지","spec":"120kW랙 A+B양경로 계량rPDU/복수분기세트","qty":48,"unit":"랙","supply":9000000,"install":800000,"basis":"도면 연계","memo":"활성GPU48랙;랙당복수rPDU 구성가정 / 랙1개=PDU1개로오해금지.랙제조사와전압/입력단자/PSU수량협의.서버랙구매패키지에포함시차감.탭오프별도."},{"code":"E21","name":"FAB·지원랙 rPDU 패키지","spec":"30kW랙 A+B양경로 계량rPDU","qty":21,"unit":"랙","supply":3000000,"install":350000,"basis":"개략 가정","memo":"FAB6+NORTH지원15 / 랙구매패키지포함여부확인.예비6공간미설치."},{"code":"E22","name":"특고압 간선 케이블","spec":"22.9kV3상1회선당경로;종단/접속예산배분","qty":600,"unit":"회선m","supply":180000,"install":50000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 주인입·수전~변압 경로미정.케이블규격/포설계수확정후정밀견적."},{"code":"E23","name":"저압 AC 동력·간선","spec":"UPS/분전/기계장비 전원간선 및 배선단말","qty":1,"unit":"식","supply":1200000000,"install":600000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / EL-BUS구간·배터리DC간선·rPDU내부/랙whip중복제외.경로정보없어일식예산.기계주전원MCC~장비까지포함,장비단말작업책임분담."},{"code":"E24","name":"케이블트레이·지지","spec":"전력전용트레이/사다리/내진지지","qty":1800,"unit":"m","supply":55000,"install":40000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 통신전용경로는통신항목에포함.EL-BUS일반지지포함분제외."},{"code":"E25","name":"일반 조명·콘센트","spec":"기본조명/유지보수콘센트,서버랙전원제외","qty":6735.323125,"unit":"㎡","supply":18000,"install":12000,"basis":"개략 가정","memo":"전체층순면적6,735.32㎡;3F쉘최소공통법정설비포함 / 3F랙/UPS/정밀냉각장비는미포함.유도등등소방전기는F09."},{"code":"E26","name":"접지·등전위·피뢰","spec":"기초접지망/실별본딩/피뢰시스템","qty":1,"unit":"식","supply":130000000,"install":90000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 서버본딩포함;외부접지공사토공이건축에포함될경우해당토공분중복조정. / 주요 배전 SPD 포함 가정"},{"code":"E27","name":"EPMS/전력 PLC","spec":"전력계측통합·UPS/발전/배전반감시·PLC·HMI","qty":1,"unit":"식","supply":180000000,"install":120000000,"basis":"도면 연계","memo":"DWG EPMS/PLC각1식;연동점수는미정 / 기계DDC/BMS현장센서/밸브제외;기계업체수량.배터리내장BMS별도구매중복금지.상위DCIM은T08."},{"code":"E28","name":"전력계통 시험·보호협조","spec":"절연/접지/계전기/부하은행·발전병렬/전환검증","qty":1,"unit":"식","supply":0,"install":250000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 공장 FAT·기본 UPS start-up 제외. 전력계통 시험이며 프로젝트 전체 독립 CxA·종합 IST는 P01"},{"code":"E29","name":"역률·고조파 보완","spec":"역률보상/고조파필터 예비예산","qty":1,"unit":"식","supply":100000000,"install":20000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 실측/해석상불필요할경우차감.UPS입력특성과발전기계통공진검토."},{"code":"E30","name":"전기 관통부 내화충전","spec":"트레이/케이블/버스덕트 방화구획관통부","qty":1,"unit":"식","supply":60000000,"install":40000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 건축전기관통부내화충전과중복금지.기계/소방배관관통부는각공종별확인."},{"code":"E31","name":"단일입력 장비용 STS·ATS 준비금","spec":"필요 장비에 한정. 전 랙 적용 아님","qty":1,"unit":"식","supply":150000000,"install":20000000,"basis":"개략 가정","memo":"단일전원 부하 목록 미확정 충당금 / 이중입력만으로 구성되면 차감. 주 발전기 절체제어 E03와 구분"},{"code":"E32","name":"냉각 UPS 외장 전력반 2면군","spec":"2면/군×2군","qty":2,"unit":"군","supply":80000000,"install":12000000,"basis":"도면 연계","memo":"DWG 입출력반2면+BYP/DC반2면 =4면 / UPS내장I/O/정지형바이패스 및 배터리내장차단기와 중복금지. 제조사패키지에외장반포함시해당행차감; DC별도반불필요시감액."}]},{"key":"mechanical","sheet":"기계","name":"기계","title":"기계 분야 상세 내역","scope":"facility","items":[{"code":"M01","name":"옥상 공랭식 냉동기","spec":"도면 공랭식 1,755kW/대 (약500RT); 공랭식은확인, 고효율스크루/동급은예산가정","qty":7,"unit":"대","supply":1000000000,"install":70000000,"basis":"도면 연계","memo":"최종 DWG 실계수/표기, 장비 성능선정은 별도 / 압축기·공랭 응축부·증발기·EC/가변속 팬·장비내장제어 공급; 양중·방진·기기설치 / 제외: 별도 순환펌프·냉각탑·건축철골기초·주전원·대형배관; 프리쿨링 전용기 추가분"},{"code":"M02","name":"CDU 1,350 kW","spec":"도면1,350kW; 공급/환수온도·ATD·유량·압력확인","qty":9,"unit":"대","supply":280000000,"install":20000000,"basis":"도면 연계","memo":"최종 DWG 실계수/표기, 장비 성능선정은 별도 / 열교환기·내장N+1펌프·필터·온도/유량제어·기기 설치 / 제외: 별도FWS펌프·TCS현장배관·랙매니폴드/QDC·서버콜드플레이트·주전원"},{"code":"M03","name":"서버홀 CRAH","spec":"도면350kW/대; 현열용량·온수/냉수조건·공기온도선정 필요","qty":12,"unit":"대","supply":160000000,"install":15000000,"basis":"도면 연계","memo":"최종 DWG 실계수/표기, 장비 성능선정은 별도 / 코일·EC팬·내장제어·기기설치·소구경최종접속 / 제외: 냉수주관·밸브패키지·컨테인먼트·일반환기·주전원"},{"code":"M04","name":"지원 IT실 CRAH","spec":"도면150kW/대","qty":6,"unit":"대","supply":80000000,"install":10000000,"basis":"도면 연계","memo":"최종 DWG 실계수/표기, 장비 성능선정은 별도 / 코일·EC팬·내장제어·기기설치 / 제외: 냉수주관·밸브패키지·주전원"},{"code":"M05","name":"FWS 순환펌프 + VFD","spec":"도면182m3/h 후보×6; 양정30~40m·모터30~55kW급은가격산정가정","qty":6,"unit":"대","supply":35000000,"install":6000000,"basis":"도면 연계","memo":"최종DWG 실제 수량 확인 / 정격은 도면 계획표기 / 펌프·모터·전용VFD·방진·최종장비접속 / 제외: MCC·주전원·중앙DDC·주배관"},{"code":"M06","name":"CHW 순환펌프 + VFD","spec":"도면140m3/h 후보×3; 양정25~35m·모터15~30kW급은가격산정가정","qty":3,"unit":"대","supply":22000000,"install":5000000,"basis":"도면 연계","memo":"최종DWG 실제 수량 확인 / 정격은 도면 계획표기 / 펌프·모터·전용VFD·방진 / 제외: MCC·주전원·중앙DDC·주배관"},{"code":"M07","name":"FWS 버퍼탱크","spec":"유효31.6m3 가정; 개방/밀폐·설계압력미확정","qty":1,"unit":"식","supply":150000000,"install":20000000,"basis":"도면 연계","memo":"최종DWG 실제 수량 확인 / 정격은 도면 계획표기 / 탱크·기본노즐·맨홀·보온·기기설치 / 제외: 건축기초·증축하중보강·주배관·대형밸브"},{"code":"M08","name":"CHW 버퍼탱크","spec":"도면 유효9.7m3 후보×1; 설계압력미정","qty":1,"unit":"식","supply":50000000,"install":10000000,"basis":"도면 연계","memo":"최종DWG 실제 수량 확인 / 정격은 도면 계획표기 / 탱크·기본노즐·맨홀·보온·기기설치 / 제외: 건축기초·주배관·대형밸브"},{"code":"M09","name":"팽창·가압·탈기 장치","spec":"도면EXP01 1식; FWS/CHW 두회로 지원부속 2세트 분담 가정","qty":1,"unit":"식","supply":70000000,"install":16000000,"basis":"도면 연계","memo":"도면은1식 확인, 내부2회로 분할/개수는 예산가정 / 팽창탱크·보충수·가압/탈기유닛·설치 / 제외: CDU 내장소형팽창용기·급수주관"},{"code":"M10","name":"수처리·사이드스트림 여과","spec":"도면WTR01 1식; FWS/CHW 두회로 수처리/여과분담 가정","qty":1,"unit":"식","supply":80000000,"install":20000000,"basis":"도면 연계","memo":"도면은1식 확인, 두계통 분담부속은 예산가정 / 필터·약주장치·수질계측·설치 / 제외: CDU 내장필터·TCS초기충전액"},{"code":"M11","name":"FWS 냉수 주관·입상·장비분기","spec":"1,755kW냉동기/FWS펌프/CDU 연결 잠정; 배관길이미산출","qty":1,"unit":"식","supply":750000000,"install":550000000,"basis":"개략 가정","memo":"설계 미확정 잠정수량 / 배관재·이음쇠·용접·지지대·보온·일반수압시험 / 제외: 대형제어밸브/계측M13·TCS M14·건축샤프트·주요구조철골"},{"code":"M12","name":"CHW 냉수 주관·입상·CRAH분기","spec":"서버CRAH12+지원6 연결 잠정; 관경/길이미확정","qty":1,"unit":"식","supply":320000000,"install":230000000,"basis":"개략 가정","memo":"설계 미확정 잠정수량 / 배관재·이음쇠·용접·지지대·보온·일반수압시험 / 제외: 대형제어밸브/계측M13·일반공조M23·건축샤프트"},{"code":"M13","name":"주요 냉각수 밸브·유량계·차압계","spec":"FWS/CHW 중앙 및 CRAH/CDU 1차측","qty":1,"unit":"식","supply":220000000,"install":100000000,"basis":"개략 가정","memo":"설계 미확정 잠정수량 / 차단/체크/밸런싱·PICV/제어밸브·유량/차압계 및 기계설치 / 제외: DDC제어배선M21·장비공장내장센서·서버랙QDC / 스트레이너·에어벤트·드레인 부속 포함"},{"code":"M14","name":"TCS 2차 배관·분기헤더","spec":"CDU9→GPU48랙 계통 가정, FAB/NORTH 액냉여부미정","qty":1,"unit":"식","supply":600000000,"install":350000000,"basis":"개략 가정","memo":"설계 미확정 잠정수량 / STS배관·용접/위생커플링·지지대·공급/환수헤더·기밀수압시험 / 제외: 랙매니폴드/QDC M15·콜드플레이트/서버호스·초기냉각유 M16"},{"code":"M15","name":"랙 매니폴드·인입호스·시설측 QDC","spec":"GPU48랙, 랙120kW; 공급/환수1세트/랙으로 정의","qty":48,"unit":"랙세트","supply":7000000,"install":1500000,"basis":"도면 연계","memo":"GPU48실계수, 액냉접속 세트구성은 가정 / 랙단위공급/환수 매니폴드 및 시설인입QDC·호스·설치 / 제외: 서버별콜드플레이트·서버내호스·OEM서버별QDC·랙본체"},{"code":"M16","name":"TCS 초기 냉각유·충전장치·예비소모품","spec":"냉각유화학종·농도·시스템총수량미정","qty":1,"unit":"식","supply":80000000,"install":30000000,"basis":"개략 가정","memo":"설계 미확정 잠정수량 / OEM승인액·충전스키드/필터·초기예비필터 / 제외: 연간운영소모품·시스템세정M17"},{"code":"M17","name":"냉각계통 세정·플러싱·수질시험","spec":"FWS/CHW/TCS 계통별 실시","qty":1,"unit":"식","supply":60000000,"install":140000000,"basis":"개략 가정","memo":"설계 미확정 잠정수량 / 청정세정·임시필터/펌프·수질분석·압력기록·순환/배수 / 제외: 통합IST·GPU열부하시험·장비FAT·건축공사세정"},{"code":"M18","name":"누수감지 케이블·패널·연동","spec":"3개홀+CDU+배관주요구간+지하장비실","qty":1,"unit":"식","supply":90000000,"install":50000000,"basis":"개략 가정","memo":"설계 미확정 잠정수량 / 누수케이블·로컬패널·부착·신호연동 / 제외: CDU내장누수센서·DCIM상위서버"},{"code":"M19","name":"외기처리기 DOAS","spec":"도면OAC01 1대·풍량미정; 예산선정5,000~10,000CMH급 가정","qty":1,"unit":"대","supply":120000000,"install":25000000,"basis":"도면 연계","memo":"최종DWG 실제 수량 확인 / 정격은 도면 계획표기 / 코일/열원·팬·필터·제습제어·기기설치 / 제외: 공용급배기덕트M20·주전원·전기실공조M22"},{"code":"M20","name":"일반 급배기 덕트·댐퍼·B1 추가팬 준비금","spec":"전층 일반환기·배터리실배기·약제방출후배기 포함 가정","qty":1,"unit":"식","supply":224000000,"install":178000000,"basis":"개략 가정","memo":"설계 미확정 잠정수량 / 덕트·그릴·일반댐퍼·방화구획관통방화댐퍼·B1추가팬·설치 / 제외: EAF01 M31·계단가압제연/방연덕트소방·건축샤프트/루버골조"},{"code":"M21","name":"기계 DDC/BMS 현장제어·통합","spec":"냉동기7·CDU9·CRAH18·펌프9 및 일반공조","qty":1,"unit":"식","supply":300000000,"install":180000000,"basis":"개략 가정","memo":"설계 미확정 잠정수량 / DDC·제어반·현장센서·제어배선·그래픽/시퀀스·BMS연동 / 제외: DCIM상위서버·EPMS·전력계통PLC·장비내장제어·펌프VFD·MCC / M13의 유량계·차압계 등 계측기 본체 제외; 제어반·배선·통합은 포함"},{"code":"M22","name":"변압·UPS·배터리·지원실 일반공조","spec":"설비실손실발열·상시운전·예비정책 미확정","qty":1,"unit":"식","supply":350000000,"install":140000000,"basis":"개략 가정","memo":"설계 미확정 잠정수량 / 별도DX/FCU실내외기·냉매/국부분기·실제필요설비실냉방 / 제외: 서버/IT지원CRAH M03/M04·건축방화구획·주전원"},{"code":"M23","name":"운영·관리·공용공간 냉난방","spec":"관리실/통신실/휴게실/공용공간 범위확정필요","qty":1,"unit":"식","supply":70000000,"install":40000000,"basis":"개략 가정","memo":"설계 미확정 잠정수량 / 소형DX/히트펌프·냉매관·응축수연결·설치 / 제외: 서버CRAH·전기실공조·환기덕트"},{"code":"M24","name":"생활용수 저수조·급수부스터","spec":"임시저수조10m3급+부스터세트; 실제수요미정","qty":1,"unit":"세트","supply":50000000,"install":20000000,"basis":"개략 가정","memo":"설계 미확정 잠정수량 / 생활용수탱크·펌프·제어·위생접속 / 제외: 소방수조/소방펌프·인입분담금·건축기초"},{"code":"M25","name":"집수정 배수펌프","spec":"DP01/DP02 후보; 유량/양정미정","qty":2,"unit":"대","supply":6000000,"install":3000000,"basis":"도면 연계","memo":"최종DWG 실제 수량 확인 / 정격은 도면 계획표기 / 펌프·레벨센서·토출체크/차단·제어판·설치 / 제외: 집수정콘크리트구조/방수·외부우수관로"},{"code":"M27","name":"급수·오배수·통기·응축수 배관","spec":"전층서비스/화장실/공조응축수·기계드레인","qty":1,"unit":"식","supply":110000000,"install":110000000,"basis":"개략 가정","memo":"설계 미확정 잠정수량 / 내부급수·오배수·통기관·응축수·바닥배수·지지대·보온·시험 / 제외: 부지외하수관로·정화조·소방배수대량방출전용조·배관스페이스건축"},{"code":"M28","name":"위생기구·전기온수기","spec":"남녀/접근성화장실1개군 가정,도면장소/기구수확정필요","qty":1,"unit":"식","supply":35000000,"install":20000000,"basis":"개략 가정","memo":"설계 미확정 잠정수량 / 양변기/소변기/세면기·수전·국부온수·설치 / 제외: 화장실건축마감·칸막이·접근성법정구획검토"},{"code":"M29","name":"기계장비 현장시운전·TAB","spec":"장비별startup·물/공기량조정·연동시험·운영자교육","qty":1,"unit":"식","supply":40000000,"install":140000000,"basis":"개략 가정","memo":"설계 미확정 잠정수량 / 제조사출장시운전·TAB·기계계통기능검사 / 제외: 종합IST·설계CxA·전체IT모의열부하장비·장비FAT입회출장"},{"code":"M30","name":"장비 예비부품·초도 공구","spec":"기계전공종초도비축1식","qty":1,"unit":"식","supply":70000000,"install":0,"basis":"개략 가정","memo":"설계 미확정 잠정수량 / 필터·센서·씰키트 등 권장예비품 / 제외: 서버부품·UPS전지·냉각유초도M16·연간OPEX"},{"code":"M31","name":"옥상 일반배기팬 EAF01","spec":"도면1대·풍량미정; 예산선정5,000~15,000CMH급 가정","qty":1,"unit":"대","supply":6000000,"install":2000000,"basis":"도면 연계","memo":"최종DWG 실제 수량 확인 / 정격은 도면 계획표기 / 팬·모터·기본제어·방진·기기설치 / 제외: 덕트/댐퍼M20·주전원·B1추가팬"},{"code":"M32","name":"서버홀 급환기 플레넘·덕트","spec":"CRAH 직접급기 연결부·HAC 환기회수부","qty":3,"unit":"홀","supply":45000000,"install":30000000,"basis":"개략 가정","memo":"3개 서버홀, 상세 풍량·덕트도 미정 / 기밀·보온·지지 및 대응 IT지원실 필요 리턴 연결 포함. A15 컨테인먼트 패널과 별개"},{"code":"M33","name":"발전기 냉각공기 급배기·방음덕트","spec":"대형루버·라디에이터 접속덕트·방음·필요팬","qty":5,"unit":"실","supply":80000000,"install":40000000,"basis":"개략 가정","memo":"발전기 5실, 풍량·소음해석 미확정 / 엔진 배기가스 연도·소음기 E06과 구분. 기존 장비견적 포함이면 차감"}]},{"key":"fire","sheet":"소방","name":"소방","title":"소방 분야 상세 내역","scope":"facility","items":[{"code":"F01","name":"IG-541 용기·약제","spec":"80L300bar급 가정,용기밸브/충전 포함","qty":144,"unit":"본","supply":3200000,"install":350000,"basis":"도면 연계","memo":"DWG2F소화약제실24블록×6본;실제설계필요량아님 / 반지름140mm만으로80L/300bar확정불가.설계농도·방호체적·압력·최소온도·예비용기정책확정후수량/단가재산정."},{"code":"F02","name":"IG-541 집합·선택밸브","spec":"매니폴드/압력조정/기동/지지프레임","qty":1,"unit":"식","supply":90000000,"install":35000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 용기내장밸브는F01;외부집합/구역선택부만여기."},{"code":"F03","name":"IG-541 배관·노즐","spec":"고압용배관/입상/방호구역분기관/노즐","qty":1,"unit":"식","supply":180000000,"install":160000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 수리계산/실제배관길이없는잠정일식.IG541전용PS는건축/관통부와조정."},{"code":"F04","name":"가스계 방출제어·압력배출","spec":"방출반/기동·정지/경보/인터록/압력배출구","qty":1,"unit":"식","supply":120000000,"install":70000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 일반화재수신기F09및기계방출후배기와중복제외.방호구역수미정.압력배출구구조개구부건축협의."},{"code":"F05","name":"가스계 성능검증","spec":"누설량/door-fan시험/농도·유지시간검토","qty":1,"unit":"식","supply":0,"install":35000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 실제전량약제방출시험은포함가정아님;발주처요구시약제재충전비추가."},{"code":"F06","name":"소방수조","spec":"유효100㎥ 가정,수조본체/부속/수위감지","qty":100,"unit":"㎥","supply":950000,"install":250000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 100㎥는법정필요수량계산결과가아닌예산입력값;최종공동수조/흡수조건/동시작동계산후확정.철근콘크리트수조선택시건축과중복조정."},{"code":"F07","name":"소방펌프 패키지","spec":"주펌프/예비펌프/충압펌프/제어/흡토출","qty":1,"unit":"식","supply":80000000,"install":35000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 동력전원케이블전기,펌프제어기본체본행.유량·양정미정."},{"code":"F08","name":"수계 소화설비","spec":"스프링클러/준비작동구역/소화전/입상·밸브·배관","qty":6735.323125,"unit":"㎡","supply":45000,"install":35000,"basis":"개략 가정","memo":"전체층순면적6,735.32㎡,3F기본법정소방포함 / 위험등급·동시작동면적·동결/준비작동방식미정;발전기특수소화보완F12별도.IG541설치로수계자동제외하지않음."},{"code":"F09","name":"소방 전기·경보·피난","spec":"일반감지/수신/비상방송/유도등/인터록 기본","qty":6735.323125,"unit":"㎡","supply":17000,"install":13000,"basis":"개략 가정","memo":"전체층순면적6,735.32㎡,3F기본법정설비포함 / VESDA초고감도별도F10.일반조명E25와구분.약제방출전용반F04중복제외."},{"code":"F10","name":"초고감도 연기감지","spec":"ASD/VESDA 본체+흡입배관+설정","qty":12,"unit":"대","supply":13000000,"install":5000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 서버/UPS/배터리/핵심전기구역 잠정12대;배관길이·흡입구역수설계후확정."},{"code":"F11","name":"계단·피난 제연 보완","spec":"가압팬/제연댐퍼/방연덕트/제어 예산","qty":1,"unit":"식","supply":150000000,"install":90000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 설치의무/방식은최종허가소방설계확정;일반급배기와IG방출후배기기계내역은제외."},{"code":"F12","name":"특수위험구역 소화 보완","spec":"발전기/연료/배터리실 위험평가 후 보완분","qty":1,"unit":"식","supply":120000000,"install":80000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 미확정위험대응 allowance.IG541만으로모든공간의소방이충족한다고판정하지않음.실제법정/성능설계범위에따라조정."},{"code":"F13","name":"소화기·피난안내·검사","spec":"휴대소화기/표지/표준준공시험","qty":1,"unit":"식","supply":15000000,"install":10000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 별도소방감리/인허가수수료는사업부대비."}]},{"key":"telecom","sheet":"통신보안","name":"통신·보안","title":"통신·보안 분야 상세 내역","scope":"facility","items":[{"code":"T01","name":"ODF 광분배 랙","spec":"패치/어댑터/접속트레이/랙기본","qty":4,"unit":"대","supply":5000000,"install":1000000,"basis":"도면 연계","memo":"DWG 실제 도형·장비텍스트, 배치도 중복과3F증설층 잔존복사 제외 / 2F실제4대,3F복사잔존4대제외.4대그자체가N+1의미아님.능동네트워크장비제외."},{"code":"T02","name":"A/B 광 백본","spec":"통신인입/주통신실~통신구역 OS2광/융착/시험","qty":1,"unit":"식","supply":70000000,"install":50000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 건물내backbone;고가800G광모듈/AI패브릭광선로는IT사업범위별도."},{"code":"T03","name":"운영·관리 구조화배선","spec":"활성랙 관리망용광/동배선/패치/인증","qty":69,"unit":"랙","supply":2500000,"install":1200000,"basis":"도면 연계","memo":"GPU48+FAB6+NORTH15;예비6공간미설치 / GPU스케일업/스케일아웃패브릭케이블·광모듈제외.해당IT견적내포함시차감."},{"code":"T04","name":"시설 관리망 스위칭","spec":"EPMS/BMS/CCTV/출입통제 운영망","qty":1,"unit":"식","supply":80000000,"install":50000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 고객IT프로덕션네트워크·GPU패브릭스위치제외;UPS/BMS내장통신모듈과중복조정."},{"code":"T05","name":"CCTV 카메라","spec":"실내외IP형/PoE·브라켓·현장배선배분","qty":50,"unit":"대","supply":1000000,"install":400000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 보안설계도상실측아님;헤드엔드T07별도."},{"code":"T06","name":"출입통제","spec":"출입문당리더/잠금/접점/퇴실/배선","qty":25,"unit":"문","supply":2000000,"install":700000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 방화문본체는건축,출입통제중복제외.피난해제인터록포함조건."},{"code":"T07","name":"보안 서버·저장·통합","spec":"CCTV녹화/저장/통제서버/워크스테이션","qty":1,"unit":"식","supply":45000000,"install":25000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 보존일수·카메라해상도별확정.운영보안요원비제외."},{"code":"T08","name":"DCIM 상위 플랫폼","spec":"초기서버/소프트웨어/통합·대시보드","qty":1,"unit":"식","supply":200000000,"install":100000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 첫해라이선스포함가정,후속연간구독OPEX제외.현장계측E27/기계DDC와중복제외.발주처DCIM범위축소가능."},{"code":"T09","name":"통신 인입 이원 경로","spec":"부지내통신관로·맨홀·이원진입 경로","qty":1,"unit":"식","supply":50000000,"install":50000000,"basis":"개략 가정","memo":"예산가정: 상세계통도/경로/사양 확정 전; CAD 실측수량 아님 / 통신사외부회선인입비/회선사용료별도.토목설비관로견적에있으면차감."},{"code":"T10","name":"NOC 콘솔·워크스테이션·표시장치","spec":"관제 단말·콘솔·모니터, 규모 미확정","qty":1,"unit":"식","supply":100000000,"install":20000000,"basis":"개략 가정","memo":"관제실 운영 패키지 예산 / DCIM/EPMS 소프트웨어·서버와 구분. 운영 인건비 제외"}]},{"key":"it","sheet":"IT구축","name":"IT","title":"IT 분야 상세 내역","scope":"it","items":[{"code":"I01","name":"HGX B300 8-GPU 액냉 완성서버","spec":"4U 후보, CPU·RAM·기본 NVMe·내장 CX-8 포함","qty":384,"unit":"대","supply":797500000,"install":0,"basis":"개략 가정","memo":"48랙×8서버. R29 조달표 산정 / GPU·내장 NIC 별도 가산 금지. 서버측 콜드플레이트·호스 포함 가정; 현장 통합 I10"},{"code":"I02","name":"GPU 랙 캐비닛","spec":"48U급 중하중; PDU·매니폴드 별도","qty":48,"unit":"랙","supply":8000000,"install":1000000,"basis":"도면 연계","memo":"DWG GPU 48랙 / rPDU는 전기, 매니폴드는 기계. 서버랙 패키지 견적 포함 시 해당 항목 차감"},{"code":"I03","name":"학습망·지원 랙 캐비닛","spec":"랙의 개수이며 장비 대수가 아님","qty":21,"unit":"랙","supply":5000000,"install":500000,"basis":"도면 연계","memo":"DWG FAB6+NORTH15 /"},{"code":"I04","name":"800G 학습 패브릭 장비·광모듈","spec":"스위치·외부 광모듈·DAC/AOC·패치코드","qty":384,"unit":"노드등가","supply":80000000,"install":0,"basis":"개략 가정","memo":"BOM 미정: 서버당 예산단가 적용 / 서버 내장 NIC/DPU 제외. 노드등가는 예산 단위이며 스위치 실제 대수 아님. 설치 I10"},{"code":"I05","name":"고성능 공유 스토리지","spec":"NVMe 기반 공유스토리지·보호 기능","qty":5,"unit":"유효 PB","supply":1800000000,"install":0,"basis":"개략 가정","memo":"요구용량 미제공. 초기 유효 5PB 가정 / 파일/오브젝트 및 성능 목표에 따라 재산정. 내부 서버 NVMe와 별도"},{"code":"I06","name":"스토리지 네트워크","spec":"스위치·광모듈·패치케이블","qty":1,"unit":"식","supply":600000000,"install":0,"basis":"개략 가정","memo":"포트·대역폭 미정 준비금 / 학습 패브릭 I04와 구분. 통합망 채택 시 중복 차감"},{"code":"I07","name":"서비스·관리·OOB 네트워크","spec":"방화벽·서비스 스위치·OOB·KVM","qty":1,"unit":"식","supply":350000000,"install":0,"basis":"개략 가정","memo":"관리망 및 서비스망 장비 준비금 / 건물 보안 CCTV망은 통신보안 공종"},{"code":"I08","name":"관리·로그인·스케줄러 서버","spec":"이중화 관리·모니터링·로그인 등","qty":12,"unit":"대","supply":25000000,"install":0,"basis":"개략 가정","memo":"시스템 설계 전 12대 가정 /"},{"code":"I09","name":"GPUaaS·클러스터 초기 구축 SW","spec":"초기 설정·통합 및 영구권리 가정","qty":1,"unit":"식","supply":1000000000,"install":400000000,"basis":"개략 가정","memo":"초기 플랫폼·자동화·포털 구축 예산 / NVIDIA AI Enterprise 등 GPU별 연간 구독료와 2년차 이후 운영비 제외"},{"code":"I10","name":"랙 통합·네트워크 포설·FAT/SAT","spec":"서버 장착·포설·시험·교육","qty":384,"unit":"노드등가","supply":0,"install":8000000,"basis":"개략 가정","memo":"노드등가 예산. 실제 작업·시험 범위 미정 / 시설 MEP 설치·현장 종합 IST 제외. OEM 공급가 포함서비스는 차감"},{"code":"I11","name":"IT 운송·보험·통관·현장취급","spec":"기본 국내 인도조건 조정분","qty":384,"unit":"노드등가","supply":0,"install":4000000,"basis":"개략 가정","memo":"노드당 물류 준비금 / I01은 해외참고 공급 기준. DDP 일괄 견적이면 중복 조정. 미확정 관세 별도 검토"},{"code":"I12","name":"IT 초도 예비부품·공구","spec":"PSU·광모듈·케이블 등; GPU 예비 서버 미포함","qty":1,"unit":"식","supply":600000000,"install":0,"basis":"개략 가정","memo":"필수 교체품 예산준비금 /"}]}],"ind":{"site":{"pct":8,"memo":"현장관리·공통가설·안전·보험 등 개략. 법정 제경비 정밀산정 전"},"ga":{"pct":5,"memo":"기기 공급자 마진과 별도의 종합공사 계약 경비 가정"},"design":{"pct":4,"memo":""},"cm":{"pct":2.5,"memo":""},"owner":[{"code":"P01","name":"독립 CxA 및 종합 IST","qty":1,"price":500,"memo":"각 기기 시운전 외 전력·냉각·소방 교차시험 및 액냉 열부하 모사"},{"code":"P02","name":"지반·측량·환경·소음 검토","qty":1,"price":200,"memo":"시험·조사 범위 미정 예산"},{"code":"P03","name":"인허가·검사·인증 대행","qty":1,"price":150,"memo":"기본 대행·검사비. 별도 공공부담금·취득세 제외"},{"code":"P04","name":"전력·상하수·통신 인입 충당","qty":1,"price":2000,"memo":"확정 부담금 아님. 장외 경로·한전 견적 확보 후 대체"},{"code":"P05","name":"준공 인수관리·운영준비","qty":1,"price":150,"memo":"초기 인수관리 예산. 상시 운영인건비·연간 유지보수 제외"}],"cont":{"pct":10,"memo":""},"vat":{"pct":10},"itCont":{"pct":8,"memo":""}}};
+    const RC_DISC_KEYS = { '토목': 'civil', '구조': 'structure', '건축': 'architecture', '전기': 'electrical', '기계': 'mechanical', '소방': 'fire', '통신보안': 'telecom', 'IT구축': 'it' };
+    const RC_DISC_NAMES = { '통신보안': '통신·보안', 'IT구축': 'IT' };
+    const RC_DISC_EN = { civil: 'Civil', structure: 'Structure', architecture: 'Architecture', electrical: 'Electrical', mechanical: 'Mechanical', fire: 'Fire protection', telecom: 'Telecom & security', it: 'IT' };
+    const RC_OFF_MARK = '(제외)';
+    function rcDefaultInd() {
+      return {
+        site: { pct: 8, memo: '현장관리·공통가설·안전·보험 등 개략. 법정 제경비 정밀산정 전' },
+        ga: { pct: 5, memo: '기기 공급자 마진과 별도의 종합공사 계약 경비 가정' },
+        design: { pct: 4, memo: '' }, cm: { pct: 2.5, memo: '' },
+        owner: [], cont: { pct: 10, memo: '' }, vat: { pct: 10 }, itCont: { pct: 8, memo: '' }
+      };
+    }
+    function rcDefault() {
+      if (RC_SEED) return JSON.parse(JSON.stringify(RC_SEED));
+      return { v: 1, title: '', caseName: '', asOf: '', desc: '', status: '', remarks: {}, stats: [], notes: [], src: '', disc: [], ind: rcDefaultInd() };
+    }
+    let roughCapex = rcDefault();
+    function rcIsDefault(rc = roughCapex) { try { return JSON.stringify(rc) === JSON.stringify(RC_SEED); } catch { return false; } }
+    // 프리셋·구버전 데이터 보정
+    function rcNormalize(rc) {
+      if (!rc || !Array.isArray(rc.disc)) return rcDefault();
+      const ind = rcDefaultInd(), src = rc.ind || {};
+      ['site', 'ga', 'design', 'cm', 'cont', 'vat', 'itCont'].forEach(k => { ind[k] = { ...ind[k], ...(src[k] || {}) }; });
+      ind.owner = Array.isArray(src.owner) ? src.owner : [];
+      rc.ind = ind;
+      rc.stats = Array.isArray(rc.stats) ? rc.stats : []; rc.notes = Array.isArray(rc.notes) ? rc.notes : []; rc.remarks = rc.remarks || {};
+      rc.disc.forEach(d => { d.items = Array.isArray(d.items) ? d.items : []; d.scope = d.scope === 'it' ? 'it' : 'facility'; });
+      return rc;
+    }
+    const rcNum = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+    function rcItemAmt(it) { return it.off ? 0 : rcNum(it.qty) * (rcNum(it.supply) + rcNum(it.install)) / 1e6; } // 백만원
+    function rcDiscName(d) { return (state.lang === 'en' && RC_DISC_EN[d.key]) || d.name; }
+    // 부대비 체계(엑셀 '부대비' 시트): 직접비 → 현장경비 → 일반관리·이윤 → 도급공사비 → 발주자 부대비(설계·감리·P행) → 예비비 → 공급가 → VAT
+    function rcCompute(rc = roughCapex) {
+      const pc = o => (o && !o.off ? rcNum(o.pct) / 100 : 0);
+      const I = rc.ind;
+      const disc = rc.disc.map(d => {
+        const raw = d.items.reduce((s, it) => s + rcItemAmt(it), 0);
+        return { d, key: d.key, raw, sum: d.off ? 0 : raw };
+      });
+      const fac = disc.filter(x => x.d.scope !== 'it'), its = disc.filter(x => x.d.scope === 'it');
+      const direct = fac.reduce((s, x) => s + x.sum, 0);
+      const site = direct * pc(I.site), ga = (direct + site) * pc(I.ga), contract = direct + site + ga;
+      const design = contract * pc(I.design), cm = contract * pc(I.cm);
+      const ownerRows = I.owner.map(o => (o.off ? 0 : rcNum(o.qty) * rcNum(o.price)));
+      const lump = ownerRows.reduce((s, v) => s + v, 0), owner = design + cm + lump;
+      const cont = (contract + owner) * pc(I.cont), supply = contract + owner + cont;
+      const vatRate = rcNum(I.vat && I.vat.pct) / 100;
+      const vat = supply * vatRate;
+      const itDirect = its.reduce((s, x) => s + x.sum, 0), itCont = itDirect * pc(I.itCont), itSupply = itDirect + itCont, itVat = itSupply * vatRate;
+      return { disc, fac, its, direct, site, ga, contract, design, cm, ownerRows, lump, owner, cont, supply, vat, total: supply + vat, itDirect, itCont, itSupply, itVat, itTotal: itSupply + itVat, allSupply: supply + itSupply, allVat: vat + itVat, allTotal: supply + vat + itSupply + itVat };
+    }
+    function rcTotalEok(rc = roughCapex) { return rcCompute(rc).supply / 100; }
+
+    // ---- xlsx 읽기: ZIP 중앙 디렉터리 → 시트 XML(캐시된 값) ----
+    async function rcUnzip(buf) {
+      const u8 = new Uint8Array(buf), dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+      let e = u8.length - 22;
+      while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+      if (e < 0) throw new Error('zip');
+      const n = dv.getUint16(e + 10, true);
+      let p = dv.getUint32(e + 16, true);
+      const td = new TextDecoder(), files = {};
+      for (let i = 0; i < n; i++) {
+        if (dv.getUint32(p, true) !== 0x02014b50) break;
+        const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+        files[td.decode(u8.subarray(p + 46, p + 46 + nl))] = { method, csize, off };
+        p += 46 + nl + el + cl;
+      }
+      return {
+        async text(name) {
+          const f = files[name];
+          if (!f) return null;
+          const nl = dv.getUint16(f.off + 26, true), el = dv.getUint16(f.off + 28, true);
+          const data = u8.subarray(f.off + 30 + nl + el, f.off + 30 + nl + el + f.csize);
+          if (f.method === 0) return td.decode(data);
+          if (f.method !== 8 || typeof DecompressionStream === 'undefined') throw new Error('zip-method');
+          const out = await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+          return td.decode(out);
+        }
+      };
+    }
+    // 표시 형식 코드(#,##0.00" ㎡" 등)로 숫자를 글자로 — 요약 시트의 '도면 및 산출 기준' 값 표기용
+    function rcFmtByCode(v, code) {
+      if (typeof v !== 'number') return String(v ?? '');
+      const sec = String(code || 'General').split(';')[0];
+      if (/^General$/i.test(sec)) return String(Math.round(v * 1e6) / 1e6);
+      const lit = (sec.match(/"([^"]*)"/g) || []).map(s => s.slice(1, -1)).join('');
+      const bare = sec.replace(/"[^"]*"/g, '');
+      const dec = ((bare.split('.')[1] || '').match(/0/g) || []).length;
+      const pct = bare.includes('%');
+      const s = new Intl.NumberFormat('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: bare.includes(',') }).format(pct ? v * 100 : v);
+      return s + (pct ? '%' : '') + lit;
+    }
+    async function rcReadWorkbook(buf) {
+      const zip = await rcUnzip(buf);
+      const xml = s => new DOMParser().parseFromString(s, 'application/xml');
+      const kids = (el, name) => [...el.children].filter(c => c.localName === name);
+      const tags = (el, name) => [...el.getElementsByTagNameNS('*', name)];   // 접두사(x:sheet 등)가 붙은 파일도 읽는다
+      const siText = si => tags(si, 't').filter(x => x.parentNode.localName !== 'rPh').map(x => x.textContent).join('');
+      const wbTxt = await zip.text('xl/workbook.xml');
+      if (!wbTxt) throw new Error('format');
+      const relMap = {};
+      const relTxt = await zip.text('xl/_rels/workbook.xml.rels');
+      if (relTxt) tags(xml(relTxt), 'Relationship').forEach(r => { relMap[r.getAttribute('Id')] = r.getAttribute('Target'); });
+      const shared = [];
+      const ssTxt = await zip.text('xl/sharedStrings.xml');
+      if (ssTxt) tags(xml(ssTxt), 'si').forEach(si => shared.push(siText(si)));
+      // 표시 형식: cellXfs[s].numFmtId → formatCode
+      const fmtOf = [];
+      const stTxt = await zip.text('xl/styles.xml');
+      if (stTxt) {
+        const st = xml(stTxt);
+        const codes = { 0: 'General', 1: '0', 2: '0.00', 3: '#,##0', 4: '#,##0.00', 9: '0%', 10: '0.00%' };
+        tags(st, 'numFmt').forEach(nf0 => { codes[nf0.getAttribute('numFmtId')] = nf0.getAttribute('formatCode'); });
+        const xfs = tags(st, 'cellXfs')[0];
+        if (xfs) kids(xfs, 'xf').forEach(xf => fmtOf.push(codes[xf.getAttribute('numFmtId')] || 'General'));
+      }
+      const sheets = [];
+      for (const s of tags(xml(wbTxt), 'sheet')) {
+        const rid = s.getAttribute('r:id') || s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+        let target = relMap[rid] || '';
+        target = target.startsWith('/') ? target.slice(1) : 'xl/' + target;
+        const txt = await zip.text(target);
+        if (!txt) continue;
+        const cells = new Map(), fmts = new Map();
+        let maxRow = 0;
+        for (const c of tags(xml(txt), 'c')) {
+          const ref = c.getAttribute('r'), tp = c.getAttribute('t');
+          if (!ref) continue;
+          const vEl = kids(c, 'v')[0];
+          let v = null;
+          if (tp === 'inlineStr') { const is = kids(c, 'is')[0]; v = is ? siText(is) : ''; }
+          else if (vEl) { const raw = vEl.textContent; v = tp === 's' ? (shared[+raw] ?? '') : (tp === 'str' || tp === 'e') ? raw : tp === 'b' ? raw === '1' : Number(raw); }
+          if (v === null || v === '') continue;
+          cells.set(ref, v);
+          const sIdx = c.getAttribute('s');
+          if (sIdx != null && fmtOf[+sIdx]) fmts.set(ref, fmtOf[+sIdx]);
+          const rn = +ref.replace(/^[A-Z]+/, '');
+          if (rn > maxRow) maxRow = rn;
+        }
+        sheets.push({ name: s.getAttribute('name'), cells, fmts, maxRow });
+      }
+      return sheets;
+    }
+    // 시트 → 개략검토단가 모델. 머리글(코드·품목·수량·단위…)이 있는 시트는 모두 공종 시트로 읽는다
+    function rcFromSheets(sheets, fileName) {
+      const colL = i => String.fromCharCode(65 + i), colI = L => L.charCodeAt(0) - 65;
+      const str = v => (v == null ? '' : String(v)).trim();
+      const num = v => (typeof v === 'number' && isFinite(v) ? v : (typeof v === 'string' && v.trim() !== '' && isFinite(Number(v.replace(/,/g, ''))) ? Number(v.replace(/,/g, '')) : 0));
+      const offCut = s => { const m = s.endsWith(RC_OFF_MARK); return [m ? s.slice(0, -RC_OFF_MARK.length).trim() : s, m]; };
+      const header = (sh, need) => {
+        for (let r = 1; r <= Math.min(sh.maxRow, 25); r++) {
+          const map = {};
+          for (let c = 0; c < 20; c++) { const v = str(sh.cells.get(colL(c) + r)).replace(/\s+/g, ''); if (v && !(v in map)) map[v] = colL(c); }
+          const keys = Object.keys(map);
+          if (need.every(n => keys.some(k => k.startsWith(n)))) return { row: r, col: test => { const k = keys.find(test); return k ? map[k] : null; } };
+        }
+        return null;
+      };
+      const rc = rcDefault();
+      Object.assign(rc, { title: '', caseName: '', asOf: '', desc: '', status: '', remarks: {}, stats: [], notes: [], src: fileName || '', disc: [], ind: rcDefaultInd() });
+      let indSeen = false;
+      sheets.forEach((sh, si) => {
+        const g = (L, r) => sh.cells.get(L + r);
+        const hd = header(sh, ['코드', '품목', '수량', '단위']);
+        if (hd) {
+          const cCode = hd.col(k => k === '코드'), cName = hd.col(k => k.startsWith('품목')), cQty = hd.col(k => k === '수량'), cUnit = hd.col(k => k === '단위');
+          const cSup = hd.col(k => k.includes('공급단가')), cIns = hd.col(k => k.includes('설치단가')), cBasis = hd.col(k => k.startsWith('수량구분'));
+          const cAmt = hd.col(k => k.startsWith('금액'));
+          const cMemo = hd.col(k => k.includes('메모') || k.startsWith('근거')) || colL(colI(cBasis || cAmt || cIns || cUnit) + (cBasis ? 2 : 3));
+          const items = [];
+          let blank = 0;
+          for (let r = hd.row + 1; r <= sh.maxRow; r++) {
+            const code = str(g(cCode, r)), nm = str(g(cName, r));
+            if (code === '합계' || nm === '합계') break;
+            if (!code && !nm) { if (++blank >= 3) break; continue; }
+            blank = 0;
+            const nl = nm.indexOf('\n');
+            const [basis, off] = offCut(str(cBasis ? g(cBasis, r) : ''));
+            const it = { code, name: (nl < 0 ? nm : nm.slice(0, nl)).trim(), spec: nl < 0 ? '' : nm.slice(nl + 1).replace(/\s*\n\s*/g, ' ').trim(), qty: num(g(cQty, r)), unit: str(g(cUnit, r)), supply: cSup ? num(g(cSup, r)) : 0, install: cIns ? num(g(cIns, r)) : 0, basis, memo: str(g(cMemo, r)) };
+            if (off) it.off = true;
+            items.push(it);
+          }
+          const [sub, dOff] = offCut(str(g('B', 3)));
+          void sub;
+          const d = { key: RC_DISC_KEYS[sh.name] || ('x' + si), sheet: sh.name, name: RC_DISC_NAMES[sh.name] || sh.name, title: str(g('B', 2)) || sh.name, scope: /^IT/i.test(sh.name) ? 'it' : 'facility', items };
+          if (dOff) d.off = true;
+          if (rc.disc.some(x => x.key === d.key)) d.key = 'x' + si;
+          rc.disc.push(d);
+          return;
+        }
+        const hi = header(sh, ['코드', '항목', '율']);
+        if (hi && !indSeen) {
+          indSeen = true;
+          const cCode = hi.col(k => k === '코드'), cName = hi.col(k => k === '항목'), cQty = hi.col(k => k.startsWith('적용기준')), cRate = hi.col(k => k.startsWith('율')), cAmt = hi.col(k => k.startsWith('금액'));
+          const cMemo = hi.col(k => k.includes('메모') || k.startsWith('비고')) || colL(colI(cAmt || cRate) + 2);
+          const pctRow = (key, r, off) => { rc.ind[key] = { pct: Math.round(num(g(cRate, r)) * 1e6) / 1e4, memo: str(g(cMemo, r)) }; if (off) rc.ind[key].off = true; };
+          for (let r = hi.row + 1; r <= sh.maxRow; r++) {
+            const code = str(g(cCode, r));
+            const [label, off] = offCut(str(g(cName, r)));
+            if (!label) continue;
+            if (/^[A-Za-z]{1,3}\d+$/.test(code)) { const o = { code, name: label, qty: num(g(cQty, r)) || 1, price: num(g(cRate, r)), memo: str(g(cMemo, r)) }; if (off) o.off = true; rc.ind.owner.push(o); }
+            else if (label.startsWith('종합현장경비')) pctRow('site', r, off);
+            else if (label.startsWith('종합 일반관리') || label.startsWith('종합일반관리')) pctRow('ga', r, off);
+            else if (label.startsWith('설계')) pctRow('design', r, off);
+            else if (label.startsWith('감리')) pctRow('cm', r, off);
+            else if (label.startsWith('시설 예비비')) pctRow('cont', r, off);
+            else if (label.startsWith('시설 VAT')) rc.ind.vat = { pct: Math.round(num(g(cRate, r)) * 1e6) / 1e4 };
+            else if (label.startsWith('IT 조달 예비비')) pctRow('itCont', r, off);
+          }
+          return;
+        }
+        if (sh.name === '예산요약' || (si === 0 && !rc.title)) {
+          rc.title = str(g('B', 2)); rc.caseName = str(g('D', 5)); rc.asOf = str(g('H', 5)); rc.desc = str(g('B', 6)); rc.status = str(g('B', 7));
+          let noteFrom = 0, statFrom = 0;
+          for (let r = 8; r <= sh.maxRow; r++) {
+            const b = str(g('B', r)), h = str(g('H', r));
+            if (b === '시설 구축예산') rc.remarks.fac = h;
+            else if (b === 'IT 구축예산') rc.remarks.it = h;
+            else if (b === '시설+IT 구축예산') rc.remarks.all = h;
+            if (h === '도면 및 산출 기준') statFrom = r + 1;
+            if (b === '예산 범위와 주요 조건') noteFrom = r + 1;
+          }
+          if (statFrom) {
+            let gap = 0;
+            for (let r = statFrom; r <= sh.maxRow && gap < 2; r++) {
+              const label = str(g('H', r)), v = g('I', r);
+              if (!label) { gap++; continue; }
+              gap = 0;
+              rc.stats.push({ label, value: typeof v === 'number' ? rcFmtByCode(v, sh.fmts.get('I' + r)) : str(v) });
+            }
+          }
+          if (noteFrom) {
+            let gap = 0;
+            for (let r = noteFrom; r <= sh.maxRow && gap < 3; r++) {
+              const b = str(g('B', r));
+              if (!b) { gap++; continue; }
+              if (g('D', r) != null) break;
+              gap = 0;
+              rc.notes.push(b);
+            }
+          }
+        }
+      });
+      if (!rc.disc.length || !rc.disc.some(d => d.items.length)) throw new Error('format');
+      if (!rc.title) rc.title = String(fileName || '').replace(/\.xlsx?$/i, '');
+      return rc;
+    }
+    async function rcParseXlsx(buf, fileName) { return rcFromSheets(await rcReadWorkbook(buf), fileName); }
+
+    // ---- xlsx 쓰기: 원본과 같은 시트 구성(예산요약 · 공종별 · 부대비)·열 배치·서식. 금액·합계는 수식 + 계산값을 함께 기록 ----
+    function rcBuildXlsx(rc = roughCapex) {
+      const c = rcCompute(rc), I = rc.ind;
+      const q = name => `'${String(name).replace(/'/g, "''")}'`;
+      const r6 = v => Math.round(v * 1e6) / 1e6;
+      const mk = () => {
+        const rows = new Map(), hts = new Map();
+        const put = (ref, xmlCell) => { const rn = +ref.replace(/^[A-Z]+/, ''); if (!rows.has(rn)) rows.set(rn, []); rows.get(rn).push([ref, xmlCell]); };
+        return {
+          s(ref, text, st) { put(ref, `<c r="${ref}" t="inlineStr" s="${st}"><is><t xml:space="preserve">${xEsc(text)}</t></is></c>`); },
+          n(ref, v, st) { put(ref, `<c r="${ref}" s="${st}"><v>${r6(rcNum(v))}</v></c>`); },
+          f(ref, formula, v, st) { put(ref, typeof v === 'string' ? `<c r="${ref}" t="str" s="${st}"><f>${xEsc(formula)}</f><v>${xEsc(v)}</v></c>` : `<c r="${ref}" s="${st}"><f>${xEsc(formula)}</f><v>${r6(rcNum(v))}</v></c>`); },
+          e(ref, st) { put(ref, `<c r="${ref}" s="${st}"/>`); },
+          fill(cols, rn, st) { for (const L of cols) put(L + rn, `<c r="${L}${rn}" s="${st}"/>`); },
+          ht(rn, h) { hts.set(rn, h); },
+          xml(widths, freeze) {
+            const colsXml = widths.map((w, i) => (w ? `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>` : '')).join('');
+            const last = Math.max(1, ...rows.keys(), ...hts.keys());
+            let body = '';
+            for (let rn = 1; rn <= last; rn++) {
+              const cells = rows.get(rn);
+              if (!cells && !hts.has(rn)) continue;
+              const seen = new Map();
+              (cells || []).forEach(([ref, x]) => seen.set(ref, x));   // 같은 칸은 나중 값 우선
+              const ord = [...seen.entries()].sort((a, b) => a[0].length - b[0].length || (a[0] < b[0] ? -1 : 1));
+              body += `<row r="${rn}"${hts.has(rn) ? ` ht="${hts.get(rn)}" customHeight="1"` : ''}>${ord.map(x => x[1]).join('')}</row>`;
+            }
+            const pane = freeze ? `<pane${freeze.x ? ` xSplit="${freeze.x}"` : ''} ySplit="${freeze.y}" topLeftCell="${freeze.cell}" activePane="${freeze.x ? 'bottomRight' : 'bottomLeft'}" state="frozen"/>` : '';
+            return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" showGridLines="0">${pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="14"/><cols>${colsXml}</cols><sheetData>${body}</sheetData><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/></worksheet>`;
+          }
+        };
+      };
+      // 서식 번호(cellXfs)
+      const X = { base: 0, title: 1, grey: 2, text: 3, wrap: 4, head: 5, qty: 6, right: 7, price: 8, amt: 9, sumL: 10, sumN: 11, kase: 12, eok: 13, eokB: 14, pct: 15, sect: 16, green: 17, pctG: 18, headR: 19, mark: 20, bold: 21, lump: 22, amtG: 23, eokG: 24 };
+      const names = [], sheetsXml = [];
+      const add = (name, xml0) => { names.push(name); sheetsXml.push(xml0); };
+      const caseF = `${q('예산요약')}!D5`;
+      // 공종 시트
+      const totRef = {};
+      const usedNames = new Set(['예산요약', '부대비']);
+      rc.disc.forEach(d => {
+        let nm = String(d.sheet || d.name || 'Sheet').replace(/[\\/?*[\]:]/g, ' ').slice(0, 31) || 'Sheet';
+        while (usedNames.has(nm)) nm = (nm.slice(0, 28) + '_' + (usedNames.size + 1));
+        usedNames.add(nm); d._sheet = nm;
+      });
+      const discSheet = x => {
+        const d = x.d, sh = mk(), n = d.items.length, first = 8, tot = first + n;
+        sh.fill('BCDEFGHIJK', 2, X.title); sh.s('B2', d.title || `${d.name} 분야 상세 내역`, X.title); sh.ht(2, 24);
+        sh.s('B3', d._sheet + (d.off ? ' ' + RC_OFF_MARK : ''), X.grey);
+        sh.s('B5', 'Case Selected:', X.text); sh.f('D5', caseF, rc.caseName || '', X.kase);
+        sh.s('B6', '단가: 원 / 금액: 백만원 / VAT·종합간접·발주자비·예비비 별도', X.text);
+        ['코드', '품목 및 규격', '수량', '단위', '장비 공급단가', '시공·설치단가', '금액(백만원)', '수량 구분'].forEach((h, i) => sh.s('BCDEFGHI'[i] + '7', h, X.head));
+        sh.s('K7', '근거 메모', X.head); sh.ht(7, 30);
+        d.items.forEach((it, i) => {
+          const r = first + i;
+          sh.s('B' + r, it.code || '', X.text);
+          sh.s('C' + r, (it.name || '') + (it.spec ? '\n' + it.spec : ''), X.wrap);
+          sh.n('D' + r, it.qty, X.qty); sh.s('E' + r, it.unit || '', X.right);
+          sh.n('F' + r, it.supply, X.price); sh.n('G' + r, it.install, X.price);
+          if (it.off) sh.n('H' + r, 0, X.amt); else sh.f('H' + r, `D${r}*(F${r}+G${r})/1000000`, rcItemAmt(it), X.amt);
+          sh.s('I' + r, (it.basis || '') + (it.off ? (it.basis ? ' ' : '') + RC_OFF_MARK : ''), X.right);
+          if (it.memo) sh.s('K' + r, it.memo, X.wrap);
+          sh.ht(r, 48);
+        });
+        sh.fill('BCDEFGHI', tot, X.sumL); sh.s('B' + tot, '합계', X.sumL);
+        if (n) sh.f('H' + tot, `SUM(H${first}:H${tot - 1})`, x.raw, X.sumN); else sh.n('H' + tot, 0, X.sumN);
+        sh.ht(tot, 20);
+        totRef[d.key] = `${q(d._sheet)}!H${tot}`;
+        return sh.xml([2.8, 9, 35, 12, 10, 17, 17, 16, 17, 3, 62], { x: 3, y: 7, cell: 'D8' });
+      };
+      const discXml = c.disc.map(discSheet);
+      // 부대비
+      const ind = mk();
+      let r = 8;
+      const R = {};
+      {
+        ind.fill('BCDEFGHI', 2, X.title); ind.s('B2', '도급공사비 및 발주자 사업비 계산', X.title); ind.ht(2, 24);
+        ind.s('B3', '부대비', X.grey); ind.s('B5', 'Case Selected:', X.text); ind.f('D5', caseF, rc.caseName || '', X.kase);
+        ind.s('B6', '금액·단가: 백만원 / P행은 1식 단위 / 비율은 예산 가정', X.text);
+        ['코드', '항목', '적용기준·수량', '율·단가', '금액(백만원)'].forEach((h, i) => ind.s('BCDEF'[i] + '7', h, X.head)); ind.ht(7, 30);
+        const sumRow = (label, formula, v) => { ind.fill('BCDE', r, X.sumL); ind.s('C' + r, label, X.sumL); ind.f('F' + r, formula, v, X.sumN); return r++; };
+        const pctRow = (label, o, baseF, baseV, v) => {
+          ind.s('C' + r, label + (o.off ? ' ' + RC_OFF_MARK : ''), X.text); ind.f('D' + r, baseF, baseV, X.amt); ind.n('E' + r, rcNum(o.pct) / 100, X.pctG);
+          if (o.off) ind.n('F' + r, 0, X.amt); else ind.f('F' + r, `D${r}*E${r}`, v, X.amt);
+          if (o.memo) { ind.s('H' + r, o.memo, X.wrap); ind.ht(r, 26); }
+          return r++;
+        };
+        const f0 = r;
+        c.fac.forEach(x => { ind.s('C' + r, `${x.d.name} 직접비` + (x.d.off ? ' ' + RC_OFF_MARK : ''), X.text); if (x.d.off) ind.n('F' + r, 0, X.amtG); else ind.f('F' + r, totRef[x.key], x.sum, X.amtG); r++; });
+        R.direct = c.fac.length ? sumRow('시설 직접공사비 합계', `SUM(F${f0}:F${r - 1})`, c.direct) : (ind.fill('BCDE', r, X.sumL), ind.s('C' + r, '시설 직접공사비 합계', X.sumL), ind.n('F' + r, 0, X.sumN), r++);
+        r++;
+        R.site = pctRow('종합현장경비', I.site, `F${R.direct}`, c.direct, c.site);
+        R.ga = pctRow('종합 일반관리·이윤', I.ga, `SUM(F${R.direct},F${R.site})`, c.direct + c.site, c.ga);
+        R.contract = sumRow('시설 도급공사비', `SUM(F${R.direct},F${R.site}:F${R.ga})`, c.contract);
+        r += 2;
+        const o0 = r;
+        R.design = pctRow('설계·엔지니어링', I.design, `F${R.contract}`, c.contract, c.design);
+        R.cm = pctRow('감리·CM', I.cm, `F${R.contract}`, c.contract, c.cm);
+        I.owner.forEach((o, i) => {
+          ind.s('B' + r, o.code || '', X.text); ind.s('C' + r, (o.name || '') + (o.off ? ' ' + RC_OFF_MARK : ''), X.text); ind.n('D' + r, o.qty, X.lump); ind.n('E' + r, o.price, X.amtG);
+          if (o.off) ind.n('F' + r, 0, X.amt); else ind.f('F' + r, `D${r}*E${r}`, c.ownerRows[i], X.amt);
+          if (o.memo) ind.s('H' + r, o.memo, X.wrap);
+          ind.ht(r, 26); r++;
+        });
+        R.owner = sumRow('발주자 부대비 합계', `SUM(F${o0}:F${r - 1})`, c.owner);
+        r++;
+        R.cont = pctRow('시설 예비비', I.cont, `SUM(F${R.contract},F${R.owner})`, c.contract + c.owner, c.cont);
+        R.supply = sumRow('시설 구축예산 공급가', `SUM(F${R.contract},F${R.owner},F${R.cont})`, c.supply);
+        R.vat = pctRow('시설 VAT 예산', I.vat, `F${R.supply}`, c.supply, c.vat);
+        R.total = sumRow('시설 구축예산 VAT 포함', `SUM(F${R.supply}:F${R.vat})`, c.total);
+        r += 2;
+        const itF = c.its.filter(x => !x.d.off).map(x => totRef[x.key]);
+        ind.s('C' + r, 'IT 직접 구축비', X.text); if (itF.length) ind.f('F' + r, itF.join('+'), c.itDirect, X.amtG); else ind.n('F' + r, 0, X.amtG); R.itDirect = r++;
+        R.itCont = pctRow('IT 조달 예비비', I.itCont, `F${R.itDirect}`, c.itDirect, c.itCont);
+        R.itSupply = sumRow('IT 구축예산 공급가', `SUM(F${R.itDirect}:F${R.itCont})`, c.itSupply);
+        R.itVat = pctRow('IT VAT 예산', I.vat, `F${R.itSupply}`, c.itSupply, c.itVat);
+        R.itTotal = sumRow('IT 구축예산 VAT 포함', `SUM(F${R.itSupply}:F${R.itVat})`, c.itTotal);
+        r += 2;
+        ind.s('C' + r, '시설+IT 구축예산 공급가', X.text); ind.f('F' + r, `SUM(F${R.supply},F${R.itSupply})`, c.allSupply, X.amt); R.allSupply = r++;
+        ind.s('C' + r, '시설+IT VAT 예산', X.text); ind.f('F' + r, `SUM(F${R.vat},F${R.itVat})`, c.allVat, X.amt); R.allVat = r++;
+        R.allTotal = sumRow('시설+IT 구축예산 VAT 포함', `SUM(F${R.allSupply}:F${R.allVat})`, c.allTotal);
+      }
+      const indXml = ind.xml([2.8, 9, 41, 18, 14, 19, 3, 36, 36], { y: 7, cell: 'A8' });
+      // 예산요약
+      const sm = mk();
+      {
+        const P = q('부대비');
+        sm.fill('BCDEFGHI', 2, X.title); sm.s('B2', rc.title || '', X.title); sm.ht(2, 24);
+        sm.s('B3', '예산요약', X.grey); sm.s('B5', 'Case Selected:', X.text); sm.s('D5', rc.caseName || '', X.kase); if (rc.asOf) sm.s('H5', rc.asOf, X.text);
+        if (rc.desc) sm.s('B6', rc.desc, X.text);
+        if (rc.status) sm.s('B7', rc.status, X.green);
+        sm.fill('BCDEF', 9, X.head); sm.s('B9', '구분', X.head); sm.s('D9', '공급가(억원)', X.head); sm.s('E9', 'VAT(억원)', X.head); sm.s('F9', 'VAT 포함(억원)', X.head); sm.ht(9, 30);
+        const tri = (rn, label, a, b, t3, va, vb, vt, rem, bold) => {
+          const sL = bold ? X.sumL : X.text, sN = bold ? X.eokB : X.eok;
+          if (bold) sm.fill('BC', rn, X.sumL);
+          sm.s('B' + rn, label, sL); sm.f('D' + rn, `${P}!F${a}/100`, va / 100, sN); sm.f('E' + rn, `${P}!F${b}/100`, vb / 100, sN); sm.f('F' + rn, `${P}!F${t3}/100`, vt / 100, sN);
+          if (rem) sm.s('H' + rn, rem, X.wrap);
+          sm.ht(rn, bold ? 20 : 25);
+        };
+        tri(10, '시설 구축예산', R.supply, R.vat, R.total, c.supply, c.vat, c.total, rc.remarks.fac);
+        tri(11, 'IT 구축예산', R.itSupply, R.itVat, R.itTotal, c.itSupply, c.itVat, c.itTotal, rc.remarks.it);
+        tri(12, '시설+IT 구축예산', R.allSupply, R.allVat, R.allTotal, c.allSupply, c.allVat, c.allTotal, rc.remarks.all, true);
+        sm.s('A15', 'x', X.mark); sm.fill('BCDEFGHI', 15, X.sect); sm.s('B15', '분야별 직접공사·구축비', X.sect); sm.ht(15, 19);
+        sm.fill('BC', 17, X.head); sm.s('B17', '분야', X.head); sm.s('D17', '금액(억원)', X.headR); sm.s('E17', '시설 직접비 비중', X.headR); sm.ht(17, 30);
+        if (rc.stats.length) sm.s('H17', '도면 및 산출 기준', X.text);
+        let rn = 18;
+        c.disc.forEach(x => {
+          sm.s('B' + rn, x.d.name + (x.d.off ? ' ' + RC_OFF_MARK : ''), X.text);
+          if (x.d.off) sm.n('D' + rn, 0, X.eok); else sm.f('D' + rn, `${totRef[x.key]}/100`, x.sum / 100, X.eok);
+          if (x.d.scope === 'it') sm.s('E' + rn, '별도 IT', X.right);
+          else sm.f('E' + rn, `IFERROR(D${rn}/(${P}!F${R.direct}/100),"n.a.")`, c.direct > 0 ? x.sum / c.direct : 'n.a.', X.pct);
+          rn++;
+        });
+        rc.stats.forEach((s, i) => { sm.s('H' + (19 + i), s.label, X.text); sm.s('I' + (19 + i), s.value, X.text); });
+        rn++;
+        const one = (label, formula, v, bold) => { if (bold) sm.fill('BCE', rn, X.sumL); sm.s('B' + rn, label, bold ? X.sumL : X.text); sm.f('D' + rn, formula, v / 100, bold ? X.eokB : X.eok); rn++; };
+        one('시설 직접공사비', `${P}!F${R.direct}/100`, c.direct, true);
+        one('현장경비·관리이윤', `SUM(${P}!F${R.site}:F${R.ga})/100`, c.site + c.ga);
+        one('설계·감리·IST·인입 등', `${P}!F${R.owner}/100`, c.owner);
+        one('시설 예비비', `${P}!F${R.cont}/100`, c.cont);
+        one('시설 공급가 합계', `${P}!F${R.supply}/100`, c.supply, true);
+        rn = Math.max(rn, 19 + rc.stats.length) + 2;
+        if (rc.notes.length) {
+          sm.s('A' + rn, 'x', X.mark); sm.fill('BCDEFGHI', rn, X.sect); sm.s('B' + rn, '예산 범위와 주요 조건', X.sect); sm.ht(rn, 19);
+          rn += 2;
+          rc.notes.forEach(nt => { sm.s('B' + rn, nt, X.text); sm.ht(rn, 22); rn += 2; });
+        }
+      }
+      add('예산요약', sm.xml([2.8, 32, 4, 17, 17, 17, 3, 31, 31]));
+      c.disc.forEach((x, i) => add(x.d._sheet, discXml[i]));
+      add('부대비', indXml);
+      rc.disc.forEach(d => { delete d._sheet; });
+      const font = (b, sz, color) => `<font>${b ? '<b/>' : ''}<sz val="${sz}"/><color rgb="FF${color}"/><name val="Helvetica Neue"/><family val="2"/></font>`;
+      const fill = col => `<fill><patternFill patternType="solid"><fgColor rgb="FF${col}"/><bgColor indexed="64"/></patternFill></fill>`;
+      const al = (h, wrap) => `<alignment${h ? ` horizontal="${h}"` : ''} vertical="center"${wrap ? ' wrapText="1"' : ''}/>`;
+      const xf = (numFmt, fontId, fillId, borderId, align) => `<xf numFmtId="${numFmt}" fontId="${fontId}" fillId="${fillId}" borderId="${borderId}" xfId="0" applyFont="1"${numFmt ? ' applyNumberFormat="1"' : ''}${fillId ? ' applyFill="1"' : ''}${borderId ? ' applyBorder="1"' : ''} applyAlignment="1">${align}</xf>`;
+      // fonts: 0 본문 · 1 굵게 · 2 제목 14 · 3 회색 · 4 입력(파랑) · 5 연결(초록) · 6 검정 · 7 검정 굵게 · 8 옅은 표식
+      // fills: 2 머리글 F2F2F2 · 3 입력 FFF2CC · 4 구역 E8EEF2 / borders: 1 아래 실선 · 2 위 실선 · 3 점선 상자
+      const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`
+        + `<numFmts count="4"><numFmt numFmtId="164" formatCode="#,##0;(#,##0);&quot;-&quot;"/><numFmt numFmtId="165" formatCode="#,##0.00;(#,##0.00);&quot;-&quot;"/><numFmt numFmtId="166" formatCode="0.0%"/><numFmt numFmtId="167" formatCode="0&quot; 식&quot;"/></numFmts>`
+        + `<fonts count="9">${font(0, 10, '233B50')}${font(1, 10, '233B50')}${font(0, 14, '233B50')}${font(0, 10, '6B747D')}${font(0, 10, '0000FF')}${font(0, 10, '008000')}${font(0, 10, '000000')}${font(1, 10, '000000')}${font(0, 10, 'C5CBD0')}</fonts>`
+        + `<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fill('F2F2F2')}${fill('FFF2CC')}${fill('E8EEF2')}</fills>`
+        + `<borders count="4"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color auto="1"/></bottom><diagonal/></border><border><left/><right/><top style="thin"><color auto="1"/></top><bottom/><diagonal/></border><border><left style="dotted"><color auto="1"/></left><right style="dotted"><color auto="1"/></right><top style="dotted"><color auto="1"/></top><bottom style="dotted"><color auto="1"/></bottom><diagonal/></border></borders>`
+        + `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>`
+        + `<cellXfs count="25">`
+        + xf(0, 0, 0, 0, al())                 // 0 기본
+        + xf(0, 2, 0, 1, al())                 // 1 시트 제목
+        + xf(0, 3, 0, 0, al())                 // 2 시트 이름(회색)
+        + xf(0, 0, 0, 0, al())                 // 3 글자
+        + xf(0, 0, 0, 0, al('', 1))            // 4 글자(줄바꿈)
+        + xf(0, 1, 2, 0, al('center', 1))      // 5 머리글
+        + xf(3, 4, 3, 0, al('right'))          // 6 수량(입력)
+        + xf(0, 0, 0, 0, al('right'))          // 7 단위·수량 구분
+        + xf(164, 5, 0, 0, al('right'))        // 8 단가
+        + xf(165, 6, 0, 0, al('right'))        // 9 금액
+        + xf(0, 1, 0, 2, al())                 // 10 합계 줄
+        + xf(165, 7, 0, 2, al('right'))        // 11 합계 금액
+        + xf(49, 4, 3, 3, al('center'))        // 12 Case
+        + xf(165, 0, 0, 0, al('right'))        // 13 억원
+        + xf(165, 1, 0, 2, al('right'))        // 14 억원(굵게)
+        + xf(166, 0, 0, 0, al('right'))        // 15 비중
+        + xf(0, 1, 4, 0, al())                 // 16 구역 제목
+        + xf(0, 5, 0, 0, al())                 // 17 초록 글자
+        + xf(166, 5, 0, 0, al('right'))        // 18 율(초록)
+        + xf(0, 1, 2, 0, al('right', 1))       // 19 머리글(오른쪽)
+        + xf(0, 8, 0, 0, al())                 // 20 표식
+        + xf(0, 1, 0, 0, al())                 // 21 굵게
+        + xf(167, 0, 0, 0, al('right'))        // 22 n 식
+        + xf(165, 5, 0, 0, al('right'))        // 23 금액(초록)
+        + xf(165, 5, 0, 0, al('right'))        // 24 예비
+        + `</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+      const XH = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+      const ovr = names.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('');
+      return zipStore([
+        { name: '[Content_Types].xml', data: `${XH}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${ovr}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>` },
+        { name: '_rels/.rels', data: `${XH}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+        { name: 'xl/workbook.xml', data: `${XH}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${names.map((nm, i) => `<sheet name="${xEsc(nm)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>` },
+        { name: 'xl/_rels/workbook.xml.rels', data: `${XH}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${names.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${names.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+        { name: 'xl/styles.xml', data: styles },
+        ...sheetsXml.map((data, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data }))
+      ], 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    }
+
+    // ---- PDF: 보고서 엔진 재사용(가로 방향) — 예산요약 → 공종별 상세 → 부대비 ----
+    function rcBuildPdfModel(rc = roughCapex) {
+      const c = rcCompute(rc), I = rc.ind, en = state.lang === 'en';
+      const L = (ko, e) => (en ? e : ko);
+      const now = new Date();
+      const ymd = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+      const W = 15240;   // 가로 A4 본문 폭(twip 환산 기준값 — 열 비율로만 쓰임)
+      const m2 = v => (Math.abs(v) < 0.005 ? '-' : nf2f.format(v)), e2 = v => m2(v / 100), n0 = v => (Math.abs(v) < 0.5 ? '-' : nf.format(Math.round(v)));
+      const qf = v => nf2.format(v), pf = o => `${nf1.format(rcNum(o.pct))}%`;
+      const S = 15;
+      const row = (cells, o = {}) => ({ head: o.head, bold: o.bold, cells, cellOpts: cells.map((_, i) => ({ sz: S, ...(o.fill && !o.head ? { fill: o.fill } : {}), ...(o.label && i === 0 ? { label: true } : {}), ...(o.grey ? { color: RPT.GREY } : {}) })) });
+      const blocks = [{ type: 'title', lines: rptTitleLines(en, '시설비 CAPEX 개략검토단가', 'Facility CAPEX Rough Estimate', ymd), sub: [rc.title, rc.caseName ? `Case ${rc.caseName}` : '', rc.asOf, rc.desc].filter(Boolean).join(' · ') }];
+      const sub = text => blocks.push({ type: 'sub', text });
+      const note = text => blocks.push({ type: 'note', text });
+      const tbl = (cols, align, rows) => blocks.push({ type: 'table', cols, align, rows });
+      const offTxt = L(' (제외)', ' (excluded)');
+      sub(L('예산요약', 'Budget summary'));
+      tbl([3400, 2200, 2200, 2200, W - 10000], ['left', 'right', 'right', 'right', 'left'], [
+        row([L('구분', 'Item'), L('공급가(억원)', 'Supply (0.1B KRW)'), L('VAT(억원)', 'VAT'), L('VAT 포함(억원)', 'Incl. VAT'), L('비고', 'Remark')], { head: true }),
+        row([L('시설 구축예산', 'Facility budget'), e2(c.supply), e2(c.vat), e2(c.total), rc.remarks.fac || ''], { label: true }),
+        row([L('IT 구축예산 (참고)', 'IT budget (reference)'), e2(c.itSupply), e2(c.itVat), e2(c.itTotal), rc.remarks.it || ''], { label: true }),
+        row([L('시설+IT 구축예산', 'Facility + IT'), e2(c.allSupply), e2(c.allVat), e2(c.allTotal), rc.remarks.all || ''], { label: true, bold: true })
+      ]);
+      sub(L('분야별 직접공사·구축비', 'Direct cost by discipline'));
+      tbl([3400, 2200, 2200, 2200, W - 10000], ['left', 'right', 'right', 'right', 'left'], [
+        row([L('분야', 'Discipline'), L('금액(억원)', 'Amount (0.1B KRW)'), L('시설 직접비 비중', 'Share of facility direct'), L('항목 수', 'Items'), L('도면 및 산출 기준', 'Drawing & basis')], { head: true }),
+        ...c.disc.map((x, i) => row([rcDiscName(x.d) + (x.d.off ? offTxt : ''), e2(x.sum), x.d.scope === 'it' ? L('별도 IT', 'IT (separate)') : (c.direct > 0 ? `${nf1.format(x.sum / c.direct * 100)}%` : '-'), String(x.d.items.filter(it => !it.off).length), rc.stats[i] ? `${rc.stats[i].label}  ${rc.stats[i].value}` : ''], { label: true })),
+        row([L('시설 직접공사비', 'Facility direct cost'), e2(c.direct), '', '', rc.stats.slice(c.disc.length).map(s => `${s.label} ${s.value}`).join(' · ')], { label: true, bold: true }),
+        row([L('현장경비·관리이윤', 'Site overhead, G&A and profit'), e2(c.site + c.ga), '', '', `${L('종합현장경비', 'Site overhead')} ${pf(I.site)} · ${L('일반관리·이윤', 'G&A and profit')} ${pf(I.ga)}`], { label: true }),
+        row([L('설계·감리·IST·인입 등', 'Design, CM, IST, utilities etc.'), e2(c.owner), '', '', `${L('설계', 'Design')} ${pf(I.design)} · ${L('감리·CM', 'CM')} ${pf(I.cm)} · ${L('기타', 'Other')} ${e2(c.lump)}`], { label: true }),
+        row([L('시설 예비비', 'Facility contingency'), e2(c.cont), '', '', pf(I.cont)], { label: true }),
+        row([L('시설 공급가 합계', 'Facility supply total'), e2(c.supply), '', '', L('시설 CAPEX 반영액 (VAT 별도)', 'Applied as facility CAPEX (excl. VAT)')], { label: true, bold: true })
+      ]);
+      if (rc.notes.length) { sub(L('예산 범위와 주요 조건', 'Scope and key conditions')); blocks.push({ type: 'note', runs: rc.notes.flatMap((nt, i) => (i ? [{ br: true }, '· ' + nt] : ['· ' + nt])) }); }
+      const cols9 = [700, 3300, 1000, 640, 1500, 1500, 1300, 1000, W - 10940];
+      const al9 = ['center', 'left', 'right', 'center', 'right', 'right', 'right', 'center', 'left'];
+      c.disc.forEach(x => {
+        const d = x.d;
+        blocks.push({ type: 'page' });
+        sub((en ? `${rcDiscName(d)} — detail` : (d.title || `${d.name} 분야 상세 내역`)) + (d.off ? offTxt : '') + (d.scope === 'it' ? L(' · 참고(시설 CAPEX 미포함)', ' · reference (not in facility CAPEX)') : ''));
+        note(L('단가: 원 / 금액: 백만원 / VAT·종합간접·발주자비·예비비 별도', 'Unit price: KRW / amount: KRW million / excl. VAT, overheads, owner costs and contingency'));
+        tbl(cols9, al9, [
+          row([L('코드', 'Code'), L('품목 및 규격', 'Item & spec'), L('수량', 'Qty'), L('단위', 'Unit'), L('장비 공급단가', 'Supply price'), L('시공·설치단가', 'Install price'), L('금액(백만원)', 'Amount (M)'), L('수량 구분', 'Qty basis'), L('근거 메모', 'Basis memo')], { head: true }),
+          ...d.items.map(it => row([it.code || '', it.spec ? [{ t: it.name, b: true, sz: S }, { br: true }, { t: it.spec, sz: S, color: RPT.GREY }] : (it.name || ''), qf(rcNum(it.qty)), it.unit || '', n0(rcNum(it.supply)), n0(rcNum(it.install)), it.off ? L('제외', 'excl.') : m2(rcItemAmt(it)), it.basis || '', it.memo || ''], { grey: it.off })),
+          row([L('합계', 'Total'), '', '', '', '', '', m2(x.raw), '', ''], { bold: true, fill: 'F2F2F2' })
+        ]);
+      });
+      blocks.push({ type: 'page' });
+      sub(L('도급공사비 및 발주자 사업비 계산 (부대비)', 'Contract cost and owner costs'));
+      note(L('금액·단가: 백만원 / 비율은 예산 가정', 'Amounts and prices: KRW million / rates are budget assumptions'));
+      const ir = (code, label, basis, rate, v, memo, o = {}) => row([code, label + (o.off ? offTxt : ''), basis, rate, m2(o.off ? 0 : v), memo || ''], { bold: o.bold, fill: o.bold ? 'F2F2F2' : null, grey: o.off });
+      tbl([900, 3800, 2200, 1500, 2000, W - 10400], ['center', 'left', 'right', 'right', 'right', 'left'], [
+        row([L('코드', 'Code'), L('항목', 'Item'), L('적용기준·수량', 'Base / qty'), L('율·단가', 'Rate / price'), L('금액(백만원)', 'Amount (M)'), L('비고', 'Remark')], { head: true }),
+        ...c.fac.map(x => ir('', `${rcDiscName(x.d)} ${L('직접비', 'direct')}`, '', '', x.sum, '', { off: x.d.off })),
+        ir('', L('시설 직접공사비 합계', 'Facility direct total'), '', '', c.direct, '', { bold: true }),
+        ir('', L('종합현장경비', 'Site overhead'), m2(c.direct), pf(I.site), c.site, I.site.memo, { off: I.site.off }),
+        ir('', L('종합 일반관리·이윤', 'G&A and profit'), m2(c.direct + c.site), pf(I.ga), c.ga, I.ga.memo, { off: I.ga.off }),
+        ir('', L('시설 도급공사비', 'Facility contract cost'), '', '', c.contract, '', { bold: true }),
+        ir('', L('설계·엔지니어링', 'Design & engineering'), m2(c.contract), pf(I.design), c.design, I.design.memo, { off: I.design.off }),
+        ir('', L('감리·CM', 'Supervision / CM'), m2(c.contract), pf(I.cm), c.cm, I.cm.memo, { off: I.cm.off }),
+        ...I.owner.map((o, i) => ir(o.code || '', o.name || '', `${qf(rcNum(o.qty))}${L(' 식', '')}`, m2(rcNum(o.price)), c.ownerRows[i], o.memo, { off: o.off })),
+        ir('', L('발주자 부대비 합계', 'Owner cost total'), '', '', c.owner, '', { bold: true }),
+        ir('', L('시설 예비비', 'Facility contingency'), m2(c.contract + c.owner), pf(I.cont), c.cont, I.cont.memo, { off: I.cont.off }),
+        ir('', L('시설 구축예산 공급가', 'Facility budget (supply)'), '', '', c.supply, '', { bold: true }),
+        ir('', L('시설 VAT 예산', 'Facility VAT'), m2(c.supply), pf(I.vat), c.vat, ''),
+        ir('', L('시설 구축예산 VAT 포함', 'Facility budget incl. VAT'), '', '', c.total, '', { bold: true }),
+        ir('', L('IT 직접 구축비 (참고)', 'IT direct cost (reference)'), '', '', c.itDirect, ''),
+        ir('', L('IT 조달 예비비', 'IT procurement contingency'), m2(c.itDirect), pf(I.itCont), c.itCont, I.itCont.memo, { off: I.itCont.off }),
+        ir('', L('IT 구축예산 공급가', 'IT budget (supply)'), '', '', c.itSupply, '', { bold: true }),
+        ir('', L('시설+IT 구축예산 공급가', 'Facility + IT (supply)'), '', '', c.allSupply, '', { bold: true })
+      ]);
+      const title = rptTitleFull(en, '시설비 CAPEX 개략검토단가', 'Facility CAPEX Rough Estimate', ymd);
+      return rptCleanDash({ blocks, ymd, landscape: true, header: `${L('전략사업실 Rev. Date: ', 'Rev. Date: ')}${ymd}`, title });
+    }
+    function rcFileBase() {
+      const d = new Date(), ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+      const base = String(roughCapex.src || '').replace(/\.xlsx?$/i, '').replace(/_?\d{8}$/, '') || (roughCapex.title || 'AIDC_Budget').replace(/\s+/g, '_');
+      return `${base}_${ymd}`;
+    }
+    function rcExportXlsx() { downloadBlob(rcBuildXlsx(), rptFileName(rcFileBase(), 'xlsx')); }
+    async function rcExportPdf() {
+      try {
+        const model = rcBuildPdfModel();
+        downloadBlob(await buildReportPdf(model), rptFileName(model.title, 'pdf'));
+      } catch (e) {
+        alert(state.lang === 'en' ? 'Could not load the report fonts (assets/fonts/report). Open the page from the web server and try again.' : '보고서 글꼴(assets/fonts/report)을 불러오지 못해 PDF를 만들 수 없습니다. 웹 서버에서 연 뒤 다시 시도해 주세요.');
+      }
+    }
+    let rcImportMsg = '';
+    async function rcImportFile(file) {
+      if (!file) return;
+      const en = state.lang === 'en';
+      try {
+        const rc = await rcParseXlsx(await file.arrayBuffer(), file.name);
+        roughCapex = rcNormalize(rc);
+        state.facBasis = 'rough';
+        const c = rcCompute();
+        const n = roughCapex.disc.reduce((s, d) => s + d.items.length, 0);
+        rcImportMsg = en ? `Loaded ${file.name}: ${roughCapex.disc.length} disciplines, ${n} items, facility supply ${eokF(c.supply / 100)}` : `불러옴: ${file.name} · ${roughCapex.disc.length}개 분야 ${n}개 항목 · 시설 공급가 ${eokF(c.supply / 100)}`;
+        facOpen.forEach(id => { if (id.startsWith('rc:')) facOpen.delete(id); });
+        presetAppliedId = null;
+        render(); renderPresets();
+      } catch (err) {
+        console.warn('rough capex import failed', err);
+        alert(en ? 'Could not read this workbook. Upload an .xlsx file in the budget format (summary sheet, discipline sheets with Code / Item / Qty / Unit / unit-price columns, and the indirect-cost sheet).' : '엑셀을 읽지 못했습니다. 예산 양식(.xlsx — 예산요약 · 코드/품목/수량/단위/단가 열이 있는 공종 시트 · 부대비)을 올려 주세요.');
+      }
+    }
 
     // ---- 프리셋: 현재 설정값 전체(입력 상태 · 카드 단가/스펙 · 시설비 모델 · 조달 가정)를 이름 붙여 저장 ----
     // 저장 위치는 서버(D1, /api/presets) — 어느 기기에서 열어도 같은 목록이 보인다. localStorage 는 오프라인 대비 사본.
@@ -2547,14 +3236,17 @@
     function presetSnapshot() {
       const { activeView, lang, ...rest } = state;
       const fin = (typeof PODFIN !== 'undefined' && PODFIN.getP) ? { ...PODFIN.getP() } : null;
-      return JSON.parse(JSON.stringify({ v: 1, state: rest, systems, rackTypes, gpuTypes, facility, customRates: [...customB300Rates], fin }));
+      // 개략검토단가는 기본 자료(안성 예산)에서 바뀐 경우에만 담는다 — 목록 용량 절약
+      return JSON.parse(JSON.stringify({ v: 1, state: rest, systems, rackTypes, gpuTypes, facility, rough: rcIsDefault() ? null : roughCapex, customRates: [...customB300Rates], fin }));
     }
     function presetApply(id) {
       const p = presets.find(x => x.id === id); if (!p) return;
       const d = JSON.parse(JSON.stringify(p.data));
       const view = state.activeView, lang = state.lang;
-      systems = d.systems; rackTypes = d.rackTypes; gpuTypes = d.gpuTypes; facility = d.facility;
+      systems = d.systems; rackTypes = d.rackTypes; gpuTypes = d.gpuTypes; facility = facilityMigrate(d.facility, d.state);
+      roughCapex = d.rough ? rcNormalize(d.rough) : rcDefault(); rcImportMsg = '';
       state = { ...DEFAULTS, ...d.state, activeView: view, lang };
+      delete state.facMode;
       // 저장 당시 B300 단가를 그대로 유지 — 이후 도착하는 지수 값이 덮어쓰지 않도록 수동값으로 표시
       customB300Rates.clear(); ['neo', 'A', 'B', ...(d.customRates || [])].forEach(k => customB300Rates.add(k));
       if (d.fin && typeof PODFIN !== 'undefined' && PODFIN.getP) { Object.assign(PODFIN.getP(), d.fin); if (PODFIN.syncSidebar) PODFIN.syncSidebar(); }
@@ -2657,66 +3349,70 @@
       return usableAreaSqm(inputState);
     }
 
-    // ---- 시설비 산출 (rev65) ----
+    // ---- 시설비 산출 (rev65) · 신축 단일 열 ----
+    function facBasis(s = state) { return s.facBasis === 'rough' ? 'rough' : 'ratio'; }
     function facilityRowAuto(row, modelKey, inputState = state) {
-      // 자동 모드: 면적/용량/고정 단가 기반. soft(간접비율)·pct(공통비·예비비)는 computeFacility에서 처리.
+      // 자동 모드: 면적/용량/고정 단가 기반. pct(설계/감리·공통비·예비비)는 computeFacility에서 처리.
       const area = Number(inputState.floorAreaSqm) || 0;
       const totalKw = Number(inputState.totalPowerKw) || 0;
-      const b1 = isRemodelOnly(inputState);
-      const nb = b1 ? 0 : (Number(row.newbuildFixedEok) || 0); // [신축] 열: 구 모델 신축 전력동 고정분
-      if (row.kind === 'area') return { newbuild: nb, remodel: (row.ratePerSqm || 0) * area };
-      if (row.kind === 'capacity') return { newbuild: nb, remodel: (row.ratePerKw || 0) * totalKw };
-      if (row.kind === 'fixed') return { newbuild: nb, remodel: Number(row.fixedEok) || 0 };
-      return { newbuild: 0, remodel: 0 };
+      const add = Number(row.addFixedEok) || 0; // 구 프리셋([신축] 병행안)에서 넘어온 고정 가산분
+      if (row.kind === 'area') return (row.ratePerSqm || 0) * area + add;
+      if (row.kind === 'capacity') return (row.ratePerKw || 0) * totalKw + add;
+      if (row.kind === 'fixed') return (Number(row.fixedEok) || 0) + add;
+      return 0;
     }
     function computeFacility(modelKey, inputState = state, inputFacility = facility) {
       const model = inputFacility[modelKey];
       const auto = inputState.spaceMode !== 'base';
-      const b1 = isRemodelOnly(inputState);
       const rows = [];
-      const fixedVal = row => ({ newbuild: b1 ? 0 : (Number(row.newbuild) || 0), remodel: Number(row.remodel) || 0 });
-      const push = (row, value, isAuto) => rows.push({ def: row, group: row.group, auto: isAuto, newbuild: value.newbuild, remodel: value.remodel, total: value.newbuild + value.remodel });
-      let dNew = 0, dRem = 0;
-      // 1) 직접공사비 — 단가 행(건축·구조·토목·기계·전기·통신·소방)
-      model.rows.filter(r => r.group === 'direct' && r.kind !== 'soft').forEach(row => {
-        const isAuto = auto && !model.manual[row.key];
-        const v = isAuto ? facilityRowAuto(row, modelKey, inputState) : fixedVal(row);
-        push(row, v, isAuto); dNew += v.newbuild; dRem += v.remodel;
+      // off = 제외된 행(합계 0) · raw = 제외 여부와 무관한 산출값(수동 전환 시 시드)
+      const push = (row, value, isAuto) => { const total = row.off ? 0 : value; rows.push({ def: row, group: row.group, auto: isAuto, off: !!row.off, raw: value, total }); return total; };
+      const isAutoRow = row => row.custom || (auto && !model.manual[row.key]);
+      const manualVal = row => Number(row.amount) || 0;
+      // 1) 직접공사비 — 단가 행(건축·구조·토목·기계·전기·통신·소방) + 추가 행
+      let d = 0;
+      model.rows.filter(r => r.group === 'direct').forEach(row => {
+        const isAuto = isAutoRow(row);
+        d += push(row, isAuto ? facilityRowAuto(row, modelKey, inputState) : manualVal(row), isAuto);
       });
-      // 2) (예비) 직접공사비 그룹의 비율 행 — 현재 설계/감리는 overhead 그룹(직접공사비 아래)에서 처리
-      model.rows.filter(r => r.group === 'direct' && r.kind === 'soft').forEach(row => {
-        const isAuto = auto && !model.manual[row.key];
-        const pct = (Number(row.softPct) || 0) / 100;
-        const v = isAuto ? { newbuild: dNew * pct, remodel: dRem * pct } : fixedVal(row);
-        push(row, v, isAuto); dNew += v.newbuild; dRem += v.remodel;
-      });
-      const direct = { newbuild: dNew, remodel: dRem, total: dNew + dRem };
-      // 3) 공통비·예비비 — 직접공사비 × %
-      let oNew = 0, oRem = 0;
+      // 2) 설계/감리·공통비·예비비 — 직접공사비 × %
+      let o = 0;
       model.rows.filter(r => r.group === 'overhead').forEach(row => {
-        const isAuto = auto && !model.manual[row.key];
-        const pct = (Number(row.pct) || 0) / 100;
-        const v = isAuto ? { newbuild: dNew * pct, remodel: dRem * pct } : fixedVal(row);
-        push(row, v, isAuto); oNew += v.newbuild; oRem += v.remodel;
+        const isAuto = isAutoRow(row);
+        o += push(row, isAuto ? d * (Number(row.pct) || 0) / 100 : manualVal(row), isAuto);
       });
-      const construction = { newbuild: dNew + oNew, remodel: dRem + oRem, total: dNew + oNew + dRem + oRem };
-      // 4) 별도 항목(지반조사용역) — 공통비·예비비 미적용
-      let eNew = 0, eRem = 0;
+      // 3) 별도 항목(지반조사용역 등) — 공통비·예비비 미적용
+      let e = 0;
       model.rows.filter(r => r.group === 'extra').forEach(row => {
-        const isAuto = auto && !model.manual[row.key];
-        const v = isAuto ? facilityRowAuto(row, modelKey, inputState) : fixedVal(row);
-        push(row, v, isAuto); eNew += v.newbuild; eRem += v.remodel;
+        const isAuto = isAutoRow(row);
+        e += push(row, isAuto ? facilityRowAuto(row, modelKey, inputState) : manualVal(row), isAuto);
       });
-      const extra = { newbuild: eNew, remodel: eRem, total: eNew + eRem };
-      const newbuildSum = construction.newbuild + eNew;
-      const remodelSum = construction.remodel + eRem;
       return {
-        rows, direct, construction, extra, newbuildSum, remodelSum, total: newbuildSum + remodelSum, auto, b1,
+        rows, direct: { total: d }, construction: { total: d + o }, extra: { total: e }, total: d + o + e, auto,
         directRows: rows.filter(r => r.group === 'direct'), overheadRows: rows.filter(r => r.group === 'overhead'), extraRows: rows.filter(r => r.group === 'extra')
       };
     }
+    // 시설 CAPEX 반영액: 체크된 산정 방식 한 쪽 (비례견적 합계 | 개략검토단가 시설 구축예산 공급가)
     function facilityTotalEok(modelKey, inputState = state, inputFacility = facility) {
+      if (facBasis(inputState) === 'rough') return rcTotalEok();
       return computeFacility(modelKey, inputState, inputFacility).total;
+    }
+    // 구버전 데이터(신축/리모델링 2열 · facMode) → 신축 단일 열
+    function facilityMigrate(fac, st) {
+      const base = { pod: makeFacilityModel('pod'), rack: makeFacilityModel('rack') };
+      if (!fac || typeof fac !== 'object') return base;
+      const both = !!st && st.facMode === 'both' && st.spaceMode !== 'b1';
+      ['pod', 'rack'].forEach(mk => {
+        const m = fac[mk];
+        if (!m || !Array.isArray(m.rows)) { fac[mk] = base[mk]; return; }
+        m.manual = m.manual || {};
+        m.rows.forEach(r => {
+          if (r.amount == null) r.amount = (Number(r.remodel) || 0) + (both ? (Number(r.newbuild) || 0) : 0);
+          if (both && r.newbuildFixedEok && r.addFixedEok == null) r.addFixedEok = Number(r.newbuildFixedEok) || 0;
+          delete r.newbuild; delete r.remodel; delete r.newbuildFixedEok;
+        });
+      });
+      return fac;
     }
     // ---- 계약 포트폴리오 & 가동률 계수 (보고서 6. 매출·가동률 시뮬레이션) ----
     function utilCoefs(inputState = state) {
@@ -3513,8 +4209,6 @@
 
     // ---- rev37: 운영 방식 ----
     function isNeo(s = state) { return s.opMode === 'neo'; }
-    // rev56: 시설비 — 'remodel'(신축동 제외, 전력·공조 전액 리모델링, 건축/통신 신축 고정분 삭제) | 'both'(신축+리모델링 병행)
-    function isRemodelOnly(s = state) { return s.facMode !== 'both' || s.spaceMode === 'b1'; }
     function neoPriceOf(key, s = state) { return Math.max(0, Number(s['neoPrice_' + key]) || 0); }
     function neoMargin(s = state) { return Math.max(0, Math.min(100, Number(s.neoMarginPct) || 0)) / 100; }
     // rev94: 순단가 = 판매단가 × (1 − 할인율) × (1 − 판매수수료)
@@ -3548,13 +4242,6 @@
       const next = mode === 'perSu' ? 'perSu' : 'n1';
       if ((state.cduMode || 'n1') === next) return;
       state.cduMode = next;
-      render();
-    }
-    function applyFacMode(mode) {
-      const next = mode === 'both' ? 'both' : 'remodel';
-      if ((state.facMode || 'remodel') === next) return;
-      state.facMode = next;
-      buildControls();
       render();
     }
     function applyOpMode(mode) {
@@ -5077,8 +5764,8 @@
       const map = { area: t('kindArea'), capacity: t('kindCapacity'), areaFixed: t('kindAreaFixed'), fixed: t('kindFixed'), soft: t('kindSoft'), pct: t('kindPct') };
       return `<span class="tag-box">${map[row.kind] || row.kind}</span>`;
     }
-    function facRateInputs(modelKey, row) {
-      if (state.spaceMode === 'base') return '';
+    function facRateInputs(modelKey, row, force) {
+      if (state.spaceMode === 'base' && !force) return '';
       const mk = `${modelKey}:${row.key}`;
       const en = state.lang === 'en';
       const one = (label, value, field, step, max, unit) => `<div class="fac-rate"><label>${label}</label><span class="u"><input type="number" min="0" ${max ? `max="${max}"` : ''} step="${step}" value="${value}" data-fac-rate="${mk}:${field}" aria-label="${escAttr(label + (unit ? ` (${unit})` : ''))}" /></span>${unit ? `<span class="fac-unit">${unit}</span>` : ''}</div>`;
@@ -5086,7 +5773,7 @@
       if (row.kind === 'area') return one(t('rateAreaLabel'), +Number(row.ratePerSqm).toFixed(4), 'ratePerSqm', 0.001, null, U.area);
       if (row.kind === 'capacity') return one(t('rateCapacityLabel'), +(Number(row.ratePerKw) * 1000).toFixed(3), 'ratePerMw', 0.1, null, U.mw);
       if (row.kind === 'areaFixed') {
-        const b1 = isRemodelOnly();
+        const b1 = true;
         return one(b1 ? t('rateAreaHeavyLabel') : t('rateAreaLabel'), +Number(row.ratePerSqm).toFixed(4), 'ratePerSqm', 0.001, null, U.area)
           + ((b1 && row.ratePerSqmGeneral > 0) ? one(t('rateAreaGeneralLabel'), +Number(row.ratePerSqmGeneral).toFixed(4), 'ratePerSqmGeneral', 0.001, null, U.area) : '')
           + (b1 ? '' : one(t('rateFixedLabel'), +Number(row.fixedEok).toFixed(1), 'fixedEok', 1, null, U.eok));
@@ -5271,6 +5958,7 @@
       const row = panel ? panel.querySelector(`[data-fac-row="${id}"]`) : null;
       if (!detail) return;
       const open = detail.classList.contains('hidden');
+      if (open && id.startsWith('rc:')) { const td = detail.firstElementChild; if (td && !td.firstElementChild) td.innerHTML = rcDetailFor(id); }
       detail.classList.toggle('hidden', !open);
       if (row) row.classList.toggle('open', open);
       btn.classList.toggle('open', open);
@@ -5278,141 +5966,510 @@
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open) facOpen.add(id); else facOpen.delete(id);
     }
-    function facTotalNoteHtml(showNew, result, grand) {
+    function facTotalNoteHtml(result, grand) {
       const over = result.overheadRows || [];
       const o = over.find(r => r.def.key === 'overhead'), c = over.find(r => r.def.key === 'contingency'), e = over.find(r => r.def.key === 'softCosts');
       const txt = t('facilityTotalNoteEst', { d: eokF(result.direct.total), e: eokF(e ? e.total : 0), o: eokF(o ? o.total : 0), c: eokF(c ? c.total : 0), s: eokF(result.construction.total), g: eokF(result.extra.total), t: eokF(grand) });
-      return (showNew ? `${t('facilityTotalNoteCols', { a: eokF(result.newbuildSum), b: eokF(result.remodelSum) })}<br>` : '') + txt.replace(/\s=\s/, '<br>= ');
+      return txt.replace(/\s=\s/, '<br>= ');
     }
     function bigNumInner(str) {
       const p = splitUnit(str);
       return `<span class="num">${p.num}</span>${p.unit ? `<span class="unit">${p.unit}</span>` : ''}`;
     }
-    function renderFacilityCapexPanel(modelKey) {
-      const result = computeFacility(modelKey);
+    // 시설비 산정 방식 선택: 비례견적 | 개략검토단가 — 체크된 한 쪽만 시설 CAPEX에 반영
+    function facBasisBarHtml(ratioTotal, roughTotal) {
+      const b = facBasis();
+      const opt = (key, label, total) => `<label class="fac-basis-opt ${b === key ? 'on' : ''}"><input type="checkbox" ${b === key ? 'checked' : ''} data-fac-basis="${key}" /><span class="nm">${label}</span><span class="amt" data-fac-basis-amt="${key}">${eokF(total)}</span></label>`;
+      const tools = b === 'rough'
+        ? `<span class="fac-basis-tools"><button type="button" class="lnk muted" data-rc-upload>${t('rcUploadBtn')} ↑</button><button type="button" class="lnk muted" data-rc-xlsx>${t('rcXlsxBtn')} ↓</button><button type="button" class="lnk muted" data-rc-pdf>${t('rcPdfBtn')} ↓</button><input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden data-rc-file /></span>`
+        : '';
+      return `<div class="fac-basis" role="group" aria-label="${escAttr(t('facBasisAria'))}">${opt('ratio', t('facBasisRatio'), ratioTotal)}${opt('rough', t('facBasisRough'), roughTotal)}${tools}</div>`;
+    }
+    function facOnBoxHtml(attr, off) { return `<label class="fac-manual"><input type="checkbox" ${off ? '' : 'checked'} ${attr} />${t('facOnToggle')}</label>`; }
+    function facExpandBtnHtml(id, open) {
+      return `<button type="button" class="fac-expand ${open ? 'open' : ''}" data-fac-expand="${id}" aria-expanded="${open ? 'true' : 'false'}"><span class="cx-tri"></span><span class="txt">${open ? t('facExpandClose') : t('facExpandOpen')}</span></button>`;
+    }
+    // rev92: SW 초기 설치·통합비 — IT 장비 CAPEX 계상, 시설 합계 미포함 (두 산정 방식 공통)
+    function facIntegRowHtml(modelKey) {
+      return modelKey === 'pod' ? `
+                <tr class="fac-row fac-itcapex">
+                  <td class="fac-cat">
+                    <div class="fac-lab">${t('labelSwInitial')}<span class="tag-box">${t('kindItCapex')}</span></div>
+                    <div class="fac-rate"><label>${t('labelInitIntegration')}${infoIcon(t('tipIntegration'), t('labelSwInitial'), true)}</label>${numInputHtml('initIntegrationEok')}<span class="fac-unit">${unitOf('initIntegrationEok')}</span></div>
+                  </td>
+                  <td><span class="fac-val"><span data-integ-val>${eokF(Math.max(0, Number(state.initIntegrationEok) || 0))}</span></span><span class="fac-auto">${t('integOnce')}</span></td>
+                  <td><span class="fac-val">–</span></td>
+                  <td><div class="fac-note"><div class="fac-summary">${t('integSummary')}</div><div class="fac-logic">${bracketLead(t('integLogic'))}</div></div></td>
+                </tr>` : '';
+    }
+    const FAC_COLS = '<col style="width:300px"><col style="width:192.8px"><col style="width:107.4px"><col>';
+    function facTableHtml(valueHead, noteHead, rowsHtml) {
+      return `
+          <div class="dt-wrap fac-table">
+            <table class="dt fac" style="--gap:7.5px">
+              <colgroup>${FAC_COLS}</colgroup>
+              <thead>
+                <tr>
+                  <th>${t('facilityColHeader')}</th>
+                  <th>${valueHead}</th>
+                  <th>${t('facilityColShare')}</th>
+                  <th>${noteHead}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+              </tbody>
+            </table>
+          </div>`;
+    }
+    // ---- 비례견적: 면적·용량 비례 단가 (신축 단일 기준) ----
+    function facRatioBodyHtml(modelKey, result, grand) {
       const model = facility[modelKey];
-      const grand = result.total;
-      const modelName = modelKey === 'pod' ? t('podModelName') : t('rackModelName');
-      const showNew = !isRemodelOnly();
-      const modeLabel = state.spaceMode === 'base' ? t('facManualBadge') : t('facAutoBadge');
       const en = state.lang === 'en';
-      const nCols = showNew ? 5 : 4;
       const share = v => (grand > 0 ? `${nf1.format(Math.round(v / grand * 1000) / 10)}%` : '0%');
-      const valueCell = (row, col) => {
-        const editable = !row.auto;
-        const value = row[col];
-        const label = en ? row.def.labelEn : row.def.labelKo;
-        const colLabel = col === 'newbuild' ? t('facilityColNewbuild') : t('facilityColRemodel');
-        if (!editable) return `<span class="fac-val"><span data-fac-display="${modelKey}:${row.def.key}:${col}">${eokF(value)}</span></span><span class="fac-auto">${t('facAutoCell')}</span>`;
-        const props = facInputProps(value);
+      const labelOf = def => (en ? (def.labelEn || def.labelKo) : def.labelKo) || '';
+      const valueCell = row => {
+        const mk = `${modelKey}:${row.def.key}`;
+        if (row.off) return `<span class="fac-val"><span data-fac-display="${mk}">${eokF(0)}</span></span><span class="fac-auto">${t('facOffCell')}</span>`;
+        if (row.auto) return `<span class="fac-val"><span data-fac-display="${mk}">${eokF(row.total)}</span></span><span class="fac-auto">${row.def.custom ? t('kindFixed') : t('facAutoCell')}</span>`;
+        const props = facInputProps(row.raw);
         return `
-          <span class="fac-val"><span class="u"><input class="fac-input" type="number" min="0" step="${props.step}" value="${props.value}" data-fac-model="${modelKey}" data-fac-key="${row.def.key}" data-fac-col="${col}" aria-label="${escAttr(t('facInputAria', { item: label, col: colLabel }))}" /></span><span class="fac-unit">${props.suffix}</span></span>
-          <span class="hidden" data-fac-display="${modelKey}:${row.def.key}:${col}">${eokF(value)}</span>`;
+          <span class="fac-val"><span class="u"><input class="fac-input" type="number" min="0" step="${props.step}" value="${props.value}" data-fac-model="${modelKey}" data-fac-key="${row.def.key}" aria-label="${escAttr(t('facInputAria', { item: labelOf(row.def), col: t('facilityColNewbuild') }))}" /></span><span class="fac-unit">${props.suffix}</span></span>
+          <span class="hidden" data-fac-display="${mk}">${eokF(row.total)}</span>`;
       };
-      const manualToggle = row => {
-        if (state.spaceMode === 'base') return '';
-        const checked = model.manual[row.def.key] ? 'checked' : '';
-        return `<label class="fac-manual"><input type="checkbox" ${checked} data-fac-manual="${modelKey}:${row.def.key}" />${t('facManualToggle')}</label>`;
+      const toggles = row => {
+        const mk = `${modelKey}:${row.def.key}`;
+        const manual = (state.spaceMode === 'base' || row.def.custom) ? '' : `<label class="fac-manual"><input type="checkbox" ${model.manual[row.def.key] ? 'checked' : ''} data-fac-manual="${mk}" />${t('facManualToggle')}</label>`;
+        const del = row.def.custom ? `<button type="button" class="fac-del" data-fac-del="${mk}">${t('facDelRow')}</button>` : '';
+        return `<div class="fac-toggles">${facOnBoxHtml(`data-fac-on="${mk}"`, row.off)}${manual}${del}</div>`;
       };
       const noteCell = row => {
         const def = row.def;
         const id = `${modelKey}:${def.key}`;
+        if (def.custom) return `<div class="fac-note"><input type="text" class="fac-memo" value="${escAttr(def.summaryKo || '')}" placeholder="${escAttr(t('facCustomMemo'))}" data-fac-memo="${id}" aria-label="${escAttr(t('facCustomMemo'))}" /><div class="fac-logic">${bracketLead(t(def.group === 'extra' ? 'facCustomLogicExtra' : 'facCustomLogicDirect'))}</div></div>`;
         const open = facOpen.has(id);
         const summary = def.kind === 'pct'
           ? `${t('facOverheadBasis', { p: nf1.format(Number(def.pct) || 0), d: eokF(result.direct.total) })} — ${en ? def.summaryEn : def.summaryKo}`
           : (en ? def.summaryEn : def.summaryKo);
         const logic = en ? def.logicEn : def.logicKo;
-        const btn = FAC_EST[def.est]
-          ? `<button type="button" class="fac-expand ${open ? 'open' : ''}" data-fac-expand="${id}" aria-expanded="${open ? 'true' : 'false'}"><span class="cx-tri"></span><span class="txt">${open ? t('facExpandClose') : t('facExpandOpen')}</span></button>`
-          : '';
         return `
           <div class="fac-note">
             <div class="fac-summary">${summary}</div>
             ${logic ? `<div class="fac-logic">${bracketLead(logic)}</div>` : ''}
-            ${btn}
+            ${FAC_EST[def.est] ? facExpandBtnHtml(id, open) : ''}
           </div>`;
       };
       const dataRow = row => {
         const id = `${modelKey}:${row.def.key}`;
         const open = facOpen.has(id);
-        const detail = FAC_EST[row.def.est] ? `<tr class="fac-detail-row ${open ? '' : 'hidden'}" data-fac-detail="${id}"><td colspan="${nCols}">${facEstHtml(row.def, row)}</td></tr>` : '';
+        const detail = FAC_EST[row.def.est] ? `<tr class="fac-detail-row ${open ? '' : 'hidden'}" data-fac-detail="${id}"><td colspan="4">${facEstHtml(row.def, row)}</td></tr>` : '';
+        const lab = row.def.custom
+          ? `<div class="fac-lab"><input type="text" class="fac-name" value="${escAttr(row.def.labelKo || '')}" placeholder="${escAttr(t('facCustomName'))}" data-fac-name="${id}" aria-label="${escAttr(t('facCustomName'))}" />${facKindBadge(row.def)}</div>`
+          : `<div class="fac-lab">${labelOf(row.def)}${facKindBadge(row.def)}</div>`;
         return `
-        <tr class="fac-row ${open ? 'open' : ''} fac-${row.group}" data-fac-row="${id}">
+        <tr class="fac-row ${open ? 'open' : ''} fac-${row.group} ${row.off ? 'off' : ''}" data-fac-row="${id}">
           <td class="fac-cat">
-            <div class="fac-lab">${en ? row.def.labelEn : row.def.labelKo}${facKindBadge(row.def)}</div>
-            ${facRateInputs(modelKey, row.def)}
-            ${manualToggle(row)}
+            ${lab}
+            ${facRateInputs(modelKey, row.def, row.def.custom)}
+            ${toggles(row)}
           </td>
-          ${showNew ? `<td>${valueCell(row, 'newbuild')}</td>` : ''}
-          <td>${valueCell(row, 'remodel')}</td>
-          <td><span class="fac-val" data-fac-share="${modelKey}:${row.def.key}">${share(row.total)}</span></td>
+          <td>${valueCell(row)}</td>
+          <td><span class="fac-val" data-fac-share="${id}">${share(row.total)}</span></td>
           <td>${noteCell(row)}</td>
         </tr>${detail}`;
       };
       const sumRow = (cls, name, label, sum, note) => `
         <tr class="${cls}">
           <td><strong>${label}</strong></td>
-          ${showNew ? `<td><strong data-fac-sum="${modelKey}:${name}:newbuild">${eokF(sum.newbuild)}</strong></td>` : ''}
-          <td><strong data-fac-sum="${modelKey}:${name}:remodel">${eokF(sum.remodel)}</strong></td>
+          <td><strong data-fac-sum="${modelKey}:${name}">${eokF(sum.total)}</strong></td>
           <td><strong data-fac-share="${modelKey}:__${name}">${share(sum.total)}</strong></td>
-          <td><div class="fac-note fac-sum-note" data-fac-sumnote="${modelKey}:${name}">${note}</div></td>
+          <td><div class="fac-note fac-sum-note">${note}</div></td>
         </tr>`;
+      const addRow = (group, label) => `<tr class="fac-add-row"><td colspan="4"><button type="button" class="fac-add" data-fac-add="${modelKey}:${group}">+ ${label}</button></td></tr>`;
       const rowsHtml = result.directRows.map(dataRow).join('')
+        + addRow('direct', t('facAddRowDirect'))
         + sumRow('fac-sub', 'direct', t('facRowDirect'), result.direct, t('facRowDirectNote'))
         + result.overheadRows.map(dataRow).join('')
         + sumRow('fac-sum', 'construction', t('facRowConstruction'), result.construction, t('facRowConstructionNote'))
         + result.extraRows.map(dataRow).join('')
-        // rev92: SW 초기 설치·통합비 — 지반조사용역 바로 아래 (IT 장비 CAPEX 계상, 시설 합계 미포함)
-        + (modelKey === 'pod' ? `
-                <tr class="fac-row fac-itcapex">
-                  <td class="fac-cat">
-                    <div class="fac-lab">${t('labelSwInitial')}<span class="tag-box">${t('kindItCapex')}</span></div>
-                    <div class="fac-rate"><label>${t('labelInitIntegration')}${infoIcon(t('tipIntegration'), t('labelSwInitial'), true)}</label>${numInputHtml('initIntegrationEok')}<span class="fac-unit">${unitOf('initIntegrationEok')}</span></div>
-                  </td>
-                  ${showNew ? '<td></td>' : ''}
-                  <td><span class="fac-val"><span data-integ-val>${eokF(Math.max(0, Number(state.initIntegrationEok) || 0))}</span></span><span class="fac-auto">${t('integOnce')}</span></td>
-                  <td><span class="fac-val">–</span></td>
-                  <td><div class="fac-note"><div class="fac-summary">${t('integSummary')}</div><div class="fac-logic">${bracketLead(t('integLogic'))}</div></div></td>
-                </tr>` : '');
-      const cols = showNew
-        ? '<col style="width:300px"><col style="width:86.8px"><col style="width:106px"><col style="width:107.4px"><col>'
-        : '<col style="width:300px"><col style="width:192.8px"><col style="width:107.4px"><col>';
-      const extraBadge = state.activeView === 'compare' ? `<span class="tag-box" style="margin-left:5.4px">${modelName}</span>` : '';
-      return `
-        <section class="sec mt-163 fac-sec" data-fac-panel="${modelKey}">
-          ${secHead(t('facilityTitle') + infoIcon(t('tipFacility'), t('facilityTitle'), true), { badge: `<span id="facBadge-${modelKey}">${modeLabel}</span>` })}
-          ${extraBadge ? `<div style="margin-top:6px">${extraBadge}</div>` : ''}
-          <div class="sec-desc">${isRemodelOnly() ? t('facilityDescRemodel') : t('facilityDescV7')}</div>
-          <div class="fac-big"><span class="big-num" id="facGrandBig-${modelKey}">${bigNumInner(eokF(grand))}</span></div>
-          <div class="dt-wrap fac-table">
-            <table class="dt fac" style="--gap:7.5px">
-              <colgroup>${cols}</colgroup>
-              <thead>
-                <tr>
-                  <th>${t('facilityColHeader')}</th>
-                  ${showNew ? `<th>${t('facilityColNewbuild')}</th>` : ''}
-                  <th>${t('facilityColRemodel')}</th>
-                  <th>${t('facilityColShare')}</th>
-                  <th>${t('facilityColNote')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rowsHtml}
+        + addRow('extra', t('facAddRowExtra'))
+        + facIntegRowHtml(modelKey)
+        + `
                 <tr class="fac-total">
                   <td><strong>${t('facilityTotalRow')}</strong></td>
-                  ${showNew ? `<td><strong id="facTotalNewbuild-${modelKey}">${eokF(result.newbuildSum)}</strong><div class="fac-pct">${grand > 0 ? `(${Math.round(result.newbuildSum / grand * 100)}%)` : ''}</div></td>` : ''}
-                  <td><strong id="facTotalRemodel-${modelKey}">${eokF(result.remodelSum)}</strong><div class="fac-pct">${showNew ? (grand > 0 ? `(${Math.round(result.remodelSum / grand * 100)}%)` : '') : t('facSubtotalEqualsTotal')}</div></td>
-                  <td><strong id="facGrand-${modelKey}">${eokF(grand)}</strong><div class="fac-pct">(100%)</div></td>
-                  <td><div class="fac-note" id="facTotalNote-${modelKey}">${facTotalNoteHtml(showNew, result, grand)}</div></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+                  <td><strong id="facGrand-${modelKey}">${eokF(grand)}</strong></td>
+                  <td><strong>100%</strong></td>
+                  <td><div class="fac-note" id="facTotalNote-${modelKey}">${facTotalNoteHtml(result, grand)}</div></td>
+                </tr>`;
+      return facTableHtml(t('facilityColNewbuild'), t('facilityColNote'), rowsHtml) + `
           <div class="foot-note info">${t('facEstSourceFoot')}</div>
-          <div class="foot-note fac-cdu">${t('facilityCduNoteEst')}</div>
+          <div class="foot-note fac-cdu">${t('facilityCduNoteEst')}</div>`;
+    }
+    // ---- 개략검토단가: 요약(분야·부대비) → 분야를 펼치면 품목 내역(수정·제외·행 추가) ----
+    const RC_NUM_F = { qty: 1, supply: 1, install: 1, price: 1 };
+    const nf3 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 });
+    function rcNumText(f, v) { return f === 'qty' ? nf3.format(rcNum(v)) : f === 'price' ? nf2.format(rcNum(v)) : nf.format(Math.round(rcNum(v))); }
+    function rcEdHtml(path, f, val, cls, label) {
+      return `<div class="rc-ed ${cls || ''}" contenteditable="true" role="textbox" spellcheck="false" data-rc-ed="${path}:${f}" aria-label="${escAttr(label)}">${escAttr(RC_NUM_F[f] ? rcNumText(f, val) : (val || ''))}</div>`;
+    }
+    function rcDetailHtml(d) {
+      const C = k => t(k);
+      const rows = d.items.map((it, i) => {
+        const p = `${d.key}:${i}`;
+        return `<tr class="${it.off ? 'off' : ''}" data-rc-item="${p}">
+            <td class="c"><input type="checkbox" class="rc-chk" ${it.off ? '' : 'checked'} data-rc-on="item:${p}" aria-label="${escAttr(C('rcColOn'))}" /></td>
+            <td>${rcEdHtml(p, 'code', it.code, '', C('rcColCode'))}</td>
+            <td>${rcEdHtml(p, 'name', it.name, 'nm', C('rcColItem'))}${rcEdHtml(p, 'spec', it.spec, 'sp', C('rcColItem'))}</td>
+            <td class="n">${rcEdHtml(p, 'qty', it.qty, 'num', C('rcColQty'))}</td>
+            <td>${rcEdHtml(p, 'unit', it.unit, '', C('rcColUnit'))}</td>
+            <td class="n">${rcEdHtml(p, 'supply', it.supply, 'num', C('rcColSupply'))}</td>
+            <td class="n">${rcEdHtml(p, 'install', it.install, 'num', C('rcColInstall'))}</td>
+            <td class="n amt"><span data-rc-amt="${p}">${nf2f.format(rcItemAmt(it))}</span></td>
+            <td>${rcEdHtml(p, 'basis', it.basis, '', C('rcColBasis'))}</td>
+            <td>${rcEdHtml(p, 'memo', it.memo, 'memo', C('rcColMemo'))}</td>
+            <td class="c">${it.added ? `<button type="button" class="rc-del" data-rc-del="item:${p}" aria-label="${escAttr(t('facDelRow'))}">×</button>` : ''}</td>
+          </tr>`;
+      }).join('');
+      const raw = d.items.reduce((s, it) => s + rcItemAmt(it), 0);
+      return `<div class="fac-est rc-detail">
+          <div class="fac-est-scale">${t('rcDetailUnit')}</div>
+          <table class="dt fac-est-tbl rc-tbl" style="--gap:7.5px">
+            <colgroup><col style="width:34px"><col style="width:52px"><col><col style="width:84px"><col style="width:46px"><col style="width:112px"><col style="width:112px"><col style="width:96px"><col style="width:74px"><col style="width:25%"><col style="width:22px"></colgroup>
+            <thead><tr><th>${C('rcColOn')}</th><th>${C('rcColCode')}</th><th>${C('rcColItem')}</th><th class="n">${C('rcColQty')}</th><th>${C('rcColUnit')}</th><th class="n">${C('rcColSupply')}</th><th class="n">${C('rcColInstall')}</th><th class="n">${C('rcColAmt')}</th><th>${C('rcColBasis')}</th><th>${C('rcColMemo')}</th><th></th></tr></thead>
+            <tbody>${rows}<tr class="sum"><td></td><td colspan="6">${C('rcSum')}</td><td class="n" data-rc-dsum="${d.key}">${nf2f.format(raw)}</td><td colspan="3"></td></tr></tbody>
+          </table>
+          <button type="button" class="fac-add" data-rc-add="item:${d.key}">+ ${t('rcAddItem')}</button>
+        </div>`;
+    }
+    function rcOwnerDetailHtml() {
+      const C = k => t(k), I = roughCapex.ind;
+      const rows = I.owner.map((o, i) => {
+        const p = `@owner:${i}`;
+        const amt = o.off ? 0 : rcNum(o.qty) * rcNum(o.price);
+        return `<tr class="${o.off ? 'off' : ''}" data-rc-item="${p}">
+            <td class="c"><input type="checkbox" class="rc-chk" ${o.off ? '' : 'checked'} data-rc-on="item:${p}" aria-label="${escAttr(C('rcColOn'))}" /></td>
+            <td>${rcEdHtml(p, 'code', o.code, '', C('rcColCode'))}</td>
+            <td>${rcEdHtml(p, 'name', o.name, 'nm', C('rcOwnerColName'))}</td>
+            <td class="n">${rcEdHtml(p, 'qty', o.qty, 'num', C('rcColQty'))}</td>
+            <td class="n">${rcEdHtml(p, 'price', o.price, 'num', C('rcOwnerColPrice'))}</td>
+            <td class="n amt"><span data-rc-amt="${p}">${nf2f.format(amt)}</span></td>
+            <td>${rcEdHtml(p, 'memo', o.memo, 'memo', C('rcColRemark'))}</td>
+            <td class="c">${o.added ? `<button type="button" class="rc-del" data-rc-del="item:${p}" aria-label="${escAttr(t('facDelRow'))}">×</button>` : ''}</td>
+          </tr>`;
+      }).join('');
+      const sum = I.owner.reduce((s, o) => s + (o.off ? 0 : rcNum(o.qty) * rcNum(o.price)), 0);
+      return `<div class="fac-est rc-detail">
+          <div class="fac-est-scale">${t('rcOwnerUnit')}</div>
+          <table class="dt fac-est-tbl rc-tbl" style="--gap:7.5px">
+            <colgroup><col style="width:34px"><col style="width:52px"><col><col style="width:84px"><col style="width:120px"><col style="width:110px"><col style="width:40%"><col style="width:22px"></colgroup>
+            <thead><tr><th>${C('rcColOn')}</th><th>${C('rcColCode')}</th><th>${C('rcOwnerColName')}</th><th class="n">${C('rcColQty')}</th><th class="n">${C('rcOwnerColPrice')}</th><th class="n">${C('rcColAmt')}</th><th>${C('rcColRemark')}</th><th></th></tr></thead>
+            <tbody>${rows}<tr class="sum"><td></td><td colspan="4">${C('rcSum')}</td><td class="n" data-rc-dsum="@owner">${nf2f.format(sum)}</td><td colspan="2"></td></tr></tbody>
+          </table>
+          <button type="button" class="fac-add" data-rc-add="item:@owner">+ ${t('rcAddItem')}</button>
+        </div>`;
+    }
+    function rcDetailFor(id) {
+      const key = id.slice(3);
+      if (key === '@owner') return rcOwnerDetailHtml();
+      const d = roughCapex.disc.find(x => x.key === key);
+      return d ? rcDetailHtml(d) : '';
+    }
+    const rcE = v => eokF(v / 100);   // 백만원 → 억 표기
+    function rcTopText(d) {
+      const act = d.items.filter(it => !it.off && rcItemAmt(it) > 0).sort((a, b) => rcItemAmt(b) - rcItemAmt(a)).slice(0, 3);
+      return act.map(it => `${escAttr(it.name)} ${rcE(rcItemAmt(it))}`).join(' · ');
+    }
+    function rcPctNote(key, c) {
+      const o = roughCapex.ind[key];
+      const base = { site: ['rcRowDirect', c.direct], ga: ['rcBaseNameDirectSite', c.direct + c.site], design: ['rcRowContract', c.contract], cm: ['rcRowContract', c.contract], cont: ['rcBaseNameContOwner', c.contract + c.owner], itCont: ['rcBaseNameIt', c.itDirect] }[key];
+      return `${t(base[0])} ${rcE(base[1])} × ${nf2.format(rcNum(o.pct))}%${o.memo ? ` — ${escAttr(o.memo)}` : ''}`;
+    }
+    function rcTotalNoteHtml(c) {
+      return t('rcTotalNote', { a: rcE(c.contract), b: rcE(c.owner), c: rcE(c.cont), t: rcE(c.supply), p: nf1.format(rcNum(roughCapex.ind.vat.pct)), v: rcE(c.vat), w: rcE(c.total) });
+    }
+    function rcItNote(c) { return t('rcItNote', { s: rcE(c.itSupply) }); }
+    function rcPanelBodyHtml(modelKey, c) {
+      const rc = roughCapex, I = rc.ind;
+      const share = v => (c.supply > 0 ? `${nf1.format(Math.round(v / c.supply * 1000) / 10)}%` : '0%');
+      const discRow = x => {
+        const d = x.d, id = `rc:${d.key}`, open = facOpen.has(id), it = d.scope === 'it';
+        const lab = d.added
+          ? `<input type="text" class="fac-name" value="${escAttr(d.name || '')}" placeholder="${escAttr(t('rcDiscName'))}" data-rc-dname="${d.key}" aria-label="${escAttr(t('rcDiscName'))}" />`
+          : escAttr(rcDiscName(d));
+        return `
+        <tr class="fac-row ${it ? 'fac-itcapex' : 'fac-direct'} ${open ? 'open' : ''} ${d.off ? 'off' : ''}" data-fac-row="${id}">
+          <td class="fac-cat">
+            <div class="fac-lab">${lab}<span class="tag-box">${it ? t('rcItTag') : t('rcItemCount', { n: d.items.filter(i2 => !i2.off).length })}</span></div>
+            ${it ? `<div class="fac-rate"><label>${t('rcItContLabel')}</label><span class="u"><input type="number" min="0" max="100" step="0.5" value="${+rcNum(I.itCont.pct).toFixed(2)}" data-rc-pct="itCont" aria-label="${escAttr(t('rcItContLabel'))}" /></span><span class="fac-unit">%</span></div>` : ''}
+            <div class="fac-toggles">${facOnBoxHtml(`data-rc-on="disc:${d.key}"`, d.off)}${d.added ? `<button type="button" class="fac-del" data-rc-del="disc:${d.key}">${t('facDelRow')}</button>` : ''}</div>
+          </td>
+          <td><span class="fac-val" data-rc-val="disc:${d.key}">${rcE(x.sum)}</span><span class="fac-auto">${d.off ? t('facOffCell') : (it ? t('rcRefCell') : t('rcSumCell'))}</span></td>
+          <td><span class="fac-val" ${it ? '' : `data-rc-share="disc:${d.key}"`}>${it ? '–' : share(x.sum)}</span></td>
+          <td><div class="fac-note">
+            <div class="fac-summary" data-rc-top="${d.key}">${rcTopText(d)}</div>
+            <div class="fac-logic">${it ? `<span data-rc-itnote>${rcItNote(c)}</span>` : bracketLead(t('rcDiscLogic'))}</div>
+            ${facExpandBtnHtml(id, open)}
+          </div></td>
+        </tr>
+        <tr class="fac-detail-row ${open ? '' : 'hidden'}" data-fac-detail="${id}"><td colspan="4">${open ? rcDetailHtml(d) : ''}</td></tr>`;
+      };
+      const pctRow = (key, labelKey, baseKey, amount) => {
+        const o = I[key];
+        return `
+        <tr class="fac-row fac-overhead ${o.off ? 'off' : ''}" data-fac-row="rc:ind:${key}">
+          <td class="fac-cat">
+            <div class="fac-lab">${t(labelKey)}<span class="tag-box">${t('kindPct')}</span></div>
+            <div class="fac-rate"><label>${t(baseKey)}</label><span class="u"><input type="number" min="0" max="100" step="0.5" value="${+rcNum(o.pct).toFixed(2)}" data-rc-pct="${key}" aria-label="${escAttr(t(labelKey) + ' (%)')}" /></span><span class="fac-unit">%</span></div>
+            <div class="fac-toggles">${facOnBoxHtml(`data-rc-on="ind:${key}"`, o.off)}</div>
+          </td>
+          <td><span class="fac-val" data-rc-val="ind:${key}">${rcE(amount)}</span><span class="fac-auto">${o.off ? t('facOffCell') : t('facAutoCell')}</span></td>
+          <td><span class="fac-val" data-rc-share="ind:${key}">${share(amount)}</span></td>
+          <td><div class="fac-note"><div class="fac-summary" data-rc-note="${key}">${rcPctNote(key, c)}</div></div></td>
+        </tr>`;
+      };
+      const sumRow = (cls, name, label, v, note) => `
+        <tr class="${cls}">
+          <td><strong>${label}</strong></td>
+          <td><strong data-rc-val="sum:${name}">${rcE(v)}</strong></td>
+          <td><strong data-rc-share="sum:${name}">${share(v)}</strong></td>
+          <td><div class="fac-note fac-sum-note">${note}</div></td>
+        </tr>`;
+      const ownerOpen = facOpen.has('rc:@owner');
+      const ownerRow = `
+        <tr class="fac-row fac-overhead ${ownerOpen ? 'open' : ''}" data-fac-row="rc:@owner">
+          <td class="fac-cat"><div class="fac-lab">${t('rcOwnerLump')}<span class="tag-box">${t('rcItemCount', { n: I.owner.filter(o => !o.off).length })}</span></div></td>
+          <td><span class="fac-val" data-rc-val="ind:owner">${rcE(c.lump)}</span><span class="fac-auto">${t('rcSumCell')}</span></td>
+          <td><span class="fac-val" data-rc-share="ind:owner">${share(c.lump)}</span></td>
+          <td><div class="fac-note">
+            <div class="fac-summary" data-rc-top="@owner">${I.owner.filter(o => !o.off).map(o => `${escAttr(o.name)} ${rcE(rcNum(o.qty) * rcNum(o.price))}`).join(' · ')}</div>
+            <div class="fac-logic">${bracketLead(t('rcOwnerLogic'))}</div>
+            ${facExpandBtnHtml('rc:@owner', ownerOpen)}
+          </div></td>
+        </tr>
+        <tr class="fac-detail-row ${ownerOpen ? '' : 'hidden'}" data-fac-detail="rc:@owner"><td colspan="4">${ownerOpen ? rcOwnerDetailHtml() : ''}</td></tr>`;
+      const rowsHtml = c.fac.map(discRow).join('')
+        + `<tr class="fac-add-row"><td colspan="4"><button type="button" class="fac-add" data-rc-add="disc">+ ${t('rcAddDisc')}</button></td></tr>`
+        + sumRow('fac-sub', 'direct', t('rcRowDirect'), c.direct, t('rcRowDirectNote'))
+        + pctRow('site', 'rcSite', 'rcBaseDirect', c.site)
+        + pctRow('ga', 'rcGa', 'rcBaseDirectSite', c.ga)
+        + sumRow('fac-sum', 'contract', t('rcRowContract'), c.contract, t('rcRowContractNote'))
+        + pctRow('design', 'rcDesign', 'rcBaseContract', c.design)
+        + pctRow('cm', 'rcCm', 'rcBaseContract', c.cm)
+        + ownerRow
+        + sumRow('fac-sub', 'owner', t('rcRowOwner'), c.owner, t('rcRowOwnerNote'))
+        + pctRow('cont', 'rcCont', 'rcBaseContOwner', c.cont)
+        + c.its.map(discRow).join('')
+        + facIntegRowHtml(modelKey)
+        + `
+                <tr class="fac-total">
+                  <td><strong>${t('rcTotalRow')}</strong></td>
+                  <td><strong id="facGrand-${modelKey}">${rcE(c.supply)}</strong></td>
+                  <td><strong>100%</strong></td>
+                  <td><div class="fac-note" id="rcTotalNote">${rcTotalNoteHtml(c)}</div></td>
+                </tr>`;
+      const stats = rc.stats.length ? `<div class="foot-note info"><b>${t('rcStatsTitle')}</b> — ${rc.stats.map(s => `${escAttr(s.label)} ${escAttr(s.value)}`).join(' · ')}</div>` : '';
+      const notes = rc.notes.length ? `<div class="foot-note"><b>${t('rcNotesTitle')}</b></div>${rc.notes.map(nt => `<div class="foot-note">· ${escAttr(nt)}</div>`).join('')}` : '';
+      return facTableHtml(t('rcColBudget'), t('rcColNote'), rowsHtml)
+        + (rcImportMsg ? `<div class="foot-note info" data-rc-msg>${escAttr(rcImportMsg)}</div>` : '')
+        + `<div class="foot-note info">${t('rcFoot')}</div>${stats}${notes}`;
+    }
+    function renderFacilityCapexPanel(modelKey) {
+      const rough = facBasis() === 'rough';
+      const result = computeFacility(modelKey);
+      const c = rcCompute();
+      const grand = rough ? c.supply / 100 : result.total;
+      const modelName = modelKey === 'pod' ? t('podModelName') : t('rackModelName');
+      const modeLabel = rough ? t('facRoughBadge') : (state.spaceMode === 'base' ? t('facManualBadge') : t('facAutoBadge'));
+      const extraBadge = state.activeView === 'compare' ? `<span class="tag-box" style="margin-left:5.4px">${modelName}</span>` : '';
+      const desc = rough
+        ? t('facilityDescRough', { title: escAttr([roughCapex.title, roughCapex.caseName ? `Case ${roughCapex.caseName}` : ''].filter(Boolean).join(' · ')) })
+        : t('facilityDescRatio');
+      return `
+        <section class="sec mt-163 fac-sec" data-fac-panel="${modelKey}">
+          ${secHead(t('facilityTitle') + infoIcon(t(rough ? 'tipFacilityRough' : 'tipFacility'), t('facilityTitle'), true), { badge: `<span id="facBadge-${modelKey}">${modeLabel}</span>` })}
+          ${extraBadge ? `<div style="margin-top:6px">${extraBadge}</div>` : ''}
+          <div class="sec-desc">${desc}</div>
+          <div class="fac-big"><span class="big-num" id="facGrandBig-${modelKey}">${bigNumInner(eokF(grand))}</span></div>
+          ${facBasisBarHtml(result.total, c.supply / 100)}
+          ${rough ? rcPanelBodyHtml(modelKey, c) : facRatioBodyHtml(modelKey, result, grand)}
         </section>
       `;
     }
+    // 개략검토단가: 입력 중에는 표를 다시 그리지 않고 숫자만 갱신 (포커스 유지)
+    function rcSyncLive() {
+      const c = rcCompute(), I = roughCapex.ind;
+      const share = v => (c.supply > 0 ? `${nf1.format(Math.round(v / c.supply * 1000) / 10)}%` : '0%');
+      const set = (sel, text) => document.querySelectorAll(sel).forEach(el => { el.textContent = text; });
+      const html = (sel, h) => document.querySelectorAll(sel).forEach(el => { el.innerHTML = h; });
+      c.disc.forEach(x => {
+        set(`[data-rc-val="disc:${x.key}"]`, rcE(x.sum));
+        set(`[data-rc-share="disc:${x.key}"]`, share(x.sum));
+        html(`[data-rc-top="${x.key}"]`, rcTopText(x.d));
+        if (!facOpen.has(`rc:${x.key}`)) return;
+        set(`[data-rc-dsum="${x.key}"]`, nf2f.format(x.raw));
+        x.d.items.forEach((it, i) => set(`[data-rc-amt="${x.key}:${i}"]`, nf2f.format(rcItemAmt(it))));
+      });
+      const vals = { 'sum:direct': c.direct, 'ind:site': c.site, 'ind:ga': c.ga, 'sum:contract': c.contract, 'ind:design': c.design, 'ind:cm': c.cm, 'ind:owner': c.lump, 'sum:owner': c.owner, 'ind:cont': c.cont };
+      Object.keys(vals).forEach(k => { set(`[data-rc-val="${k}"]`, rcE(vals[k])); set(`[data-rc-share="${k}"]`, share(vals[k])); });
+      I.owner.forEach((o, i) => set(`[data-rc-amt="@owner:${i}"]`, nf2f.format(c.ownerRows[i])));
+      set('[data-rc-dsum="@owner"]', nf2f.format(c.lump));
+      html('[data-rc-top="@owner"]', I.owner.filter(o => !o.off).map(o => `${escAttr(o.name)} ${rcE(rcNum(o.qty) * rcNum(o.price))}`).join(' · '));
+      ['site', 'ga', 'design', 'cm', 'cont'].forEach(k => html(`[data-rc-note="${k}"]`, rcPctNote(k, c)));
+      html('[data-rc-itnote]', rcItNote(c));
+      html('#rcTotalNote', rcTotalNoteHtml(c));
+      const grand = c.supply / 100;
+      set('[data-fac-basis-amt="rough"]', eokF(grand));
+      if (facBasis() === 'rough') {
+        document.querySelectorAll('[id^="facGrand-"]').forEach(el => { el.textContent = eokF(grand); });
+        document.querySelectorAll('[id^="facGrandBig-"]').forEach(el => { el.innerHTML = bigNumInner(eokF(grand)); });
+        document.querySelectorAll('[data-sec-amt^="fac-"]').forEach(el => { el.textContent = eokF(grand); });
+      }
+    }
+    function rcEditTarget(dk, idx) {
+      if (dk === '@owner') return roughCapex.ind.owner[+idx] || null;
+      const d = roughCapex.disc.find(x => x.key === dk);
+      return d ? d.items[+idx] || null : null;
+    }
+    function rcApplyEdit(el) {
+      const [dk, idx, f] = String(el.dataset.rcEd).split(':');
+      const it = rcEditTarget(dk, idx);
+      if (!it) return false;
+      const txt = (el.textContent || '').replace(/ /g, ' ');
+      if (RC_NUM_F[f]) {
+        const n = Number(txt.replace(/[,\s]/g, ''));
+        if (!Number.isFinite(n)) return false;
+        it[f] = Math.max(0, n);
+      } else it[f] = txt.replace(/\s*\n\s*/g, ' ').trim();
+      return true;
+    }
+    function rcFmtEdit(el) {
+      const [dk, idx, f] = String(el.dataset.rcEd).split(':');
+      const it = rcEditTarget(dk, idx);
+      if (!it) return;
+      const want = RC_NUM_F[f] ? rcNumText(f, it[f]) : (it[f] || '');
+      if (el.textContent !== want) el.textContent = want;
+    }
+    function rcToggleOn(input) {
+      const parts = String(input.dataset.rcOn).split(':');
+      const off = !input.checked;
+      let o = null;
+      if (parts[0] === 'disc') o = roughCapex.disc.find(x => x.key === parts[1]);
+      else if (parts[0] === 'ind') o = roughCapex.ind[parts[1]];
+      else if (parts[0] === 'item') o = rcEditTarget(parts[1], parts[2]);
+      if (!o) return false;
+      if (off) o.off = true; else delete o.off;
+      return true;
+    }
+    function rcNextCode(list, fallback) {
+      let prefix = fallback, max = 0, width = 2;
+      list.forEach(it => { const m = /^([A-Za-z]+)(\d+)$/.exec(it.code || ''); if (m) { prefix = m[1]; width = Math.max(width, m[2].length); max = Math.max(max, +m[2]); } });
+      return prefix + String(max + 1).padStart(width, '0');
+    }
+    function rcAdd(what) {
+      const rc = roughCapex;
+      if (what === 'disc') {
+        let n = 1;
+        while (rc.disc.some(d => d.key === 'n' + n)) n++;
+        const name = `${state.lang === 'en' ? 'New discipline' : '추가 분야'} ${n}`;
+        const d = { key: 'n' + n, sheet: name, name, title: `${name} 분야 상세 내역`, scope: 'facility', items: [], added: true };
+        const lastFac = rc.disc.reduce((p, x, i) => (x.scope !== 'it' ? i : p), -1);
+        rc.disc.splice(lastFac + 1, 0, d);
+        facOpen.add('rc:' + d.key);
+        return true;
+      }
+      const key = what.slice(5);
+      if (key === '@owner') { rc.ind.owner.push({ code: rcNextCode(rc.ind.owner, 'P'), name: '', qty: 1, price: 0, memo: '', added: true }); return true; }
+      const d = rc.disc.find(x => x.key === key);
+      if (!d) return false;
+      d.items.push({ code: rcNextCode(d.items, 'N'), name: '', spec: '', qty: 1, unit: state.lang === 'en' ? 'LS' : '식', supply: 0, install: 0, basis: state.lang === 'en' ? 'Added' : '추가', memo: '', added: true });
+      return true;
+    }
+    function rcDel(what) {
+      const parts = String(what).split(':');
+      const rc = roughCapex;
+      if (parts[0] === 'disc') { const i = rc.disc.findIndex(d => d.key === parts[1] && d.added); if (i < 0) return false; rc.disc.splice(i, 1); facOpen.delete('rc:' + parts[1]); return true; }
+      const list = parts[1] === '@owner' ? rc.ind.owner : (rc.disc.find(d => d.key === parts[1]) || {}).items;
+      if (!list || !list[+parts[2]] || !list[+parts[2]].added) return false;
+      list.splice(+parts[2], 1);
+      return true;
+    }
+    // 비례견적: 사용자 추가 행(고정 금액) · 행 적용/제외
+    function facAddCustomRow(modelKey, group) {
+      const model = facility[modelKey];
+      if (!model) return false;
+      let n = 1;
+      while (model.rows.some(r => r.key === 'c' + n)) n++;
+      const name = `${state.lang === 'en' ? 'Added item' : '추가 항목'} ${n}`;
+      const row = { key: 'c' + n, labelKo: name, labelEn: name, kind: 'fixed', group: group === 'extra' ? 'extra' : 'direct', fixedEok: 0, amount: 0, custom: true, summaryKo: '', summaryEn: '' };
+      // 같은 그룹의 마지막 행 뒤에 넣는다
+      let at = -1;
+      model.rows.forEach((r, i) => { if (r.group === row.group) at = i; });
+      model.rows.splice(at + 1, 0, row);
+      return true;
+    }
+    function facRowByAttr(v) {
+      const [modelKey, key] = String(v || '').split(':');
+      const model = facility[modelKey];
+      return model ? { modelKey, model, row: model.rows.find(r => r.key === key) } : {};
+    }
+    document.addEventListener('input', event => {
+      const el = event.target;
+      if (!(el instanceof Element)) return;
+      if (el.dataset.rcEd) { if (rcApplyEdit(el)) { rcSyncLive(); refreshLiveMetrics(); } return; }
+      if (el.dataset.rcPct) {
+        const v = readNumericInput(el);
+        if (v === null || !roughCapex.ind[el.dataset.rcPct]) return;
+        roughCapex.ind[el.dataset.rcPct].pct = Math.max(0, Math.min(100, v));
+        rcSyncLive(); refreshLiveMetrics();
+        return;
+      }
+      if (el.dataset.rcDname) { const d = roughCapex.disc.find(x => x.key === el.dataset.rcDname); if (d) { d.name = el.value.trim(); d.sheet = d.name; d.title = `${d.name} 분야 상세 내역`; } return; }
+      if (el.dataset.facName) { const { row } = facRowByAttr(el.dataset.facName); if (row) { row.labelKo = el.value; row.labelEn = el.value; } return; }
+      if (el.dataset.facMemo) { const { row } = facRowByAttr(el.dataset.facMemo); if (row) { row.summaryKo = el.value; row.summaryEn = el.value; } }
+    });
+    document.addEventListener('change', event => {
+      const el = event.target;
+      if (!(el instanceof Element)) return;
+      if (el.dataset.facBasis) { state.facBasis = el.dataset.facBasis === 'rough' ? 'rough' : 'ratio'; render(); return; }
+      if (el.dataset.rcOn) { if (rcToggleOn(el)) render(); return; }
+      if (el.dataset.rcPct) { const o = roughCapex.ind[el.dataset.rcPct]; if (o) el.value = +rcNum(o.pct).toFixed(2); rcSyncLive(); refreshLiveMetrics(); return; }
+      if (el.dataset.facOn) { const { row } = facRowByAttr(el.dataset.facOn); if (row) { if (el.checked) delete row.off; else row.off = true; render(); } return; }
+      if (el.hasAttribute('data-rc-file')) { const f = el.files && el.files[0]; el.value = ''; rcImportFile(f); }
+    });
+    document.addEventListener('focusout', event => { const el = event.target; if (el instanceof Element && el.dataset.rcEd) rcFmtEdit(el); });
+    document.addEventListener('keydown', event => {
+      const el = event.target;
+      if (!(el instanceof Element) || !el.dataset.rcEd) return;
+      if (event.key === 'Enter') { event.preventDefault(); el.blur(); }
+    });
+    document.addEventListener('paste', event => {
+      const el = event.target instanceof Element ? event.target.closest('[data-rc-ed]') : null;
+      if (!el) return;
+      event.preventDefault();
+      const text = ((event.clipboardData || window.clipboardData).getData('text') || '').replace(/\s*[\r\n]+\s*/g, ' ');
+      const sel = window.getSelection();
+      if (!sel || !sel.rangeCount) return;
+      sel.deleteFromDocument();
+      sel.getRangeAt(0).insertNode(document.createTextNode(text));
+      sel.collapseToEnd();
+      if (rcApplyEdit(el)) { rcSyncLive(); refreshLiveMetrics(); }
+    });
+    document.addEventListener('click', event => {
+      const el = event.target instanceof Element ? event.target : null;
+      if (!el) return;
+      const up = el.closest('[data-rc-upload]');
+      if (up) { const inp = up.parentNode.querySelector('[data-rc-file]'); if (inp) inp.click(); return; }
+      if (el.closest('[data-rc-xlsx]')) { rcExportXlsx(); return; }
+      if (el.closest('[data-rc-pdf]')) { rcExportPdf(); return; }
+      const add = el.closest('[data-rc-add]');
+      if (add) { if (rcAdd(add.dataset.rcAdd)) render(); return; }
+      const del = el.closest('[data-rc-del]');
+      if (del) { if (rcDel(del.dataset.rcDel)) render(); return; }
+      const fadd = el.closest('[data-fac-add]');
+      if (fadd) { const [mk, group] = fadd.dataset.facAdd.split(':'); if (facAddCustomRow(mk, group)) render(); return; }
+      const fdel = el.closest('[data-fac-del]');
+      if (fdel) { const { model, row } = facRowByAttr(fdel.dataset.facDel); if (row && row.custom) { model.rows.splice(model.rows.indexOf(row), 1); render(); } }
+    });
 
     // rev73: 연간 OPEX 세부 내역 — 시설비 CAPEX 패널과 같은 디자인·레이아웃 (전기료 · AI Enterprise · 임차 · 인건비), 인건비 입력은 이 패널에서
     function opexRows(d) {
@@ -6437,9 +7494,6 @@
           ${ctlRow('floorAreaSqm', `${t('labelFloorArea')}${infoIcon(t('floorAreaTip'), t('labelFloorArea'), true)}`)}
           ${ctlRow('whiteSpaceSqm', `${t('labelWhiteSpace')}${infoIcon(t('whiteSpaceTip'), t('labelWhiteSpace'), true)}`)}
           ${ctlRow('greySpaceSqm', `${t('labelGreySpace')}${infoIcon(t('greySpaceTip'), t('labelGreySpace'), true)}`)}
-          <div class="s-row fac-mode-row"><span class="s-lab">${t('labelFacMode')}${infoIcon(t('facModeTip'), t('labelFacMode'), true)}</span></div>
-          ${segBtns('data-fac-mode', [['both', t('facModeBoth')], ['remodel', t('facModeRemodel')]], isRemodelOnly() ? 'remodel' : 'both', true)}
-          <div class="s-hint" data-facmode-hint>${isRemodelOnly() ? t('facModeHintRemodel') : t('facModeHintBoth')}</div>
         </section>
         <section class="s-group power" data-views="superpod,compare">
           ${ctlSlider('totalPowerKw', t('labelTotalPowerKw'), { lg: true, unitCls: 'ins' })}
@@ -6504,8 +7558,6 @@
         btn.classList.toggle('active', btn.dataset.opMode === (isNeo() ? 'neo' : 'csp'));
       });
       document.querySelectorAll('[data-opmode-hint]').forEach(h => { h.innerHTML = isNeo() ? t('opModeNeoHint') : t('opModeCspHint'); });
-      document.querySelectorAll('[data-fac-mode]').forEach(btn => { btn.classList.toggle('active', btn.dataset.facMode === (isRemodelOnly() ? 'remodel' : 'both')); });
-      document.querySelectorAll('[data-facmode-hint]').forEach(h => { h.innerHTML = isRemodelOnly() ? t('facModeHintRemodel') : t('facModeHintBoth'); });
       document.querySelectorAll('[data-bm-mode]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.bmMode === (state.bmMode === 'B' ? 'B' : 'A'));
       });
@@ -6629,6 +7681,7 @@
     }
     // rev16: 접힌 섹션 상태(제목 기준)를 재렌더 후에도 유지
     const collapsedSecs = new Set();
+    const secKeyOf = h => [...h.childNodes].filter(n => !(n.nodeType === 1 && n.classList.contains('tag-box'))).map(n => n.textContent).join('').trim();
     // rev80: 기본 접힘 섹션 — 타사위탁 공급 조건·매출 구조, 타사위탁 판매수수료율 민감도·협상 범위, 도입 구성, 시설비 CAPEX, 연간 OPEX (사용자가 한 번 펼치면 그 상태 유지)
     const DEFAULT_COLLAPSED_SECS = ['neo-terms-sec', 'neo-sens-sec', 'mix-sec', 'fac-sec', 'opex-sec', 'formula-sec'];
     const secToggled = new Set();
@@ -6636,7 +7689,7 @@
       (root || document).querySelectorAll('.sec').forEach(sec => {
         const h = sec.querySelector(':scope > .sec-head .sec-title.tri');
         if (!h) return;
-        const key = h.textContent.trim();
+        const key = secKeyOf(h);
         if (!collapsedSecs.has(key) && !secToggled.has(key) && DEFAULT_COLLAPSED_SECS.some(c => sec.classList.contains(c))) collapsedSecs.add(key);
         sec.classList.toggle('collapsed', collapsedSecs.has(key));
       });
@@ -6766,6 +7819,7 @@
       rackTypes = cloneRacks(RACK_DEFAULTS);
       gpuTypes = cloneGpuTypes(GPU_DEFAULTS);
       facility = { pod: makeFacilityModel('pod'), rack: makeFacilityModel('rack') };
+      roughCapex = rcDefault(); rcImportMsg = '';
       state = { ...DEFAULTS, activeView: currentView, lang: currentLang };
       fillSelectedRack(state, rackTypes, state.selectedRack);
       // 기본값은 보고 있는 탭과 무관하게 동일해야 한다
@@ -7010,7 +8064,7 @@
       // ═════════ 1p. 요약 ═════════
       const typeName = td => gpuLabel(td.type, td.key);
       const cfgLine = activeTypes.map(td => `${typeName(td)} ${nf.format(td.n)}${gpuUnitLabel(td.type)}(${nf.format(td.gpus)} GPU)`).join(' + ') || gpuMixText(state, gpuTypes, true);
-      blocks.push({ type: 'title', lines: rptTitleLines(en, 'GPU 임대 수익구조 분석', 'GPU Leasing Revenue Structure Analysis', ymd), sub: `${cfgLine} · ${modeName} · ${t('labelFloorArea')} ${sqm(d.floorArea)} (${isRemodelOnly() ? L('리모델링', 'remodel') : L('신축+리모델링', 'new build + remodel')})` });
+      blocks.push({ type: 'title', lines: rptTitleLines(en, 'GPU 임대 수익구조 분석', 'GPU Leasing Revenue Structure Analysis', ymd), sub: `${cfgLine} · ${modeName} · ${t('labelFloorArea')} ${sqm(d.floorArea)} (${L('시설비', 'facility')} ${t(facBasis() === 'rough' ? 'facBasisRough' : 'facBasisRatio')})` });
       // ① 재무구조 반영 전 (5개)
       sec('pre', L('재무구조 반영 전', 'Before financing'),
         strip([
@@ -7192,23 +8246,40 @@
       // [pre] 시설 CAPEX 내역 (rev65: 보고서 446.12억 구조 — 직접공사비 → 공통비·예비비 → 공사비 합계 → 지반조사 → 총계)
       let fac = null;
       try { fac = computeFacility('pod'); } catch (e) { fac = null; }
-      if (fac && fac.rows.length) {
-        const remodelOnly = isRemodelOnly();
-        const lab = r => (en ? r.def.labelEn : r.def.labelKo) + (r.def.kind === 'pct' ? ` (${nf1.format(Number(r.def.pct) || 0)}%)` : '');
-        const line2 = (label, v, bold, color) => ({ bold, cells: [label, color ? { t: eokF(v.total), color } : eokF(v.total)] });
-        const line4 = (label, v, bold, color) => ({ bold, cells: [label, eokF(v.newbuild), eokF(v.remodel), color ? { t: eokF(v.total), color } : eokF(v.total)] });
-        const rowsOf = line => [
-          ...fac.directRows.map(r => line(lab(r), r)),
-          line(L('직접공사비', 'Direct construction cost'), fac.direct, true),
-          ...fac.overheadRows.map(r => line(lab(r), r)),
-          line(L('공사비 합계', 'Construction cost total'), fac.construction, true),
-          ...fac.extraRows.map(r => line(lab(r) + L(' (별도)', ' (separate)'), r)),
-          line(L('시설 CAPEX 합계', 'Facility capex total'), { newbuild: fac.newbuildSum, remodel: fac.remodelSum, total: fac.total }, true, RPT.OR)
-        ];
+      if (facBasis() === 'rough') {
+        // 개략검토단가: 분야별 직접공사비 → 현장경비·관리이윤 → 도급공사비 → 발주자 부대비 → 예비비 → 시설 구축예산 공급가
+        const c = rcCompute(), I = roughCapex.ind, E = v => eokF(v / 100);
+        const pl = (label, o) => `${label} (${nf2.format(rcNum(o.pct))}%)`;
+        const ln = (label, v, bold, color) => ({ bold, cells: [label, color ? { t: E(v), color } : E(v)] });
         sec('pre', L('시설 CAPEX 내역', 'Facility capex breakdown'),
-          remodelOnly
-            ? table([3200, W - 3200], [head([L('항목', 'Item'), L('리모델링 예산', 'Remodel budget')]), ...rowsOf(line2)], { align: ctr(2) })
-            : table([2600, 1500, 1500, W - 5600], [head([L('항목', 'Item'), L('신축', 'New build'), L('리모델링', 'Remodel'), L('합계', 'Total')]), ...rowsOf(line4)], { align: ctr(4) }),
+          table([3200, W - 3200], [head([L('항목', 'Item'), L('개략검토단가 (공급가)', 'Rough-order estimate (supply)')]),
+            ...c.fac.filter(x => !x.d.off && x.sum > 0).map(x => ln(rcDiscName(x.d), x.sum)),
+            ln(t('rcRowDirect'), c.direct, true),
+            ...(I.site.off ? [] : [ln(pl(t('rcSite'), I.site), c.site)]),
+            ...(I.ga.off ? [] : [ln(pl(t('rcGa'), I.ga), c.ga)]),
+            ln(t('rcRowContract'), c.contract, true),
+            ...(I.design.off ? [] : [ln(pl(t('rcDesign'), I.design), c.design)]),
+            ...(I.cm.off ? [] : [ln(pl(t('rcCm'), I.cm), c.cm)]),
+            ...(c.lump > 0 ? [ln(t('rcOwnerLump'), c.lump)] : []),
+            ...(I.cont.off ? [] : [ln(pl(t('rcCont'), I.cont), c.cont)]),
+            ln(L('시설 CAPEX 합계', 'Facility capex total'), c.supply, true, RPT.OR)
+          ], { align: ctr(2) }),
+          note(L(`출처: ${roughCapex.title || '개략검토단가'}${roughCapex.caseName ? ` (Case ${roughCapex.caseName})` : ''} · 공종별 내역(수량 × 단가)을 합산한 시설 구축예산 공급가이며 VAT ${nf1.format(rcNum(I.vat.pct))}%(${E(c.vat)})는 별도입니다. 업체 계약견적·실시설계 내역서가 아닌 개략예산이고, IT 구축 내역과 토지·금융비 등 추가 사업비는 포함하지 않습니다.`,
+            `Source: ${roughCapex.title || 'rough-order estimate'}${roughCapex.caseName ? ` (Case ${roughCapex.caseName})` : ''} · facility budget at supply price summed from itemized quantities × unit prices; VAT ${nf1.format(rcNum(I.vat.pct))}% (${E(c.vat)}) is excluded. It is a rough budget, not a contractor quote or detailed-design bill, and excludes IT build items, land and financing.`))
+        );
+      } else if (fac && fac.rows.length) {
+        const lab = r => (en ? (r.def.labelEn || r.def.labelKo) : r.def.labelKo) + (r.def.kind === 'pct' ? ` (${nf1.format(Number(r.def.pct) || 0)}%)` : '');
+        const line = (label, v, bold, color) => ({ bold, cells: [label, color ? { t: eokF(v.total), color } : eokF(v.total)] });
+        const on = list => list.filter(r => !r.off);
+        sec('pre', L('시설 CAPEX 내역', 'Facility capex breakdown'),
+          table([3200, W - 3200], [head([L('항목', 'Item'), L('신축 예산', 'New-build budget')]),
+            ...on(fac.directRows).map(r => line(lab(r), r)),
+            line(L('직접공사비', 'Direct construction cost'), fac.direct, true),
+            ...on(fac.overheadRows).map(r => line(lab(r), r)),
+            line(L('공사비 합계', 'Construction cost total'), fac.construction, true),
+            ...on(fac.extraRows).map(r => line(lab(r) + L(' (별도)', ' (separate)'), r)),
+            line(L('시설 CAPEX 합계', 'Facility capex total'), { total: fac.total }, true, RPT.OR)
+          ], { align: ctr(2) }),
           note(L(`출처: 공종별 개략공사비 산정보고서(2026.11.17, 기획단계 예산가정 · VAT·IT 시스템 별도). 기본값은 보고서 446.12억(공사비 445.32 + 지반조사 0.80)에 설계/감리 4%(13.49억)를 더한 459.61억이며, 건축·구조·통신·소방은 연면적 ${nf.format(FAC_BASE_AREA_SQM)}㎡, 기계·전기는 총 수전 ${nf.format(FAC_BASE_TOTAL_KW)}kW 기준에서 비례 연동됩니다. 설계/감리는 직접공사비 × 4%로 가산(보고서 미계상 항목). 설계/감리·직접공사 공통비·예비비는 모두 직접공사비 기준이며 지반조사용역에는 적용하지 않습니다.${remodelOnly ? '' : ' 신축 열은 구 모델의 신축 전력동 고정분(건축 40억 · 소방/보안 16억)이며 신축 견적은 별도 산정 전입니다.'}`,
             `Source: detailed cost estimate by trade (2026-11-17, planning-stage budget assumptions; VAT and IT systems excluded). Defaults equal the report's 446.12 (construction 445.32 + geotechnical 0.80) plus 4% design & supervision (459.61); architecture, structure, telecom and fire scale with floor area from a ${nf.format(FAC_BASE_AREA_SQM)}㎡ base and mechanical/electrical with total power from a ${nf.format(FAC_BASE_TOTAL_KW)}kW base. Design & supervision is added at 4% of direct cost (not in the report). Design/supervision, overhead and contingency all apply to direct cost only, not to the geotechnical fee.${remodelOnly ? '' : ' The new-build column carries the legacy fixed portions of the new power building (architecture 40 · fire/security 16); a new-build estimate is still pending.'}`))
         );
@@ -7646,9 +8717,9 @@
     function pdfLayout(model, fonts) {
       const used = { FR: new Map(), FB: new Map() };
       const PT = 1 / 20;
-      const PG = { w: 595.28, h: 841.89, top: 46, bottom: 52, left: 51, right: 28 };
+      const PG = model.landscape ? { w: 841.89, h: 595.28, top: 44, bottom: 50, left: 42, right: 40 } : { w: 595.28, h: 841.89, top: 46, bottom: 52, left: 51, right: 28 };
       const SLACK = 14; // Word 쪽이 조금 더 길어져도 같은 쪽에 들어가도록 남겨 두는 여유
-      const xL = PG.left, xR = PG.left + RPT.WL * PT, wR = RPT.W * PT, wAll = (RPT.WL + RPT.W) * PT;
+      const xL = PG.left, xR = PG.left + RPT.WL * PT, wR = RPT.W * PT, wAll = model.landscape ? PG.w - PG.left - PG.right : (RPT.WL + RPT.W) * PT;
       const n2 = v => (Math.round(v * 100) / 100).toString();
       const rgb = hex => { const h = (hex || '000000').replace('#', ''); return [0, 2, 4].map(i => n2(parseInt(h.substr(i, 2), 16) / 255)).join(' '); };
       const pages = [];
@@ -8596,14 +9667,13 @@
     }
 
     function syncFacilityLive(modelKey) {
+      if (facBasis() === 'rough') { rcSyncLive(); return; }
       const result = computeFacility(modelKey);
       const grand = result.total;
       const share = v => (grand > 0 ? `${nf1.format(Math.round(v / grand * 1000) / 10)}%` : '0%');
       result.rows.forEach(row => {
-        ['newbuild', 'remodel'].forEach(col => {
-          const display = document.querySelector(`[data-fac-display="${modelKey}:${row.def.key}:${col}"]`);
-          if (display) display.textContent = eokF(row[col]);
-        });
+        const display = document.querySelector(`[data-fac-display="${modelKey}:${row.def.key}"]`);
+        if (display) display.textContent = eokF(row.total);
         const sh = document.querySelector(`[data-fac-share="${modelKey}:${row.def.key}"]`);
         if (sh) sh.textContent = share(row.total);
         if (row.def.kind === 'pct') {
@@ -8612,38 +9682,33 @@
         }
       });
       [['direct', result.direct], ['construction', result.construction]].forEach(([name, sum]) => {
-        ['newbuild', 'remodel'].forEach(col => { const el = document.querySelector(`[data-fac-sum="${modelKey}:${name}:${col}"]`); if (el) el.textContent = eokF(sum[col]); });
+        const el = document.querySelector(`[data-fac-sum="${modelKey}:${name}"]`); if (el) el.textContent = eokF(sum.total);
         const sh = document.querySelector(`[data-fac-share="${modelKey}:__${name}"]`); if (sh) sh.textContent = share(sum.total);
       });
-      const totalNew = document.getElementById(`facTotalNewbuild-${modelKey}`);
-      const totalRemodel = document.getElementById(`facTotalRemodel-${modelKey}`);
       const grandEl = document.getElementById(`facGrand-${modelKey}`);
       const grandBig = document.getElementById(`facGrandBig-${modelKey}`);
       const note = document.getElementById(`facTotalNote-${modelKey}`);
       const badge = document.getElementById(`facBadge-${modelKey}`);
-      const showNew = !isRemodelOnly();
-      if (totalNew) totalNew.textContent = eokF(result.newbuildSum);
-      if (totalRemodel) totalRemodel.textContent = eokF(result.remodelSum);
       if (grandEl) grandEl.textContent = eokF(grand);
       if (grandBig) grandBig.innerHTML = bigNumInner(eokF(grand));
       document.querySelectorAll(`[data-sec-amt="fac-${modelKey}"]`).forEach(el => { el.textContent = eokF(grand); });
-      if (note) note.innerHTML = facTotalNoteHtml(showNew, result, grand);
+      document.querySelectorAll('[data-fac-basis-amt="ratio"]').forEach(el => { el.textContent = eokF(grand); });
+      if (note) note.innerHTML = facTotalNoteHtml(result, grand);
       if (badge) badge.textContent = state.spaceMode === 'base' ? t('facManualBadge') : t('facAutoBadge');
     }
 
     function applyFacilityInput(input, finalize = false) {
       const modelKey = input.dataset.facModel;
       const key = input.dataset.facKey;
-      const col = input.dataset.facCol;
       if (!modelKey || !facility[modelKey]) return false;
       const row = facility[modelKey].rows.find(r => r.key === key);
-      if (!row || (col !== 'newbuild' && col !== 'remodel')) return false;
+      if (!row) return false;
       const raw = readNumericInput(input);
       if (raw === null) return false;
       let valueEok = Math.max(0, raw);
       if (state.lang === 'en') valueEok = Math.max(0, raw) * 1e6 * fx() / EOK; // $M -> 억
-      row[col] = valueEok;
-      if (finalize) input.value = facInputProps(row[col]).value;
+      row.amount = valueEok;
+      if (finalize) input.value = facInputProps(row.amount).value;
       return modelKey;
     }
 
@@ -8685,7 +9750,7 @@
         // 수동 전환: 현재 자동값을 시드로 저장
         const current = computeFacility(modelKey).rows.find(r => r.def.key === key);
         const row = model.rows.find(r => r.key === key);
-        if (current && row) { row.newbuild = current.newbuild; row.remodel = current.remodel; }
+        if (current && row) row.amount = current.raw;
         model.manual[key] = true;
       } else {
         delete model.manual[key];
@@ -8889,7 +9954,7 @@
         const sec = secTitle.closest('.sec');
         if (sec) {
           sec.classList.toggle('collapsed');
-          const key = secTitle.textContent.trim();
+          const key = secKeyOf(secTitle);
           secToggled.add(key);
           if (sec.classList.contains('collapsed')) collapsedSecs.add(key); else collapsedSecs.delete(key);
           return;
@@ -8931,8 +9996,6 @@
 
       const opButton = event.target.closest('[data-op-mode]');
       if (opButton) { applyOpMode(opButton.dataset.opMode); return; }
-      const facBtn = event.target.closest('[data-fac-mode]');
-      if (facBtn) { applyFacMode(facBtn.dataset.facMode); return; }
       const facExp = event.target.closest('[data-fac-expand]');
       if (facExp) { toggleFacDetail(facExp); return; }
       const cduBtn = event.target.closest('[data-cdu-mode]');
@@ -9884,6 +10947,7 @@ const PODFIN = (function () {
   function itcExclBase(modelKey) {
     try {
       if (typeof computeFacility !== 'function') return 0;
+      if (facBasis() === 'rough') return rcCompute().fac.filter(x => ['architecture', 'structure', 'civil'].includes(x.key)).reduce((sum, x) => sum + x.sum, 0) / 100;
       const f = computeFacility(modelKey);
       // rev65: 투자세액공제 제외 기준 = 건축·구조·토목(건물·구조물 공사)
       return f.rows.filter(r => r.def && ['architecture', 'structure', 'civil'].includes(r.def.key)).reduce((sum, r) => sum + r.total, 0);
