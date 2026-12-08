@@ -910,7 +910,7 @@
     .dt.fac .fac-rate .u input { width: 3em; }
     .dt.fac .fac-manual { display: inline-flex; align-items: center; margin-top: 35.6px; font-size: 13px; font-weight: 400; color: var(--g60); cursor: pointer; line-height: 16.3px; }
     .dt.fac .fac-manual input, .dt.fac .fac-on { appearance: none; -webkit-appearance: none; flex: none; width: 13.9px; height: 13.9px; border: var(--hair) solid var(--g60); background: #fff; margin: 0 4.5px 0 0; position: relative; cursor: pointer; }
-    .dt.fac .fac-manual input:checked, .dt.fac .fac-on:checked, .fac-basis-opt input:checked, .dt.fac .rc-chk:checked { background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M14.8 45.7 39.5 70.4 84.9 24.8' fill='none' stroke='%23fff' stroke-width='7.1' stroke-linejoin='miter' stroke-linecap='butt'/%3E%3C/svg%3E") center / 100% 100% no-repeat; border-color: #000; }
+    .dt.fac .fac-manual input:checked, .dt.fac .fac-on:checked, .fac-basis-opt input:checked, .dt.fac .rc-chk:checked { background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M14.8 45.7 39.5 70.4 84.9 24.8' fill='none' stroke='%23fff' stroke-width='9' stroke-linejoin='miter' stroke-linecap='butt'/%3E%3C/svg%3E") center / 100% 100% no-repeat; border-color: #000; }
     .dt.fac .fac-on { margin-right: 7px; }
     .dt.fac .fac-lab-t { display: inline-flex; align-items: center; min-width: 0; }
 
@@ -1001,22 +1001,31 @@
     .dt.fac input.fac-name:focus, .dt.fac input.fac-memo:focus { border-bottom-color: var(--k100); }
     /* 개략검토단가 품목 내역표 — 칸을 눌러 바로 수정 */
     .dt.fac .rc-tbl { table-layout: fixed; }
-    .dt.fac .rc-tbl th, .dt.fac .rc-tbl td { height: auto; padding: 9px 8px 7px 0; vertical-align: top; font-size: 13px; line-height: 18px; }
-    .dt.fac .rc-tbl th { vertical-align: middle; }
-    .dt.fac .rc-tbl th.n, .dt.fac .rc-tbl td.n { padding-right: 10px; }
-    .dt.fac .rc-tbl td.c { text-align: center; padding-right: 0; }
-    .dt.fac .rc-tbl td.c .rc-chk { margin-top: 2px; }
-    .dt.fac .rc-tbl td.amt { font-weight: 600; color: var(--g60); }
+    .dt.fac .rc-tbl th, .dt.fac .rc-tbl td { height: auto; padding: 10px var(--gap) 10px 0; vertical-align: top; text-align: left; font-size: 13px; line-height: 18px; }
+    .dt.fac .rc-tbl th { padding: 0 var(--gap) 8px 0; vertical-align: bottom; white-space: nowrap; }
+    .dt.fac .rc-tbl th:last-child, .dt.fac .rc-tbl td:last-child { padding-right: 0; }
+    .dt.fac .rc-tbl th.n, .dt.fac .rc-tbl td.n { text-align: left; padding-right: var(--gap); }
+    .dt.fac .rc-tbl td::after, .dt.fac .rc-tbl tbody tr:last-child td::after { display: none; }
+    .dt.fac .rc-tbl thead + tbody tr:first-child td { padding-top: 11px; }
+    .dt.fac .rc-tbl tr.sum td { padding-top: 11px; }
+    .dt.fac .rc-tbl tr.sum td::before { content: ""; position: absolute; left: 0; right: var(--gap); top: 0; height: var(--hair); background: var(--gcc); }
+    .dt.fac .rc-tbl tr.sum td:last-child::before { right: 0; }
+    .dt.fac .rc-tbl .rc-code { display: flex; align-items: flex-start; }
+    .dt.fac .rc-tbl .rc-code .rc-chk { margin: 2px 7px 0 0; }
+    .dt.fac .rc-tbl .rc-code .rc-ed { flex: 1; min-width: 0; }
+    .dt.fac .rc-tbl .rc-memo { display: flex; align-items: flex-start; }
+    .dt.fac .rc-tbl .rc-memo .rc-ed { flex: 1; min-width: 0; }
+    .dt.fac .rc-tbl .rc-memo .rc-del { flex: none; margin-left: 8px; }
+    .dt.fac .rc-tbl td.amt { font-weight: 600; color: var(--g60); font-variant-numeric: tabular-nums; }
     .dt.fac .rc-ed { min-height: 18px; outline: none; border-bottom: 1px solid transparent; overflow-wrap: anywhere; cursor: text; }
     .dt.fac .rc-ed:hover { border-bottom-color: var(--gcc); }
     .dt.fac .rc-ed:focus { border-bottom-color: var(--k100); color: var(--k100); }
     .dt.fac .rc-ed:empty::before { content: "\2013"; color: var(--gcc); }
     .dt.fac .rc-ed.nm { font-weight: 600; color: var(--g60); }
     .dt.fac .rc-ed.sp, .dt.fac .rc-ed.memo { color: var(--ga0); font-size: 12px; line-height: 17px; }
-    .dt.fac .rc-ed.num { text-align: right; font-variant-numeric: tabular-nums; }
-    .dt.fac .rc-tbl tr.off td { opacity: .36; }
-    .dt.fac .rc-tbl tr.off td.c { opacity: 1; }
-    .dt.fac .rc-tbl .rc-nb { display: inline-block; margin-top: 3px; padding: 1px 5px; border: 1px solid var(--g77); font-size: 10.5px; line-height: 14px; color: var(--g77); white-space: nowrap; }
+    .dt.fac .rc-ed.num { text-align: left; font-variant-numeric: tabular-nums; }
+    .dt.fac .rc-tbl tr.off .rc-ed, .dt.fac .rc-tbl tr.off td.amt, .dt.fac .rc-tbl tr.off .rc-nb { opacity: .36; }
+    .dt.fac .rc-tbl .rc-nb { display: inline-block; margin-top: 5px; padding: 1px 5px; border: 1px solid var(--g77); font-size: 10.5px; line-height: 14px; color: var(--g77); white-space: nowrap; }
     .dt.fac .rc-del { font: inherit; font-size: 16px; line-height: 18px; color: var(--ga0); background: none; border: 0; padding: 0; cursor: pointer; }
     .dt.fac .rc-del:hover { color: var(--red); }
     /* rev74: OPEX 패널 입력칸 가로 배치 */
@@ -6226,8 +6235,7 @@
       const rows = d.items.map((it, i) => {
         const p = `${d.key}:${i}`;
         return `<tr class="${it.off ? 'off' : ''}" data-rc-item="${p}">
-            <td class="c"><input type="checkbox" class="rc-chk" ${it.off ? '' : 'checked'} data-rc-on="item:${p}" aria-label="${escAttr(C('rcColOn'))}" /></td>
-            <td>${rcEdHtml(p, 'code', it.code, '', C('rcColCode'))}</td>
+            <td><div class="rc-code"><input type="checkbox" class="rc-chk" ${it.off ? '' : 'checked'} data-rc-on="item:${p}" aria-label="${escAttr(C('rcColOn'))}" title="${escAttr(C('rcColOn'))}" />${rcEdHtml(p, 'code', it.code, '', C('rcColCode'))}</div></td>
             <td>${rcEdHtml(p, 'name', it.name, 'nm', C('rcColItem'))}${rcEdHtml(p, 'spec', it.spec, 'sp', C('rcColItem'))}${(() => { const [fb, fr] = rcFlags(roughCapex, it); return !fb && fr ? `<span class="rc-nb">${C('rcNbTag')}</span>` : ''; })()}</td>
             <td class="n">${rcEdHtml(p, 'qty', it.qty, 'num', C('rcColQty'))}</td>
             <td>${rcEdHtml(p, 'unit', it.unit, '', C('rcColUnit'))}</td>
@@ -6235,17 +6243,16 @@
             <td class="n">${rcEdHtml(p, 'install', it.install, 'num', C('rcColInstall'))}</td>
             <td class="n amt"><span data-rc-amt="${p}">${nf2f.format(rcItemAmt(it))}</span></td>
             <td>${rcEdHtml(p, 'basis', it.basis, '', C('rcColBasis'))}</td>
-            <td>${rcEdHtml(p, 'memo', it.memo, 'memo', C('rcColMemo'))}</td>
-            <td class="c">${it.added ? `<button type="button" class="rc-del" data-rc-del="item:${p}" aria-label="${escAttr(t('facDelRow'))}">×</button>` : ''}</td>
+            <td><div class="rc-memo">${rcEdHtml(p, 'memo', it.memo, 'memo', C('rcColMemo'))}${it.added ? `<button type="button" class="rc-del" data-rc-del="item:${p}" aria-label="${escAttr(t('facDelRow'))}" title="${escAttr(t('facDelRow'))}">×</button>` : ''}</div></td>
           </tr>`;
       }).join('');
       const raw = d.items.reduce((s, it) => s + rcItemAmt(it), 0);
       return `<div class="fac-est rc-detail">
           <div class="fac-est-scale">${t('rcDetailUnit')}</div>
-          <table class="dt fac-est-tbl rc-tbl" style="--gap:7.5px">
-            <colgroup><col style="width:34px"><col style="width:52px"><col><col style="width:84px"><col style="width:46px"><col style="width:112px"><col style="width:112px"><col style="width:96px"><col style="width:74px"><col style="width:25%"><col style="width:22px"></colgroup>
-            <thead><tr><th>${C('rcColOn')}</th><th>${C('rcColCode')}</th><th>${C('rcColItem')}</th><th class="n">${C('rcColQty')}</th><th>${C('rcColUnit')}</th><th class="n">${C('rcColSupply')}</th><th class="n">${C('rcColInstall')}</th><th class="n">${C('rcColAmt')}</th><th>${C('rcColBasis')}</th><th>${C('rcColMemo')}</th><th></th></tr></thead>
-            <tbody>${rows}<tr class="sum"><td></td><td colspan="6">${C('rcSum')}</td><td class="n" data-rc-dsum="${d.key}">${nf2f.format(raw)}</td><td colspan="3"></td></tr></tbody>
+          <table class="dt fac-est-tbl rc-tbl" style="--gap:8.5px">
+            <colgroup><col style="width:8.2%"><col style="width:17.7%"><col style="width:7.9%"><col style="width:4.3%"><col style="width:10.5%"><col style="width:10.5%"><col style="width:9%"><col style="width:7%"><col></colgroup>
+            <thead><tr><th>${C('rcColCode')}</th><th>${C('rcColItem')}</th><th class="n">${C('rcColQty')}</th><th>${C('rcColUnit')}</th><th class="n">${C('rcColSupply')}</th><th class="n">${C('rcColInstall')}</th><th class="n">${C('rcColAmt')}</th><th>${C('rcColBasis')}</th><th>${C('rcColMemo')}</th></tr></thead>
+            <tbody>${rows}<tr class="sum"><td colspan="6">${C('rcSum')}</td><td class="n amt" data-rc-dsum="${d.key}">${nf2f.format(raw)}</td><td colspan="2"></td></tr></tbody>
           </table>
           <button type="button" class="fac-add" data-rc-add="item:${d.key}">+ ${t('rcAddItem')}</button>
         </div>`;
@@ -6256,23 +6263,21 @@
         const p = `@owner:${i}`;
         const amt = o.off ? 0 : rcNum(o.qty) * rcNum(o.price);
         return `<tr class="${o.off ? 'off' : ''}" data-rc-item="${p}">
-            <td class="c"><input type="checkbox" class="rc-chk" ${o.off ? '' : 'checked'} data-rc-on="item:${p}" aria-label="${escAttr(C('rcColOn'))}" /></td>
-            <td>${rcEdHtml(p, 'code', o.code, '', C('rcColCode'))}</td>
+            <td><div class="rc-code"><input type="checkbox" class="rc-chk" ${o.off ? '' : 'checked'} data-rc-on="item:${p}" aria-label="${escAttr(C('rcColOn'))}" title="${escAttr(C('rcColOn'))}" />${rcEdHtml(p, 'code', o.code, '', C('rcColCode'))}</div></td>
             <td>${rcEdHtml(p, 'name', o.name, 'nm', C('rcOwnerColName'))}</td>
             <td class="n">${rcEdHtml(p, 'qty', o.qty, 'num', C('rcColQty'))}</td>
             <td class="n">${rcEdHtml(p, 'price', o.price, 'num', C('rcOwnerColPrice'))}</td>
             <td class="n amt"><span data-rc-amt="${p}">${nf2f.format(amt)}</span></td>
-            <td>${rcEdHtml(p, 'memo', o.memo, 'memo', C('rcColRemark'))}</td>
-            <td class="c">${o.added ? `<button type="button" class="rc-del" data-rc-del="item:${p}" aria-label="${escAttr(t('facDelRow'))}">×</button>` : ''}</td>
+            <td><div class="rc-memo">${rcEdHtml(p, 'memo', o.memo, 'memo', C('rcColRemark'))}${o.added ? `<button type="button" class="rc-del" data-rc-del="item:${p}" aria-label="${escAttr(t('facDelRow'))}" title="${escAttr(t('facDelRow'))}">×</button>` : ''}</div></td>
           </tr>`;
       }).join('');
       const sum = I.owner.reduce((s, o) => s + (o.off ? 0 : rcNum(o.qty) * rcNum(o.price)), 0);
       return `<div class="fac-est rc-detail">
           <div class="fac-est-scale">${t('rcOwnerUnit')}</div>
-          <table class="dt fac-est-tbl rc-tbl" style="--gap:7.5px">
-            <colgroup><col style="width:34px"><col style="width:52px"><col><col style="width:84px"><col style="width:120px"><col style="width:110px"><col style="width:40%"><col style="width:22px"></colgroup>
-            <thead><tr><th>${C('rcColOn')}</th><th>${C('rcColCode')}</th><th>${C('rcOwnerColName')}</th><th class="n">${C('rcColQty')}</th><th class="n">${C('rcOwnerColPrice')}</th><th class="n">${C('rcColAmt')}</th><th>${C('rcColRemark')}</th><th></th></tr></thead>
-            <tbody>${rows}<tr class="sum"><td></td><td colspan="4">${C('rcSum')}</td><td class="n" data-rc-dsum="@owner">${nf2f.format(sum)}</td><td colspan="2"></td></tr></tbody>
+          <table class="dt fac-est-tbl rc-tbl" style="--gap:8.5px">
+            <colgroup><col style="width:8.2%"><col style="width:25.9%"><col style="width:7.9%"><col style="width:12%"><col style="width:9%"><col></colgroup>
+            <thead><tr><th>${C('rcColCode')}</th><th>${C('rcOwnerColName')}</th><th class="n">${C('rcColQty')}</th><th class="n">${C('rcOwnerColPrice')}</th><th class="n">${C('rcColAmt')}</th><th>${C('rcColRemark')}</th></tr></thead>
+            <tbody>${rows}<tr class="sum"><td colspan="4">${C('rcSum')}</td><td class="n amt" data-rc-dsum="@owner">${nf2f.format(sum)}</td><td></td></tr></tbody>
           </table>
           <button type="button" class="fac-add" data-rc-add="item:@owner">+ ${t('rcAddItem')}</button>
         </div>`;
