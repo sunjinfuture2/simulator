@@ -909,9 +909,11 @@
     .dt.fac .fac-rate .u::after { bottom: 0.145em; }
     .dt.fac .fac-rate .u input { width: 3em; }
     .dt.fac .fac-manual { display: inline-flex; align-items: center; margin-top: 35.6px; font-size: 13px; font-weight: 400; color: var(--g60); cursor: pointer; line-height: 16.3px; }
-    .dt.fac .fac-manual input { appearance: none; -webkit-appearance: none; width: 13.9px; height: 13.9px; border: var(--hair) solid var(--g60); background: #fff; margin: 0 4.5px 0 0; position: relative; cursor: pointer; }
-    .dt.fac .fac-manual input:checked { background: var(--k100); border-color: var(--k100); }
-    .dt.fac .fac-manual input:checked::after { content: ""; position: absolute; left: 4px; top: 1px; width: 3.5px; height: 7.5px; border: solid #fff; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+    .dt.fac .fac-manual input, .dt.fac .fac-on { appearance: none; -webkit-appearance: none; flex: none; width: 13.9px; height: 13.9px; border: var(--hair) solid var(--g60); background: #fff; margin: 0 4.5px 0 0; position: relative; cursor: pointer; }
+    .dt.fac .fac-manual input:checked, .dt.fac .fac-on:checked, .fac-basis-opt input:checked, .dt.fac .rc-chk:checked { background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M14.8 45.7 39.5 70.4 84.9 24.8' fill='none' stroke='%23fff' stroke-width='7.1' stroke-linejoin='miter' stroke-linecap='butt'/%3E%3C/svg%3E") center / 100% 100% no-repeat; border-color: #000; }
+    .dt.fac .fac-on { margin-right: 7px; }
+    .dt.fac .fac-lab-t { display: inline-flex; align-items: center; min-width: 0; }
+
     .dt.fac .fac-val { font-size: 19px; font-weight: 400; color: var(--g60); line-height: 25.7px; white-space: nowrap; display: inline-flex; align-items: baseline; }
     .dt.fac .fac-val .u { font-size: 19px; color: var(--k100); line-height: 25.7px; }
     .dt.fac .fac-val .u input { width: 2.6em; }
@@ -975,8 +977,8 @@
     .fac-basis-opt { display: inline-flex; align-items: center; font-size: 15px; font-weight: 500; color: var(--ga0); cursor: pointer; line-height: 20px; white-space: nowrap; }
     .fac-basis-opt input, .dt.fac .rc-chk { appearance: none; -webkit-appearance: none; flex: none; width: 13.9px; height: 13.9px; border: var(--hair) solid var(--g60); background: #fff; margin: 0; position: relative; cursor: pointer; }
     .fac-basis-opt input { margin-right: 7px; }
-    .fac-basis-opt input:checked, .dt.fac .rc-chk:checked { background: var(--k100); border-color: var(--k100); }
-    .fac-basis-opt input:checked::after, .dt.fac .rc-chk:checked::after { content: ""; position: absolute; left: 4px; top: 1px; width: 3.5px; height: 7.5px; border: solid #fff; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+
+
     .fac-basis-opt.on { color: var(--k100); font-weight: 700; }
     .fac-basis-opt .amt { margin-left: 8px; font-weight: 500; color: var(--ga0); font-variant-numeric: tabular-nums; }
     .fac-basis-opt.on .amt { color: var(--g60); }
@@ -989,7 +991,7 @@
     .dt.fac .fac-lab + .fac-toggles { margin-top: 20px; }
     .dt.fac .fac-del { font: inherit; font-size: 13px; color: var(--ga0); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
     .dt.fac .fac-del:hover { color: var(--red); }
-    .dt.fac tr.fac-row.off .fac-lab, .dt.fac tr.fac-row.off .fac-rate, .dt.fac tr.fac-row.off td > .fac-val, .dt.fac tr.fac-row.off .fac-note { opacity: .36; }
+    .dt.fac tr.fac-row.off .fac-lab-t, .dt.fac tr.fac-row.off .fac-rate, .dt.fac tr.fac-row.off td > .fac-val, .dt.fac tr.fac-row.off .fac-note { opacity: .36; }
     .dt.fac tr.fac-add-row td { padding: 12px 0 13px; }
     .dt.fac .fac-add { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border: 1px dashed var(--gcc); background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: var(--g60); line-height: 1; white-space: nowrap; cursor: pointer; }
     .dt.fac .fac-add:hover { color: var(--k100); border-color: var(--g77); }
@@ -1981,8 +1983,8 @@
       facCustomLogicDirect: { ko: '추가 항목 — 고정 금액, 직접공사비에 합산(설계/감리·공통비·예비비 적용)', en: 'Added item — fixed amount in direct cost (design/supervision, overhead and contingency apply)' },
       facCustomLogicExtra: { ko: '추가 항목 — 고정 금액, 공통비·예비비 없이 별도 합산', en: 'Added item — fixed amount added separately (no overhead or contingency)' },
       facDelRow: { ko: '삭제', en: 'Delete' },
-      facilityDescRatio: { ko: '[비례견적] 「공종별 개략공사비 산정보고서」(2026.11.17)의 공종별 직접공사비를 연면적(건축·구조·통신·소방)과 총 수전(기계·전기)에 비례 연동해 {mode} 기준 한 열로 산출합니다. 직접공사비 아래에 설계/감리 4%·직접공사 공통비 12%·예비비 20%를 가산하고, 지반조사용역(0.80억)은 공통비·예비비 없이 별도 합산합니다. 행마다 적용 여부·단가·금액(수동 전환)을 바꿀 수 있고, 행을 추가할 수 있습니다. 각 공종의 근거는 행마다 펼쳐 볼 수 있습니다.', en: '[Proportional estimate] Direct cost by trade from the detailed cost estimate (2026-11-17) is scaled with floor area (architecture, structure, telecom, fire) and total power (mechanical, electrical) in a single {mode} column. Design/supervision 4%, overhead 12% and contingency 20% are added below direct cost; the geotechnical service (0.80) is added separately. Each row can be included or excluded, re-rated or overridden, and rows can be added. Expand a row to see its basis.' },
-      facilityDescRough: { ko: '[개략검토단가] {title} — 공종별 내역(수량 × 단가)을 합산한 시설 구축예산 공급가(VAT 별도)를 시설 CAPEX로 반영합니다. 처음에는 요약이 보이고, 분야를 펼치면 품목별 수량·단가·근거를 바로 수정하거나 제외·추가할 수 있습니다. 같은 양식의 엑셀을 올리면 내용이 그대로 반영되고, 현재 내용을 같은 양식의 엑셀·PDF로 내려받을 수 있습니다.', en: '[Rough-order estimate] {title} — the facility budget at supply price (excl. VAT), summed from itemized quantities × unit prices, is used as facility CAPEX. The summary shows first; expand a discipline to edit, exclude or add items. Upload a workbook in the same format to load it, and download the current content as Excel or PDF in the same layout.' },
+      facilityDescRatio: { ko: '「공종별 개략공사비 산정보고서」(2026.11.17)의 공종별 직접공사비를 연면적(건축·구조·통신·소방)과 총 수전(기계·전기)에 비례 연동해 {mode} 기준 한 열로 산출합니다.<br>직접공사비 아래에 설계/감리 4%·직접공사 공통비 12%·예비비 20%를 가산하고, 지반조사용역(0.80억)은 공통비·예비비 없이 별도 합산합니다.', en: 'Direct cost by trade from the detailed cost estimate (2026-11-17) is scaled with floor area (architecture, structure, telecom, fire) and total power (mechanical, electrical) in a single {mode} column.<br>Design/supervision 4%, overhead 12% and contingency 20% are added below direct cost; the geotechnical service (0.80) is added separately without overhead or contingency.' },
+      facilityDescRough: { ko: '개략검토단가는 같은 양식의 엑셀을 올리면 내용이 그대로 반영되고, 현재 내용을 같은 양식의 엑셀·PDF로 내려받을 수 있습니다.', en: 'Upload a workbook in the same format to load the rough-order estimate, and download the current content as Excel or PDF in the same layout.' },
       tipFacilityRough: { ko: '분야별 금액 = Σ 수량 × (장비 공급단가 + 시공·설치단가). 시설 직접공사비 → 종합현장경비 → 일반관리·이윤 → 도급공사비 → 발주자 부대비(설계·감리·기타) → 시설 예비비 순으로 가산한 시설 구축예산 공급가(VAT 별도)가 시설 CAPEX입니다. IT 구축 내역은 참고용이며 합계에 넣지 않습니다.', en: 'Discipline amount = Σ qty × (supply price + install price). Facility direct cost → site overhead → G&A and profit → contract cost → owner costs (design, supervision, other) → contingency gives the facility budget at supply price (excl. VAT), used as facility CAPEX. IT build items are for reference and not in the total.' },
       rcUploadBtn: { ko: '엑셀 업로드', en: 'Upload Excel' },
       rcXlsxBtn: { ko: '엑셀', en: 'Excel' },
@@ -2203,9 +2205,9 @@
       facModeHintBoth: { ko: '신축 전력동(700㎡) 병행 · 리모델링 견적에 신축 고정분(건축 40 · 소방 16억)을 합쳐 한 열로 표시', en: 'With the new 700㎡ power building · remodel estimate plus the fixed new-build portion (architecture 4.0 · fire 1.6B) shown in one column' },
       facModeHintRoughRemodel: { ko: '개략검토단가(엑셀) 리모델링 기준 · 신축 전용 {n}개 항목(토공·골조·외피 등 {amt}) 제외', en: 'Rough-order estimate, remodel basis · {n} new-build-only items ({amt}: earthworks, frame, envelope) excluded' },
       facModeHintRoughBoth: { ko: '개략검토단가(엑셀) 신축 기준 · 엑셀 내역 전체 반영', en: 'Rough-order estimate, new-build basis · whole workbook applied' },
-      rcModeRemodel: { ko: '[리모델링 기준] 기존 건물을 활용하는 것으로 보고 신축 전용 항목 {n}개(토공·흙막이·골조·외피 등 직접비 {amt})를 자동으로 뺐습니다(신축 기준 합계 {nb}). 분야를 펼쳐 다시 체크하면 포함되며, 적용 체크는 공사 방식(리모델링·신축)별로 따로 기억합니다.', en: '[Remodel basis] The existing building is reused, so {n} new-build-only items (earthworks, shoring, frame, envelope — {amt} direct) are excluded automatically (new-build total {nb}). Tick them in the discipline detail to include them; ticks are kept separately per works mode.' },
-      rcModeRemodelNone: { ko: '[리모델링 기준] 신축 전용으로 제외된 항목이 없습니다. 리모델링에 필요 없는 항목은 분야를 펼쳐 체크를 풀어 주세요(공사 방식별로 따로 기억).', en: '[Remodel basis] No new-build-only items are excluded. Untick items not needed for a remodel in the discipline detail (kept per works mode).' },
-      rcModeBoth: { ko: '[신축 기준] 엑셀 내역 전체를 반영합니다. 왼쪽 「시설 공사 방식」을 리모델링으로 바꾸면 신축 전용 항목(토공·흙막이·골조·외피)이 자동으로 빠집니다.', en: '[New-build basis] The whole workbook is applied. Switch “Facility works” to Remodel to drop new-build-only items (earthworks, shoring, frame, envelope) automatically.' },
+      rcModeRemodel: { ko: '[리모델링 기준] 기존 건물을 활용하는 것으로 보고 신축 전용 항목 {n}개(토공·흙막이·골조·외피 등 직접비 {amt})를 자동으로 뺐습니다(신축 기준 합계 {nb}).', en: '[Remodel basis] The existing building is reused, so {n} new-build-only items (earthworks, shoring, frame, envelope — {amt} direct) are excluded automatically (new-build total {nb}).' },
+      rcModeRemodelNone: { ko: '[리모델링 기준] 신축 전용으로 제외된 항목이 없습니다.', en: '[Remodel basis] No new-build-only items are excluded.' },
+      rcModeBoth: { ko: '[신축 기준] 엑셀 내역 전체를 반영합니다.', en: '[New-build basis] The whole workbook is applied.' },
       rcNbTag: { ko: '신축 전용', en: 'New build only' },
       rateNewbuildLabel: { ko: '신축 전력동 고정분', en: 'New power bldg (fixed)' },
       facNbAdd: { ko: '신축 전력동 고정분 {v} 포함', en: 'incl. fixed {v} for the new power building' },
@@ -6092,7 +6094,7 @@
         : '';
       return `<div class="fac-basis" role="group" aria-label="${escAttr(t('facBasisAria'))}">${opt('ratio', t('facBasisRatio'), ratioTotal)}${opt('rough', t('facBasisRough'), roughTotal)}${tools}</div>`;
     }
-    function facOnBoxHtml(attr, off) { return `<label class="fac-manual"><input type="checkbox" ${off ? '' : 'checked'} ${attr} />${t('facOnToggle')}</label>`; }
+    function facOnBoxHtml(attr, off) { return `<input type="checkbox" class="fac-on" ${off ? '' : 'checked'} ${attr} aria-label="${escAttr(t('facOnToggle'))}" title="${escAttr(t('facOnToggle'))}" />`; }
     function facExpandBtnHtml(id, open) {
       return `<button type="button" class="fac-expand ${open ? 'open' : ''}" data-fac-expand="${id}" aria-expanded="${open ? 'true' : 'false'}"><span class="cx-tri"></span><span class="txt">${open ? t('facExpandClose') : t('facExpandOpen')}</span></button>`;
     }
@@ -6148,7 +6150,7 @@
         const mk = `${modelKey}:${row.def.key}`;
         const manual = (state.spaceMode === 'base' || row.def.custom) ? '' : `<label class="fac-manual"><input type="checkbox" ${model.manual[row.def.key] ? 'checked' : ''} data-fac-manual="${mk}" />${t('facManualToggle')}</label>`;
         const del = row.def.custom ? `<button type="button" class="fac-del" data-fac-del="${mk}">${t('facDelRow')}</button>` : '';
-        return `<div class="fac-toggles">${facOnBoxHtml(`data-fac-on="${mk}"`, row.off)}${manual}${del}</div>`;
+        return (manual || del) ? `<div class="fac-toggles">${manual}${del}</div>` : '';
       };
       const noteCell = row => {
         const def = row.def;
@@ -6171,8 +6173,8 @@
         const open = facOpen.has(id);
         const detail = FAC_EST[row.def.est] ? `<tr class="fac-detail-row ${open ? '' : 'hidden'}" data-fac-detail="${id}"><td colspan="4">${facEstHtml(row.def, row)}</td></tr>` : '';
         const lab = row.def.custom
-          ? `<div class="fac-lab"><input type="text" class="fac-name" value="${escAttr(row.def.labelKo || '')}" placeholder="${escAttr(t('facCustomName'))}" data-fac-name="${id}" aria-label="${escAttr(t('facCustomName'))}" />${facKindBadge(row.def)}</div>`
-          : `<div class="fac-lab">${labelOf(row.def)}${facKindBadge(row.def)}</div>`;
+          ? `<div class="fac-lab">${facOnBoxHtml(`data-fac-on="${id}"`, row.off)}<span class="fac-lab-t"><input type="text" class="fac-name" value="${escAttr(row.def.labelKo || '')}" placeholder="${escAttr(t('facCustomName'))}" data-fac-name="${id}" aria-label="${escAttr(t('facCustomName'))}" />${facKindBadge(row.def)}</span></div>`
+          : `<div class="fac-lab">${facOnBoxHtml(`data-fac-on="${id}"`, row.off)}<span class="fac-lab-t">${labelOf(row.def)}${facKindBadge(row.def)}</span></div>`;
         return `
         <tr class="fac-row ${open ? 'open' : ''} fac-${row.group} ${row.off ? 'off' : ''}" data-fac-row="${id}">
           <td class="fac-cat">
@@ -6306,9 +6308,9 @@
         return `
         <tr class="fac-row ${it ? 'fac-itcapex' : 'fac-direct'} ${open ? 'open' : ''} ${d.off ? 'off' : ''}" data-fac-row="${id}">
           <td class="fac-cat">
-            <div class="fac-lab">${lab}<span class="tag-box">${it ? t('rcItTag') : t('rcItemCount', { n: d.items.filter(i2 => !i2.off).length })}</span></div>
+            <div class="fac-lab">${facOnBoxHtml(`data-rc-on="disc:${d.key}"`, d.off)}<span class="fac-lab-t">${lab}<span class="tag-box">${it ? t('rcItTag') : t('rcItemCount', { n: d.items.filter(i2 => !i2.off).length })}</span></span></div>
             ${it ? `<div class="fac-rate"><label>${t('rcItContLabel')}</label><span class="u"><input type="number" min="0" max="100" step="0.5" value="${+rcNum(I.itCont.pct).toFixed(2)}" data-rc-pct="itCont" aria-label="${escAttr(t('rcItContLabel'))}" /></span><span class="fac-unit">%</span></div>` : ''}
-            <div class="fac-toggles">${facOnBoxHtml(`data-rc-on="disc:${d.key}"`, d.off)}${d.added ? `<button type="button" class="fac-del" data-rc-del="disc:${d.key}">${t('facDelRow')}</button>` : ''}</div>
+            ${d.added ? `<div class="fac-toggles"><button type="button" class="fac-del" data-rc-del="disc:${d.key}">${t('facDelRow')}</button></div>` : ''}
           </td>
           <td><span class="fac-val" data-rc-val="disc:${d.key}">${rcE(x.sum)}</span><span class="fac-auto">${d.off ? t('facOffCell') : (it ? t('rcRefCell') : t('rcSumCell'))}</span></td>
           <td><span class="fac-val" ${it ? '' : `data-rc-share="disc:${d.key}"`}>${it ? '–' : share(x.sum)}</span></td>
@@ -6325,9 +6327,8 @@
         return `
         <tr class="fac-row fac-overhead ${o.off ? 'off' : ''}" data-fac-row="rc:ind:${key}">
           <td class="fac-cat">
-            <div class="fac-lab">${t(labelKey)}<span class="tag-box">${t('kindPct')}</span></div>
+            <div class="fac-lab">${facOnBoxHtml(`data-rc-on="ind:${key}"`, o.off)}<span class="fac-lab-t">${t(labelKey)}<span class="tag-box">${t('kindPct')}</span></span></div>
             <div class="fac-rate"><label>${t(baseKey)}</label><span class="u"><input type="number" min="0" max="100" step="0.5" value="${+rcNum(o.pct).toFixed(2)}" data-rc-pct="${key}" aria-label="${escAttr(t(labelKey) + ' (%)')}" /></span><span class="fac-unit">%</span></div>
-            <div class="fac-toggles">${facOnBoxHtml(`data-rc-on="ind:${key}"`, o.off)}</div>
           </td>
           <td><span class="fac-val" data-rc-val="ind:${key}">${rcE(amount)}</span><span class="fac-auto">${o.off ? t('facOffCell') : t('facAutoCell')}</span></td>
           <td><span class="fac-val" data-rc-share="ind:${key}">${share(amount)}</span></td>
@@ -6389,7 +6390,7 @@
       const modeLabel = rough ? t('facRoughBadge') : (state.spaceMode === 'base' ? t('facManualBadge') : t('facAutoBadge'));
       const extraBadge = state.activeView === 'compare' ? `<span class="tag-box" style="margin-left:5.4px">${modelName}</span>` : '';
       const desc = rough
-        ? t('facilityDescRough', { title: escAttr([roughCapex.title, roughCapex.caseName ? `Case ${roughCapex.caseName}` : ''].filter(Boolean).join(' · ')) }) + ` <span data-rc-mode-note>${rcModeNoteHtml()}</span>`
+        ? t('facilityDescRough', { title: escAttr([roughCapex.title, roughCapex.caseName ? `Case ${roughCapex.caseName}` : ''].filter(Boolean).join(' · ')) }) + `<br><span data-rc-mode-note>${rcModeNoteHtml()}</span>`
         : t('facilityDescRatio', { mode: isRemodelOnly() ? t('facModeRemodel') : t('facModeBoth') });
       return `
         <section class="sec mt-163 fac-sec" data-fac-panel="${modelKey}">
