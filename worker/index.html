@@ -146,8 +146,8 @@
     }
     .btn-reset svg { width: 36px; height: 36px; display: block; }
     .brand-ko-row .btn-reset { margin-left: 12px; }
-    .btn-export { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; color: var(--k100); position: relative; top: 0.5px; margin-left: 8px; }
-    .btn-export svg { width: 36px; height: 36px; display: block; }
+    .btn-export { width: 37.8px; height: 37.8px; display: inline-flex; align-items: center; justify-content: center; color: var(--k100); position: relative; top: 0.5px; margin-left: 8px; }
+    .btn-export svg { width: 37.8px; height: 37.8px; display: block; }
     .btn-export:hover { color: var(--g60); }
     .btn-reset:hover { color: var(--g60); }
     .btn-reset.spin svg { animation: resetSpin .55s cubic-bezier(.4, 0, .2, 1); }
@@ -1353,7 +1353,7 @@
             </svg>
           </button>
           <button type="button" class="btn-export" data-open-export title="내보내기" aria-label="내보내기">
-            <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter">
+            <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.81" stroke-linecap="butt" stroke-linejoin="miter">
               <path d="M18 6.5 H3 V33 H29.5 V18"/>
               <path d="M21.5 3 H33 V14.5"/>
               <path d="M33 3 L16.4 19.6"/>
@@ -12222,7 +12222,7 @@ const PODFIN = (function () {
     return `
       <div class="fin-kpis remote"><div class="sg-inner" id="pfinKpis${id}"></div><button type="button" class="sg-toggle" aria-label="${L('접기/펴기', 'Collapse/expand')}" title="${L('접기/펴기', 'Collapse/expand')}"></button></div>
       <section class="sec fin-title">
-        ${secHead(L('재무구조 · 주주수익률 (레버리지 반영)', 'Financing & equity returns (levered)') + (typeof infoIcon === 'function' ? infoIcon(t('tipFinance'), L('재무구조 · 주주수익률', 'Financing & equity returns'), true) : ''), { tri: false, tools: `<button type="button" class="lnk muted" data-export-cf-xlsx>${L('현금흐름표 Excel', 'Cash flow Excel')} ↓</button><button type="button" class="lnk muted" data-export-cf-pdf>${L('현금흐름표 PDF', 'Cash flow PDF')} ↓</button>` })}
+        ${secHead(L('재무구조 · 주주수익률 (레버리지 반영)', 'Financing & equity returns (levered)') + (typeof infoIcon === 'function' ? infoIcon(t('tipFinance'), L('재무구조 · 주주수익률', 'Financing & equity returns'), true) : ''), { tri: false })}
         <div class="sec-desc">${L('좌측 입력값으로 산출된 CAPEX·매출·운영비·감가상각에 조달구조와 법인세를 얹어 계산된 주주 관점 수익률. SU 수·환율·단가·가동률을 바꾸면 즉시 반영됩니다.', 'Shareholder returns computed by applying the funding structure and corporate tax to the capex, revenue, operating cost and depreciation produced by the inputs at left. Updates instantly with SU count, FX, rates and utilization.')}</div>
         <div class="chips"><span id="pfinChips${id}" style="display:contents"></span><span id="pfinFlags${id}" style="display:contents"></span></div>
         <div class="fin-assume" id="pfinAssume${id}"></div>
