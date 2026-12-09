@@ -592,6 +592,8 @@
     .sys-card .sys-name::placeholder { color: var(--gcc); font-weight: 500; }
     .sys-card .sys-name:focus { outline: none; border-bottom-color: var(--k100); }
     .sys-blank-note { margin-top: 10px; font-size: 13px; color: var(--red); line-height: 16.3px; }
+    /* 입력 전 칸은 대시(—) 없이 주황 밑줄만 보인다 (placeholder 는 밑줄 폭 계산용으로만 둔다) */
+    .sys-card .u > input::placeholder { color: transparent; opacity: 0; }
     .sys-sub .u.sm input, .sys-title .u.sm input, .sys-capex .u.sm input { font-size: inherit; font-weight: 600; color: var(--k100); }
     .sys-sub .u.sm { margin: 0 1px; }
     .sys-card .su-big.card-count { margin-top: 22px; margin-left: -3px; display: flex; align-items: baseline; }
