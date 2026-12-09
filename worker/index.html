@@ -695,7 +695,11 @@
     .s-group.neo-top .neo-disc .s-cols { margin-top: 18px; grid-template-columns: clamp(26%, var(--od, 50%), 74%) 1fr; }
     .s-group.neo-top .neo-disc .s-cols .s-col + .s-col { position: relative; padding-left: 18px; }
     .s-group.neo-top .neo-disc .s-cols .s-col + .s-col::before { content: ""; position: absolute; left: 0; top: 1.8px; width: var(--hair); height: 41.2px; background: var(--gcc); }
-    .neo-disc .neo-disc-avg { font-size: 15px; font-weight: 500; color: var(--g77); line-height: 20px; white-space: nowrap; }
+    .neo-disc .neo-disc-avg { display: inline-flex; align-items: baseline; font-size: 15px; font-weight: 500; color: var(--g77); line-height: 24.4px; white-space: nowrap; }
+    .neo-disc .neo-disc-avg .cap { font-size: 10px; font-weight: 500; color: var(--g77); margin-right: 5px; }
+    .neo-disc .neo-disc-avg b { font-size: 18px; font-weight: 600; color: var(--g60); }
+    /* 타사위탁 입력 묶음: 항목 이름을 '운영 방식' 제목과 같은 크기(18px)로 */
+    .s-group.neo-top .s-lab.md { font-size: 18px; line-height: 24.4px; }
     .neo-disc .s-col-lab { display: inline-flex; align-items: baseline; font-size: 14px; font-weight: 600; line-height: 17px; }
     .neo-disc .s-col.od .s-col-lab { color: var(--mix-od); }
     .neo-disc .s-col.y3 .s-col-lab { color: var(--mix-3y); }
@@ -1722,6 +1726,8 @@
       opModeCspHint: { ko: '당사가 GPU 클라우드를 직접 영업·운영합니다.<br>계약 포트폴리오(예약·온디맨드)와 할인율로 매출을 산출합니다.', en: 'We sell and operate the GPU cloud ourselves. Revenue follows the contract portfolio (reserve / on-demand) and discounts.' },
       opModeNeoHint: { ko: '타사 CSP 사업자에게 영업·운영을 위탁하고 당사는 인프라를 공급합니다.<br>공개 판매단가에서 위탁 사업자 판매수수료를 뺀 금액을 매출로 인식합니다.', en: 'Sales and operations are outsourced to a third-party CSP on our infrastructure. Revenue is the public list price less the operator commission.' },
       labelNeoPrice: { ko: 'GPU 고객 판매단가 (온디맨드)', en: 'GPU customer price (on-demand)' },
+      labelNeoPriceShort: { ko: 'GPU 판매단가', en: 'GPU price' },
+      tipNeoPriceLead: { ko: '고객에게 받는 온디맨드(약정 없이 쓴 만큼 내는 방식) 기준의 GPU 1개·1시간 판매단가입니다.', en: 'The on-demand (pay-as-you-go, no commitment) price charged to customers per GPU-hour.' },
       labelNeoMargin: { ko: '판매수수료', en: 'Sales commission' },
       labelNeoDiscount: { ko: '할인율 · 판매 비중', en: 'Discount · sales mix' },
       labelNeoDiscOD: { ko: '온디맨드 할인율', en: 'On-demand discount' },
@@ -1730,7 +1736,7 @@
       labelNeoOD: { ko: '온디맨드', en: 'On-demand' },
       labelNeo3Y: { ko: '3Y', en: '3Y' },
       labelNeoMixW: { ko: '판매 비중 (합 10)', en: 'Sales mix (out of 10)' },
-      neoDiscHint: { ko: '평균 할인율 {e}%', en: 'Blended discount {e}%' },
+      neoDiscHint: { ko: '<span class="cap">평균 할인율</span><b>{e}%</b>', en: '<span class="cap">Blended discount</span><b>{e}%</b>' },
       labelNeoNet: { ko: '순단가', en: 'Net rate' },
       neoNetSub: { ko: '판매단가 ${p} − 평균 할인 {d}% = ${s} · 판매수수료 {m}% 차감 = 순단가 ${n}', en: 'List ${p} − {d}% blended discount = ${s} · less {m}% commission = net ${n}' },
       tipPriceIndex: { ko: 'B300 온디맨드 판매단가는 Silicon Data의 「Silicon Index · B300」을 추종합니다 (silicondata.com/products/silicon-index/b300).\n· 여러 클라우드·GPU 임대 사업자의 시간당 임대료를 수집해 사양 차이를 표준화한 뒤 하루 단위로 산출하는 GPU 임대료 지수입니다.\n· 같은 회사의 GPU 임대료 지수는 블룸버그 터미널 등 금융 정보 단말에 공급되어, 개별 사업자 호가가 아닌 시장 기준가로 인용됩니다.\n· 기본 단가는 Rental Price Index의 최신 공시값을 따릅니다. 직접 입력한 단가는 이 시나리오에 적용되고, 기본값 버튼으로 최신 공시값을 복원합니다.', en: 'The B300 on-demand price tracks Silicon Data\'s "Silicon Index · B300" (silicondata.com/products/silicon-index/b300).\n· A GPU rental index computed daily from hourly rental prices collected across many cloud and GPU rental providers, normalised for spec differences.\n· The same firm\'s GPU rental indices are distributed on Bloomberg Terminal and similar financial data platforms and are cited as a market benchmark rather than a single vendor quote.\n· The default follows the latest published Rental Price Index. Edit the price for this scenario or use Reset to restore the latest index.' },
@@ -7636,7 +7642,7 @@
       const neoHtml = `
         <section class="s-group neo-top last" data-views="superpod,compare">
           <div class="s-row">
-            <span class="s-lab md">${t('labelNeoPrice')}${infoIcon(t('tipPriceIndex'), t('labelNeoPrice'), true)}</span>
+            <span class="s-lab md">${t('labelNeoPriceShort')}${infoIcon(t('tipNeoPriceLead') + '\n' + t('tipPriceIndex'), t('labelNeoPrice'), true)}</span>
             <span class="s-val"><span class="s-selwrap"><select class="s-sel" data-neo-key aria-label="${escAttr(t('labelNeoPrice'))}">${priceOpts}</select></span><span class="u"><input type="number" min="0" max="100" step="0.01" value="${priceVal}" data-input="neoPrice_${priceKey}" aria-label="${escAttr(t('labelNeoPrice'))}" /></span><span class="unit ins">$/GPU·h</span></span>
           </div>
           <div class="neo-disc" data-neo-disc style="--od:${neoMixOdPct()}%">
