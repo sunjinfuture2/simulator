@@ -993,6 +993,10 @@
     .dt.fac .fac-del:hover { color: var(--red); }
     .dt.fac tr.fac-row.off .fac-lab-t, .dt.fac tr.fac-row.off .fac-rate, .dt.fac tr.fac-row.off td > .fac-val, .dt.fac tr.fac-row.off .fac-note { opacity: .36; }
     .dt.fac tr.fac-add-row td { padding: 12px 0 13px; }
+    .dt.fac tr.fac-add-row:has(+ tr.fac-sub) td::after, .dt.fac tr.fac-add-row:has(+ tr.fac-sum) td::after, .dt.fac tr.fac-add-row:has(+ tr.fac-total) td::after { display: none; }
+    .dt.fac tr.fac-sub td:last-child::before, .dt.fac tr.fac-sum td:last-child::before, .dt.fac tr.fac-total td:last-child::before { right: 0; }
+    .dt.fac .fac-manual-row { margin-top: 16px; }
+    .dt.fac .fac-manual-row .fac-manual { margin-top: 0; }
     .dt.fac .fac-add { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border: 1px dashed var(--gcc); background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: var(--g60); line-height: 1; white-space: nowrap; cursor: pointer; }
     .dt.fac .fac-add:hover { color: var(--k100); border-color: var(--g77); }
     .dt.fac .fac-est .fac-add { margin-top: 12px; }
@@ -6187,9 +6191,12 @@
       };
       const toggles = row => {
         const mk = `${modelKey}:${row.def.key}`;
-        const manual = (state.spaceMode === 'base' || row.def.custom) ? '' : `<label class="fac-manual"><input type="checkbox" ${model.manual[row.def.key] ? 'checked' : ''} data-fac-manual="${mk}" />${t('facManualToggle')}</label>`;
         const del = row.def.custom ? `<button type="button" class="fac-del" data-fac-del="${mk}">${t('facDelRow')}</button>` : '';
-        return (manual || del) ? `<div class="fac-toggles">${manual}${del}</div>` : '';
+        return del ? `<div class="fac-toggles">${del}</div>` : '';
+      };
+      const manualBox = row => {
+        const mk = `${modelKey}:${row.def.key}`;
+        return (state.spaceMode === 'base' || row.def.custom) ? '' : `<div class="fac-manual-row"><label class="fac-manual"><input type="checkbox" ${model.manual[row.def.key] ? 'checked' : ''} data-fac-manual="${mk}" />${t('facManualToggle')}</label></div>`;
       };
       const noteCell = row => {
         const def = row.def;
@@ -6221,7 +6228,7 @@
             ${facRateInputs(modelKey, row.def, row.def.custom)}
             ${toggles(row)}
           </td>
-          <td>${valueCell(row)}</td>
+          <td>${valueCell(row)}${manualBox(row)}</td>
           <td><span class="fac-val" data-fac-share="${id}">${share(row.total)}</span></td>
           <td>${noteCell(row)}</td>
         </tr>${detail}`;
