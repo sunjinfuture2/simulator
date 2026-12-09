@@ -9464,10 +9464,12 @@
       if (main && f.docx) out.push({ kind: 'docx', name: rptFileName(base, 'docx') });
       if (main && f.pptx) out.push({ kind: 'pptx', name: rptFileName(base, 'pptx') });
       if (main && f.xlsx) out.push({ kind: 'xlsx', name: rptFileName(base, 'xlsx') });
-      if (main && EXP.pdf) {
-        const doc = f.docx || f.xlsx || !f.pptx;
-        if (doc) out.push({ kind: 'pdf', name: rptFileName(base, 'pdf') });
-        if (f.pptx) out.push({ kind: 'pdfSlide', name: rptFileName(doc ? expFileBase(src.m.title, ' (PPT)') : base, 'pdf') });
+      if (main && EXP.pdf) {   // 형식마다 그 모양대로의 PDF — 형식을 고르지 않았으면 보고서(Word) PDF
+        const kinds = [];
+        if (f.docx || !(f.pptx || f.xlsx)) kinds.push(['pdf', ' (Word)']);
+        if (f.pptx) kinds.push(['pdfSlide', ' (PPT)']);
+        if (f.xlsx) kinds.push(['pdfSheet', ' (Excel)']);
+        kinds.forEach(([kind, tag]) => out.push({ kind, name: rptFileName(kinds.length > 1 ? expFileBase(src.m.title, tag) : base, 'pdf') }));
       }
       if (rc) {
         const rb = expPrefix() + rcFileBase();
@@ -9922,7 +9924,7 @@
     }
 
     // ---- Excel(.xlsx) — 가이드 양식: 눈금선 없음 · 남색 머리글 · 줄무늬 · 장별 시트. 숫자는 실제 숫자 셀 ----
-    function expXlsx(model) {
+    function expXlsx(model, grids) {   // grids: 배열을 주면 시트별 배치(열 너비 · 줄 · 칸 서식)를 담아 준다 — 시트 PDF가 쓴다
       const en = state.lang === 'en';
       const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
       const INK = '20324A';
@@ -9959,16 +9961,16 @@
         const linesOf = (txt, w) => String(txt).split('\n').reduce((s, part) => s + Math.max(1, Math.ceil(units(part) / Math.max(4, w - 2))), 0);
         const rows = [], merges = [];
         const addRow = (h, cells) => { rows.push({ h, cells }); return rows.length; };
-        const merge = (r, a, b) => { if (b > a) merges.push(`${colLetter(a)}${r}:${colLetter(b)}${r}`); };
+        const merge = (r, a, b) => { if (b > a) { merges.push(`${colLetter(a)}${r}:${colLetter(b)}${r}`); (rows[r - 1].span || (rows[r - 1].span = {}))[a] = b; } };
         // 한 줄 전체를 같은 바탕으로 — cells: [{ c, v, o }] (비어 있는 칸도 바탕 유지)
         const fullRow = (h, items, bg) => {
           const cells = [];
-          for (let c = 0; c < N; c++) { const it = items.find(x => x.c === c); cells.push(it ? { c, v: it.v, n: it.n, s: xf({ ...it.o, fill: bg }) } : { c, s: xf({ fill: bg }) }); }
+          for (let c = 0; c < N; c++) { const it = items.find(x => x.c === c); cells.push(it ? { c, v: it.v, n: it.n, d: it.d, o: { ...it.o, fill: bg }, s: xf({ ...it.o, fill: bg }) } : { c, o: { fill: bg }, s: xf({ fill: bg }) }); }
           return addRow(h, cells);
         };
         addRow(8, []);
-        addRow(24, [{ c: 0, v: `${base} · ${sheet.name}`, s: xf({ sz: 16, b: true, color: '17365D' }) }]);
-        addRow(16, [{ c: 0, v: `${model.ymd} · ${en ? 'exported from the AI Data Center revenue simulator' : 'AI Data Center 수익구조 시뮬레이션에서 내보냄'}${model.sub2 ? ' · ' + model.sub2 : ''}`, s: xf({ sz: 10, color: '617188' }) }]);
+        addRow(24, [{ c: 0, v: `${base} · ${sheet.name}`, o: { sz: 16, b: true, color: '17365D' }, s: xf({ sz: 16, b: true, color: '17365D' }) }]);
+        addRow(16, [{ c: 0, v: `${model.ymd} · ${en ? 'exported from the AI Data Center revenue simulator' : 'AI Data Center 수익구조 시뮬레이션에서 내보냄'}${model.sub2 ? ' · ' + model.sub2 : ''}`, o: { sz: 10, color: '617188' }, s: xf({ sz: 10, color: '617188' }) }]);
         const tableRows = (list, zebra0) => {
           let z = zebra0;
           const columnar = list.some(row => row.head);
@@ -9986,7 +9988,7 @@
               const solo = arr.length === 1 && (!Array.isArray(c) || c.filter(r => r != null && r !== '').length === 1) ? arr[0] : null;
               const o = { b: !!(row.bold || co.b || (solo && solo.b)), color: (solo && xlColor(solo.color)) || xlColor(co.color) || INK };
               const num = numOf(txt.trim());
-              if (num) items.push({ c: i, n: num.v, o: { ...o, fmt: num.fmt, h: columnar ? 'right' : 'left' } });
+              if (num) items.push({ c: i, n: num.v, d: txt.trim(), o: { ...o, fmt: num.fmt, h: columnar ? 'right' : 'left' } });
               else { items.push({ c: i, v: txt, o: { ...o, wrap: true } }); maxLines = Math.max(maxLines, linesOf(txt, w)); }
             });
             const r = fullRow(row.head ? Math.max(28, maxLines * 15 + 8) : Math.max(22, maxLines * 15 + 7), items, row.head ? '203D62' : (z ? 'F1F5F9' : null));
@@ -10006,11 +10008,12 @@
               const txt = cellText(b.runs || [b.text]);
               const o = b.type === 'note' ? { sz: 9, color: '617188', wrap: true } : b.type === 'sub' ? { sz: 10.5, b: true, wrap: true } : { sz: 10, wrap: true };
               const lines = linesOf(txt, spanW(0, N - 1) * (11 / (o.sz || 11)));
-              const rr = addRow(Math.max(b.type === 'sub' ? 22 : 18, lines * (o.sz + 3.5) + 6), [{ c: 0, v: txt, s: xf({ ...o, v: 'top' }) }]);
+              const rr = addRow(Math.max(b.type === 'sub' ? 22 : 18, lines * (o.sz + 3.5) + 6), [{ c: 0, v: txt, o, s: xf({ ...o, v: 'top' }) }]);
               merge(rr, 0, N - 1);
             }
           });
         });
+        if (grids) grids.push({ name: sheet.name, widths, rows });
         const data = rows.map((row, ri) => `<row r="${ri + 1}" ht="${Math.round(row.h * 100) / 100}" customHeight="1">${row.cells.map(c => {
           const ref = `${colLetter(c.c)}${ri + 1}`;
           if (c.n != null) return `<c r="${ref}" s="${c.s}"><v>${c.n}</v></c>`;
@@ -10037,6 +10040,103 @@
         { name: 'xl/styles.xml', data: styles },
         ...sheetData.map((d, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: d }))
       ], 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    }
+
+    // ---- Excel 시트 모양 그대로의 PDF — 시트 인쇄 설정(A4 가로 · 너비 맞춤 · 여백 0.5/0.6in)과 같은 배치, 시트마다 새 쪽 ----
+    async function expSheetPdf(model, pf, title) {
+      if (!pf) throw new Error('font');
+      const grids = [];
+      expXlsx(model, grids);
+      const used = { FR: new Map(), FB: new Map() };
+      const mw = expMeasurer(pf);
+      const W = 841.89, H = 595.28, MX = 36, MT = 43.2, MB = 43.2;
+      const n2 = v => (Math.round(v * 100) / 100).toString();
+      const rgb = hex => { const hx = (hex || '000000').replace('#', ''); return [0, 2, 4].map(i => n2(parseInt(hx.substr(i, 2), 16) / 255)).join(' '); };
+      const enc = (str, f) => {
+        const font = pf[f];
+        let hex = '';
+        for (const ch of String(str)) {
+          let cp = ch.codePointAt(0);
+          if (cp === 0xA0) cp = 0x20;
+          let g = font.cmap.get(cp);
+          if (g == null) g = font.cmap.get(0x3F) || 0;
+          used[f].set(g, cp);
+          hex += g.toString(16).padStart(4, '0');
+        }
+        return hex;
+      };
+      const wrap = (txt, f, sz, maxW) => {   // 띄어쓰기 단위로 줄바꿈, 한 낱말이 칸보다 길면 글자 단위
+        const out = [];
+        String(txt).split('\n').forEach(part => {
+          let line = '';
+          const put = wd => {
+            if (mw((line + wd).trimEnd(), f, sz) <= maxW) { line += wd; return; }
+            if (line) { out.push(line.trimEnd()); line = ''; put(wd); return; }
+            let cur = '';
+            for (const ch of wd) { if (cur && mw(cur + ch, f, sz) > maxW) { out.push(cur); cur = ch; } else cur += ch; }
+            line = cur;
+          };
+          (part.match(/\S+\s*|\s+/g) || ['']).forEach(put);
+          out.push(line.trimEnd());
+        });
+        return out;
+      };
+      const base = String(model.title).replace(/_\d{6,8}$/, '');
+      const pages = [];
+      grids.forEach(g => {
+        const N = g.widths.length;
+        const colPt = g.widths.map(w => w * 6 + 3.75);   // 열 너비(글자 수) → pt (Arial 11 기준)
+        const S = Math.min(1, (W - 2 * MX) / colPt.reduce((a, v) => a + v, 0));   // 너비 맞춤 배율
+        const xs = [MX];
+        colPt.forEach(v => xs.push(xs[xs.length - 1] + v * S));
+        const rws = g.rows.map(row => {
+          const texts = row.cells.filter(c => c.n != null || (c.v != null && c.v !== ''));
+          const filled = row.cells.find(c => c.o && c.o.fill);
+          const bg = filled ? filled.o.fill : null;
+          const lone = row.cells.length === 1;   // 제목 · 문단 줄: 시트 전체 너비
+          let h = row.h * S;
+          const cells = texts.map(c => {
+            const o = c.o || {};
+            const sz = (o.sz || 11) * S, f = o.b ? 'FB' : 'FR', pad = 3 * S;
+            const end = lone ? N - 1 : (row.span && row.span[c.c] != null ? row.span[c.c] : c.c);
+            const x = xs[c.c], w = xs[end + 1] - x;
+            const lines = c.n != null ? [c.d] : wrap(c.v, f, sz, w - 2 * pad);
+            h = Math.max(h, lines.length * sz * 1.32 + 5 * S);
+            return { x, w, pad, sz, f, lines, right: o.h === 'right', color: o.color || '20324A' };
+          });
+          return { h, bg, cells, keep: bg === 'E1E8F0' || bg === '203D62' };   // 섹션 제목 · 표 머리글은 다음 줄과 같은 쪽에
+        });
+        let page = null, y = 0;
+        const newPage = () => { page = { ops: [], sheet: g.name }; pages.push(page); y = MT; };
+        newPage();
+        rws.forEach((r, i) => {
+          let need = r.h, j = i;
+          for (; rws[j].keep && rws[j + 1]; j++) need += rws[j + 1].h;
+          if (j > i) for (let k = 1; k <= 2 && rws[j + k] && rws[j + k].cells.length && !rws[j + k].keep; k++) need += rws[j + k].h;   // 표가 한 줄만 남고 잘리지 않게
+          if (y + need > H - MB && y > MT) newPage();
+          if (!r.cells.length && !r.bg && y === MT && i > 0) return;   // 쪽 맨 위의 빈 줄은 건너뛴다
+          const ops = page.ops;
+          if (r.bg) ops.push(`${rgb(r.bg)} rg ${n2(MX)} ${n2(H - y - r.h)} ${n2(xs[N] - MX)} ${n2(r.h)} re f`);
+          r.cells.forEach(c => {
+            const lh = c.sz * 1.32;
+            let yy = y + (r.h - c.lines.length * lh) / 2;
+            c.lines.forEach(ln => {
+              if (ln) {
+                const x0 = c.right ? c.x + c.w - c.pad - mw(ln, c.f, c.sz) : c.x + c.pad;
+                ops.push(`BT /${c.f} ${n2(c.sz)} Tf ${rgb(c.color)} rg 1 0 0 1 ${n2(x0)} ${n2(H - (yy + lh * 0.5 + c.sz * 0.35))} Tm <${enc(ln, c.f)}> Tj ET`);
+              }
+              yy += lh;
+            });
+          });
+          y += r.h;
+        });
+      });
+      pages.forEach((pg, i) => {   // 바닥글: 문서 · 시트 이름, 쪽 번호
+        const left = `${base} · ${pg.sheet}`, right = `${i + 1} / ${pages.length}`;
+        pg.ops.push(`BT /FR 7.5 Tf ${rgb('8A97A8')} rg 1 0 0 1 ${n2(MX)} ${n2(22)} Tm <${enc(left, 'FR')}> Tj ET`);
+        pg.ops.push(`BT /FR 7.5 Tf ${rgb('8A97A8')} rg 1 0 0 1 ${n2(W - MX - mw(right, 'FR', 7.5))} ${n2(22)} Tm <${enc(right, 'FR')}> Tj ET`);
+      });
+      return pdfAssemble({ fonts: pf, used, pages: pages.map(pg => pg.ops), w: W, h: H, images: [], title });
     }
 
     // ---- 내보내기 창 ----
@@ -10140,6 +10240,7 @@
           else if (p.kind === 'pptx') blob = expPptx(getDeck());
           else if (p.kind === 'pdfSlide') blob = await expDeckPdf(getDeck(), pf, model.title);
           else if (p.kind === 'xlsx') blob = expXlsx(model);
+          else if (p.kind === 'pdfSheet') blob = await expSheetPdf(model, pf, model.title);
           else if (p.kind === 'rcXlsx') blob = rcBuildXlsx();
           else if (p.kind === 'rcPdf') blob = await buildReportPdf(rcBuildPdfModel());
           if (!blob) continue;
