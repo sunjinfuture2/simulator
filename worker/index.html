@@ -123,7 +123,7 @@
     /* =====================================================================
        헤더 (0 → 227)
        ===================================================================== */
-    .top { position: relative; height: 264px; border-bottom: 2px solid var(--k100); }
+    .top { position: relative; height: 282px; border-bottom: 2px solid var(--k100); }
     /* rev20: 상단 사이트 바 — 좌 SUNJIN 워드마크, 우 캡션 (좌우 24px) */
     .site-bar { position: absolute; left: 24px; right: 24px; top: 0; height: 67px; display: flex; align-items: center; justify-content: space-between; }
     .logo { display: inline-flex; align-items: center; height: 17px; color: var(--k100); }
@@ -242,7 +242,7 @@
        ===================================================================== */
     .dashboard-grid { display: flex; align-items: flex-start; position: relative; }
     /* 시안: x=517.5 사이드바 경계 헤어라인(#ccc 0.5) — 스크롤바 구현과 무관하게 항상 그린다 */
-    .app::before { content: ""; position: absolute; left: calc(var(--side-w) - var(--hair)); top: 264px; bottom: 0; width: var(--hair); background: var(--gcc); z-index: 6; pointer-events: none; } /* rev59: 고정 요약 카드(z 5) 위에 그려 경계선이 끊기지 않게 */
+    .app::before { content: ""; position: absolute; left: calc(var(--side-w) - var(--hair)); top: 282px; bottom: 0; width: var(--hair); background: var(--gcc); z-index: 6; pointer-events: none; } /* rev59: 고정 요약 카드(z 5) 위에 그려 경계선이 끊기지 않게 */
     .control-panel {
       flex: 0 0 var(--side-w); width: var(--side-w); position: sticky; top: 0; height: 100vh;
       overflow-y: auto; overflow-x: hidden; padding-left: var(--side-pad); overscroll-behavior: contain;
