@@ -694,9 +694,12 @@
     .s-group.neo-top .neo-disc { --mix-od: #64788c; --mix-3y: #b9ab94; }
     .s-group.neo-top .neo-disc .s-cols { margin-top: 18px; grid-template-columns: clamp(26%, var(--od, 50%), 74%) 1fr; }
     .s-group.neo-top .neo-disc .s-cols .s-col + .s-col { position: relative; padding-left: 18px; }
-    .s-group.neo-top .neo-disc .s-cols .s-col + .s-col::before { content: ""; position: absolute; left: 0; top: 1.8px; width: var(--hair); height: 41.2px; background: var(--gcc); }
+    .s-group.neo-top .neo-disc .s-cols .s-col + .s-col::before { content: ""; position: absolute; left: 0; top: 1.8px; bottom: -16px; width: var(--hair); background: var(--gcc); }
+    /* D) 가름선 근처를 잡아 끌어도 비율이 바뀌도록 하는 손잡이(가름선 좌우 9px, 바까지) */
+    .s-group.neo-top .neo-disc .s-cols { position: relative; }
+    .s-group.neo-top .neo-disc .neo-split { position: absolute; top: 0; bottom: -22px; left: calc(clamp(26%, var(--od, 50%), 74%) - 9px); width: 18px; cursor: ew-resize; touch-action: none; user-select: none; -webkit-user-select: none; z-index: 2; }
     .neo-disc .neo-disc-avg { display: inline-flex; align-items: baseline; font-size: 15px; font-weight: 500; color: var(--g77); line-height: 24.4px; white-space: nowrap; }
-    .neo-disc .neo-disc-avg .cap { font-size: 10px; font-weight: 500; color: var(--g77); margin-right: 5px; }
+    .neo-disc .neo-disc-avg .cap { font-size: 12px; font-weight: 500; color: var(--g77); margin-right: 5px; }
     .neo-disc .neo-disc-avg b { font-size: 18px; font-weight: 600; color: var(--g60); }
     /* 타사위탁 입력 묶음: 항목 이름을 '운영 방식' 제목과 같은 크기(18px)로 */
     .s-group.neo-top .s-lab.md { font-size: 18px; line-height: 24.4px; }
@@ -4370,6 +4373,27 @@
       document.querySelectorAll('[data-neo-w]').forEach(el => { el.textContent = neoMixW(el.dataset.neoW); });
       document.querySelectorAll('[data-neo-disc]').forEach(el => { el.style.setProperty('--od', `${neoMixOdPct()}%`); });
     }
+    document.addEventListener('pointerdown', e => {
+      const h = e.target instanceof Element ? e.target.closest('[data-neo-split]') : null;
+      if (!h || e.button > 0) return;
+      const box = h.closest('[data-neo-disc]');
+      const find = () => (box && box.isConnected ? box : document).querySelector('input[type="range"][data-input="neoMixOD"]');
+      const r0 = find();
+      if (!r0) return;
+      e.preventDefault();
+      const x0 = e.clientX, v0 = Number(r0.value) || 0, w = r0.getBoundingClientRect().width || 1, step = Number(r0.step) || 5;
+      const set = v => { const r = find(); if (r && Number(r.value) !== v) { r.value = String(v); r.dispatchEvent(new Event('input', { bubbles: true })); } };
+      const move = ev => set(Math.max(0, Math.min(100, Math.round((v0 + (ev.clientX - x0) / w * 100) / step) * step)));
+      const up = () => {
+        document.removeEventListener('pointermove', move);
+        document.removeEventListener('pointerup', up);
+        document.removeEventListener('pointercancel', up);
+        const r = find(); if (r) r.dispatchEvent(new Event('change', { bubbles: true }));
+      };
+      document.addEventListener('pointermove', move);
+      document.addEventListener('pointerup', up);
+      document.addEventListener('pointercancel', up);
+    });
     function neoUtil(s = state) { return Math.max(0, Math.min(100, Number(s.neoUtilPct) || 0)) / 100; }
     // rev58: CDU 증설 방식 — 'perSu'(SU당 운전 1 + 예비 1) | 'n1'(부지 전체 운전 N + 예비 1)
     function applyCduMode(mode) {
@@ -4680,9 +4704,10 @@
     // 숫자 입력칸 폭을 값 길이에 맞춘다 (시안: 값 아래 오렌지 밑줄 = 글자 폭)
     let _measureCtx = null;
     // rev39: 천 단위 쉼표 — 1,000 이상이 될 수 있는 숫자 입력은 text 입력으로 바꾸고 포커스가 없을 때 쉼표를 넣는다 (입력값 파싱은 쉼표 제거)
+    const _commaFmt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
     function fmtComma(n) {
       if (!Number.isFinite(n)) return '';
-      return n.toLocaleString('en-US', { maximumFractionDigits: 4 });
+      return _commaFmt.format(n);
     }
     function enableCommaInputs(scope) {
       (scope || document).querySelectorAll('.u > input[type="number"]').forEach(inp => {
@@ -4696,28 +4721,56 @@
         }
       });
     }
-    function fitInput(input) {
-      if (!input || input.type === 'range' || input.type === 'checkbox') return;
-      if (input.dataset && input.dataset.comma === '1' && document.activeElement !== input && input.value !== '') {
-        const n = Number(String(input.value).replace(/,/g, '').trim());
-        if (Number.isFinite(n)) input.value = fmtComma(n);
+    // 성능: 폭 측정은 (글꼴 + 글자) 조합별로 한 번만 하고 기억해 둔다. 여러 칸을 맞출 때는
+    // 읽기(스타일) → 한 번에 측정 → 쓰기(폭) 순서로 묶어, 칸마다 화면 전체를 다시 배치하던 것을 없앤다.
+    const _fitCache = new Map();
+    function fitCacheReset() { _fitCache.clear(); }
+    function fitInputList(list) {
+      const items = [];
+      for (const input of list) {
+        if (!input || input.type === 'range' || input.type === 'checkbox') continue;
+        if (input.dataset && input.dataset.comma === '1' && document.activeElement !== input && input.value !== '') {
+          const n = Number(String(input.value).replace(/,/g, '').trim());
+          if (Number.isFinite(n)) { const v = fmtComma(n); if (input.value !== v) input.value = v; }
+        }
+        items.push(input);
       }
+      if (!items.length) return;
       // rev64: 캔버스 대신 실제 DOM 프로브로 측정 — 가변 폰트·자간·숫자 폭이 화면과 동일하게 반영된다
-      if (!_measureCtx || !_measureCtx.isConnected) {
-        _measureCtx = document.createElement('span');
-        _measureCtx.setAttribute('aria-hidden', 'true');
-        _measureCtx.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;pointer-events:none;';
-        document.body.appendChild(_measureCtx);
+      const need = new Map();
+      const keys = items.map(input => {
+        const cs = getComputedStyle(input);
+        const f = [cs.fontFamily, cs.fontSize, cs.fontWeight, cs.fontStyle, cs.fontStretch, cs.letterSpacing, cs.fontFeatureSettings, cs.fontVariantNumeric, cs.fontKerning];
+        const txt = String(input.value === '' ? (input.placeholder || '0') : input.value);
+        const k = f.join('|') + '\u0001' + txt;
+        if (!_fitCache.has(k) && !need.has(k)) need.set(k, { f, txt });
+        return k;
+      });
+      if (need.size) {
+        if (!_measureCtx || !_measureCtx.isConnected) {
+          _measureCtx = document.createElement('div');
+          _measureCtx.setAttribute('aria-hidden', 'true');
+          _measureCtx.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;pointer-events:none;';
+          document.body.appendChild(_measureCtx);
+        }
+        const probes = [];
+        need.forEach((v, k) => {
+          const sp = document.createElement('span');
+          const ps = sp.style, f = v.f;
+          ps.position = 'absolute'; ps.left = '0'; ps.top = '0'; ps.whiteSpace = 'pre';
+          ps.fontFamily = f[0]; ps.fontSize = f[1]; ps.fontWeight = f[2]; ps.fontStyle = f[3]; ps.fontStretch = f[4];
+          ps.letterSpacing = f[5]; ps.fontFeatureSettings = f[6]; ps.fontVariantNumeric = f[7]; ps.fontKerning = f[8];
+          sp.textContent = v.txt;
+          _measureCtx.appendChild(sp);
+          probes.push([k, sp]);
+        });
+        if (_fitCache.size > 4000) _fitCache.clear();
+        for (const [k, sp] of probes) _fitCache.set(k, `${Math.ceil(sp.getBoundingClientRect().width + 2)}px`);
+        _measureCtx.textContent = '';
       }
-      const cs = getComputedStyle(input);
-      const ps = _measureCtx.style;
-      ps.fontFamily = cs.fontFamily; ps.fontSize = cs.fontSize; ps.fontWeight = cs.fontWeight; ps.fontStyle = cs.fontStyle; ps.fontStretch = cs.fontStretch;
-      ps.letterSpacing = cs.letterSpacing; ps.fontFeatureSettings = cs.fontFeatureSettings; ps.fontVariantNumeric = cs.fontVariantNumeric; ps.fontKerning = cs.fontKerning;
-      const txt = String(input.value === '' ? (input.placeholder || '0') : input.value);
-      _measureCtx.textContent = txt;
-      const w = _measureCtx.getBoundingClientRect().width;
-      input.style.width = `${Math.ceil(w + 2)}px`;
+      items.forEach((input, i) => { const w = _fitCache.get(keys[i]); if (w && input.style.width !== w) input.style.width = w; });
     }
+    function fitInput(input) { fitInputList([input]); }
     function syncRangeFill(range) {
       if (!range || range.type !== 'range') return;
       const min = Number(range.min) || 0, max = Number(range.max) || 100, v = Number(range.value) || 0;
@@ -4727,7 +4780,7 @@
     function fitInputs(root) {
       const scope = root || document;
       enableCommaInputs(scope);
-      scope.querySelectorAll('.u > input').forEach(fitInput);
+      fitInputList(scope.querySelectorAll('.u > input'));
       scope.querySelectorAll('input[type="range"].track').forEach(syncRangeFill);
     }
     document.addEventListener('input', e => {
@@ -7653,6 +7706,7 @@
                 <span class="s-col-lab">${lab}<b class="neo-w" data-neo-w="${k}" title="${escAttr(t('labelNeoMixW'))}">${neoMixW(k)}</b></span>
                 <span class="s-col-val">${numInputHtml(id)}<span class="unit">%</span></span>
               </div>`).join('')}
+              <span class="neo-split" data-neo-split aria-hidden="true"></span>
             </div>
             <input type="range" class="track mix" min="0" max="100" step="5" value="${neoMixOdPct()}" data-input="neoMixOD" aria-label="${escAttr(t('labelNeoMixOD'))}" />
           </div>
@@ -7716,6 +7770,7 @@
 
     function refreshControls() {
       state.whiteSpaceSqm = Math.max(0, Math.round(usableAreaSqm())); // rev47: 파생값 동기화
+      const fitQueue = [];
       document.querySelectorAll('[data-input]').forEach(input => {
         const id = input.dataset.input;
         if (state[id] !== undefined && document.activeElement !== input) {
@@ -7733,8 +7788,9 @@
             input.value = state[id];
           }
         }
-        if (input.type === 'range') syncRangeFill(input); else fitInput(input);
+        if (input.type === 'range') syncRangeFill(input); else fitQueue.push(input);
       });
+      fitInputList(fitQueue);
       document.querySelectorAll('[data-pue-badge]').forEach(badge => {
         const pue = getPue();
         const warn = Math.abs(pue - 1.25) > 0.1;
@@ -7790,7 +7846,8 @@
         tab.style.width = `${Math.ceil(Math.max(a, i)) + 1}px`;
       });
     }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitTabWidths(); fitInputs(); alignInfoIcons(true); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitCacheReset(); fitTabWidths(); fitInputs(); alignInfoIcons(true); });
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { fitCacheReset(); fitInputs(); });
     function refreshTabs() {
       document.querySelectorAll('.view-tab[data-view]').forEach(tab => {
         tab.classList.toggle('active', tab.dataset.view === state.activeView);
@@ -7856,7 +7913,19 @@
       }
       if (a && Math.abs(window.scrollY - a.y0) > 0.5) window.scrollTo(0, a.y0);
     }
+    let renderSoonTimer = null;
+    function renderSoon() {
+      refreshLiveMetrics();
+      if (renderSoonTimer) clearTimeout(renderSoonTimer);
+      renderSoonTimer = setTimeout(() => { renderSoonTimer = null; render(); }, 140);
+    }
+    function flushRenderSoon() {
+      if (!renderSoonTimer) return;
+      clearTimeout(renderSoonTimer); renderSoonTimer = null;
+      render();
+    }
     function render() {
+      if (renderSoonTimer) { clearTimeout(renderSoonTimer); renderSoonTimer = null; }
       const scrollAnchor = captureScrollAnchor();
       refreshTabs();
       refreshControlVisibility();
@@ -10083,11 +10152,13 @@
         if (inputId === 'itPowerKw' || inputId === 'floorAreaSqm' || inputId === 'greySpaceSqm' || inputId === 'whiteSpaceSqm'
             || inputId === 'pue' || inputId === 'totalPowerKw') handlePhysicalChange();
         refreshControls();
-        render();
+        // 조절 바를 끄는 동안에는 요약 카드·차트·재무 요약만 매 프레임 갱신하고, 표 전체 다시 그리기는 손을 멈춘 직후 한 번만 한다
+        if (event.target.type === 'range') renderSoon(); else render();
       }
     });
 
     document.addEventListener('change', event => {
+      if (event.target.type === 'range') flushRenderSoon(); // 조절 바에서 손을 떼면 미뤄 둔 전체 갱신을 바로 실행
       if (event.target.matches('[data-input="neoTargetIrrPct"]')) { fitInput(event.target); refreshNeoSens(); return; }
       if (event.target.matches('[data-input="cduUnitUsd"], [data-input="cduCapKw"]')) { render(); return; }
       if (event.target.matches('[data-card-price]')) { buildControls(); render(); return; }
