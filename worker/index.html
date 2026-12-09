@@ -145,6 +145,10 @@
       color: var(--k100); position: relative; top: 0.5px; left: 0;
     }
     .btn-reset svg { width: 36px; height: 36px; display: block; }
+    .brand-ko-row .btn-reset { margin-left: 12px; }
+    .btn-export { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; color: var(--k100); position: relative; top: 0.5px; margin-left: 8px; }
+    .btn-export svg { width: 36px; height: 36px; display: block; }
+    .btn-export:hover { color: var(--g60); }
     .btn-reset:hover { color: var(--g60); }
     .btn-reset.spin svg { animation: resetSpin .55s cubic-bezier(.4, 0, .2, 1); }
     @keyframes resetSpin { to { transform: rotate(360deg); } }
@@ -997,6 +1001,10 @@
     .fac-basis-tools { margin-left: auto; display: inline-flex; column-gap: 18px; }
     .fac-basis-tools .lnk { font: inherit; font-size: 13px; font-weight: 500; color: var(--g77); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
     .fac-basis-tools .lnk:hover { color: var(--k100); }
+    .fac-basis-tools .lnk.rc-up { display: inline-flex; align-items: center; gap: 6px; color: #1f7244; font-weight: 600; text-decoration: none; }
+    .fac-basis-tools .lnk.rc-up .tx { text-decoration: underline; text-underline-offset: 3px; }
+    .fac-basis-tools .lnk.rc-up svg { width: 16px; height: 16px; flex: none; display: block; }
+    .fac-basis-tools .lnk.rc-up:hover { color: #14532f; }
     .fac-basis + .fac-table { margin-top: 20px; }
     .dt.fac .fac-toggles { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; row-gap: 8px; margin-top: 35.6px; }
     .dt.fac .fac-toggles .fac-manual { margin-top: 0; }
@@ -1245,6 +1253,61 @@
        ===================================================================== */
     .report-modal { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.55); padding: 24px; }
     .report-modal.visible { display: flex; }
+    /* 내보내기 창 */
+    .exp-modal { position: fixed; inset: 0; z-index: 130; display: none; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.55); padding: 24px; }
+    .exp-modal.visible { display: flex; }
+    .exp-box { width: min(960px, 100%); height: min(680px, 100%); background: #fff; border: var(--hair) solid var(--k100); display: flex; flex-direction: column; color: var(--ink); }
+    .exp-head { display: flex; align-items: center; padding: 20px 28px 17px; border-bottom: 2px solid var(--k100); }
+    .exp-head h3 { flex: 1; font-size: 22px; font-weight: 700; line-height: 26px; color: var(--k100); letter-spacing: -0.01em; }
+    .exp-head .x { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; color: var(--k100); }
+    .exp-head .x svg { width: 16px; height: 16px; display: block; }
+    .exp-head .x:hover { color: var(--g77); }
+    .exp-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 344px; }
+    .exp-col { min-height: 0; display: flex; flex-direction: column; padding: 22px 28px 24px; }
+    .exp-col.side { border-left: var(--hair) solid var(--k100); }
+    .exp-h { display: flex; align-items: baseline; gap: 10px; font-size: 16px; font-weight: 700; line-height: 22px; color: var(--k100); margin-bottom: 14px; white-space: nowrap; }
+    .exp-h .n { font-style: normal; color: var(--orange); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    .exp-h .sel { font-size: 13px; font-weight: 500; color: var(--ga0); font-variant-numeric: tabular-nums; }
+    .exp-quick { margin-left: auto; display: inline-flex; gap: 16px; }
+    .exp-quick button { font-size: 13px; font-weight: 500; color: var(--g77); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    .exp-quick button:hover { color: var(--k100); }
+    .exp-list { flex: 1; min-height: 0; overflow-y: auto; border-top: var(--hair) solid var(--k100); border-bottom: var(--hair) solid var(--k100); }
+    .exp-row { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 6px 6px 6px 2px; font-size: 14px; font-weight: 500; line-height: 19px; color: var(--ink); cursor: pointer; }
+    .exp-row .nm { min-width: 0; }
+    .exp-row.chap { min-height: 42px; font-size: 15px; font-weight: 700; color: var(--k100); border-top: var(--hair) solid var(--k100); }
+    .exp-row.chap:first-child { border-top: 0; }
+    .exp-row.item { padding-left: 26px; border-top: var(--hair) solid var(--ge2); }
+    .exp-row.item.off { color: var(--ga0); }
+    .exp-row:hover { background: var(--gf9); }
+    .exp-row .cnt { margin-left: auto; font-size: 12.5px; font-weight: 500; color: var(--ga0); font-variant-numeric: tabular-nums; }
+    .exp-row .tag { margin-left: auto; flex: none; font-size: 11.5px; font-weight: 500; line-height: 16px; color: var(--orange); border: 0.75px solid var(--orange); padding: 0 6px; white-space: nowrap; }
+    .exp-chk { appearance: none; -webkit-appearance: none; flex: none; width: 13.9px; height: 13.9px; border: var(--hair) solid var(--g60); background: #fff; margin: 0; cursor: pointer; }
+    .exp-chk:checked { background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M14.8 45.7 39.5 70.4 84.9 24.8' fill='none' stroke='%23fff' stroke-width='9' stroke-linejoin='miter' stroke-linecap='butt'/%3E%3C/svg%3E") center / 100% 100% no-repeat; border-color: #000; }
+    .exp-chk.part { background: linear-gradient(#000, #000) center / 7.4px 1.6px no-repeat #fff; border-color: #000; }
+    .exp-fmts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .exp-fmt { position: relative; height: 86px; padding: 0 11px 11px; border: var(--hair) solid var(--gcc); background: #fff; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; text-align: left; color: var(--ga0); }
+    .exp-fmt b { font-size: 15px; font-weight: 700; line-height: 19px; letter-spacing: -0.01em; }
+    .exp-fmt small { font-size: 12px; font-weight: 500; line-height: 16px; margin-top: 1px; }
+    .exp-fmt .mk { position: absolute; top: 10px; right: 10px; width: 13.9px; height: 13.9px; border: var(--hair) solid var(--ga0); background: #fff; }
+    .exp-fmt:hover { border-color: var(--g60); color: var(--g60); }
+    .exp-fmt.on { border: 1px solid var(--k100); color: var(--k100); }
+    .exp-fmt.on small { color: var(--orange); }
+    .exp-fmt.on .mk { background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M14.8 45.7 39.5 70.4 84.9 24.8' fill='none' stroke='%23fff' stroke-width='9' stroke-linejoin='miter' stroke-linecap='butt'/%3E%3C/svg%3E") center / 100% 100% no-repeat; border-color: #000; top: 9.5px; right: 9.5px; }
+    .exp-pdf { display: flex; align-items: center; gap: 9px; margin-top: 16px; font-size: 14px; font-weight: 600; line-height: 20px; color: var(--k100); cursor: pointer; align-self: flex-start; }
+    .exp-files { flex: 1; min-height: 0; overflow-y: auto; margin-top: 22px; }
+    .exp-files .cap { font-size: 13px; font-weight: 500; line-height: 18px; color: var(--g77); padding-bottom: 7px; border-bottom: var(--hair) solid var(--k100); }
+    .exp-files .cap b { font-weight: 700; color: var(--orange); margin-left: 3px; font-variant-numeric: tabular-nums; }
+    .exp-files ul { margin: 0; padding: 0; list-style: none; }
+    .exp-files li { font-size: 12.5px; font-weight: 500; line-height: 18px; color: var(--g60); word-break: keep-all; overflow-wrap: anywhere; padding: 7px 0; border-bottom: var(--hair) solid var(--ge2); }
+    .exp-files li.none { color: var(--ga0); border-bottom: 0; }
+    .exp-msg { margin-top: 10px; font-size: 12.5px; font-weight: 500; line-height: 18px; color: var(--red); }
+    .exp-actions { display: flex; gap: 8px; margin-top: 16px; }
+    .exp-actions button { flex: 1; height: 42px; font-size: 14px; font-weight: 600; border: var(--hair) solid var(--k100); background: #fff; color: var(--k100); }
+    .exp-actions button:hover { background: var(--gf4); }
+    .exp-actions .go { background: var(--k100); color: #fff; }
+    .exp-actions .go:hover { background: var(--ink); }
+    .exp-actions .go:disabled { background: var(--gcc); border-color: var(--gcc); color: #fff; cursor: default; }
+    @media (max-width: 760px) { .exp-body { grid-template-columns: 1fr; overflow-y: auto; } .exp-col.side { border-left: 0; border-top: var(--hair) solid var(--k100); } .exp-box { height: 100%; } .exp-list { min-height: 220px; } }
     .report-modal-box { width: min(1180px, 100%); height: min(90vh, 100%); background: #fff; border: var(--hair) solid var(--k100); overflow: hidden; display: flex; flex-direction: column; }
     .report-modal-head { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-bottom: 2px solid var(--k100); }
     .report-modal-head h3 { flex: 1; font-size: 15px; font-weight: 600; color: var(--k100); }
@@ -1287,6 +1350,13 @@
             <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter">
               <path d="M29.2 8.2 A14.9 14.9 0 1 0 32.9 18"/>
               <path d="M30.1 0.1 V9.7 H21.2"/>
+            </svg>
+          </button>
+          <button type="button" class="btn-export" data-open-export title="내보내기" aria-label="내보내기">
+            <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter">
+              <path d="M18 6.5 H3 V33 H29.5 V18"/>
+              <path d="M21.5 3 H33 V14.5"/>
+              <path d="M33 3 L16.4 19.6"/>
             </svg>
           </button>
         </div>
@@ -5949,7 +6019,7 @@
     function renderChartPanel() {
       return `
         <section class="sec mt-66 chart-sec">
-          ${secHead(t('chartTitle', { n: YEARS }) + infoIcon(`${t('chartDesc')} ${t('tipChart')}`, t('chartTitle', { n: YEARS }), true), { tools: `<div class="legend" id="legend"></div><button type="button" class="lnk muted" data-export-docx>${t('exportDocxBtn')} ↓</button><button type="button" class="lnk muted" data-export-pdf>${t('exportPdfBtn')} ↓</button>` })}
+          ${secHead(t('chartTitle', { n: YEARS }) + infoIcon(`${t('chartDesc')} ${t('tipChart')}`, t('chartTitle', { n: YEARS }), true), { tools: `<div class="legend" id="legend"></div>` })}
           <div class="chart-wrap" id="chartWrap"></div>
         </section>
       `;
@@ -6222,7 +6292,7 @@
       const b = facBasis();
       const opt = (key, label, total) => `<label class="fac-basis-opt ${b === key ? 'on' : ''}"><input type="checkbox" ${b === key ? 'checked' : ''} data-fac-basis="${key}" /><span class="nm">${label}</span><span class="amt" data-fac-basis-amt="${key}">${eokF(total)}</span></label>`;
       const tools = b === 'rough'
-        ? `<span class="fac-basis-tools"><button type="button" class="lnk muted" data-rc-upload>${t('rcUploadBtn')} ↑</button><button type="button" class="lnk muted" data-rc-xlsx>${t('rcXlsxBtn')} ↓</button><button type="button" class="lnk muted" data-rc-pdf>${t('rcPdfBtn')} ↓</button><input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden data-rc-file /></span>`
+        ? `<span class="fac-basis-tools"><button type="button" class="lnk rc-up" data-rc-upload><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5 H14.5 V13.5 H9.5 M9.5 6.2 H14.5 M9.5 9.8 H14.5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="1" y="3.5" width="9" height="9" fill="currentColor"/><path d="M3.7 5.9 7.3 10.1 M7.3 5.9 3.7 10.1" fill="none" stroke="#fff" stroke-width="1.5"/></svg><span class="tx">${t('rcUploadBtn')}</span></button><input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden data-rc-file /></span>`
         : '';
       return `<div class="fac-basis" role="group" aria-label="${escAttr(t('facBasisAria'))}">${opt('ratio', t('facBasisRatio'), ratioTotal)}${opt('rough', t('facBasisRough'), roughTotal)}${tools}</div>`;
     }
@@ -8768,7 +8838,7 @@
       // 각주는 마지막 섹션 끝에
       const lastSec = [...blocks].reverse().find(b => b.type === 'sec');
       if (lastSec) lastSec.body.push(note(L('※ 재무구조 반영 전 = 매출 − 전기료·AI Enterprise·임차 비용·인건비·감가상각, 반영 후 = 자기자본·PF 금리·상환방식·사업기구를 반영한 주주 관점. AI Data Center 수익구조 시뮬레이션에서 생성.', '※ Before financing = revenue − electricity, AI Enterprise, lease, depreciation; after financing = shareholder view with equity, PF rate, repayment and vehicle. Generated by the AI Data Center revenue-structure simulator.')));
-      return rptCleanDash({ blocks, ymd, header: `${L('전략사업실 Rev. Date: ', 'Rev. Date: ')}${ymd}`, title: rptTitleFull(en, 'GPU 임대 수익구조 분석', 'GPU Leasing Revenue Structure Analysis', ymd) });
+      return rptCleanDash({ blocks, ymd, header: `${L('전략사업실 Rev. Date: ', 'Rev. Date: ')}${ymd}`, title: rptTitleFull(en, 'GPU 임대 수익구조 분석', 'GPU Leasing Revenue Structure Analysis', ymd), sub2: `${cfgLine} · ${modeName}` });
     }
 
     // ---- Word 렌더러 (모델 → OOXML) ----
@@ -9290,6 +9360,791 @@
         alert(state.lang === 'en' ? 'Could not load the report fonts (assets/fonts/report). Open the page from the web server and try again.' : '보고서 글꼴(assets/fonts/report)을 불러오지 못해 PDF를 만들 수 없습니다. 웹 서버에서 연 페이지로 다시 시도해 주세요.');
       }
     }
+
+
+    // 내보내기(PowerPoint·슬라이드 PDF)용 로고 — 가이드 양식의 표지 로고 / 작은 로고
+    const EXP_LOGO_L_B64 = 'iVBORw0KGgoAAAANSUhEUgAAAu4AAADjCAYAAADaHJE9AAAACXBIWXMAABYlAAAWJQFJUiTwAAAgAElEQVR4nO3d3XXbuNYG4JffOveOKrBOBdZUYKaCeCqwUkE8d7wLc6e7cSoIXcE4FYSuYOQKDlUBrQr4XQC0GRmk+AMQP3yftbwmI1sUJJHA5uYGGFVVBSIiIiIictv/2W4AERERERGdx8CdiIiIiMgDDNyJiIiIiDzAwJ2IiIiIyAMM3ImIiIiIPMDAnYiIiIjIAwzciYiIiIg8wMCdiIiIiMgDDNyJiIiIiDzAwJ2IiIiIyAMM3ImIiIiIPMDAnYiIiIjIAwzciYiIiIg8wMCdiIiIiMgDDNyJiIiIiDzAwJ2IiIiIyAMM3ImIiIiIPPAf2w0gIqLhyiRaA1gDeFntqr3VxhARGVAm0QcAG7CfexVVVWW7DUREJDUC8hhAPWgBwPWAzTzJ/+YACgDFalfl01tHRDRdIyDfQPRzsfzVBsBFz808A3gBsIfo5/ZL6OcYuBMRWVQm0QZi0Kp/+g5aYzxBBPP5EgY4InLDST+3AXBp8OWe8dbPPRp8HSsWG7g3slq10/8foj7j+w0HRiI6JTNNN/InhtlAvcsRwCOAjH0VEelWJlGznzMZqHep+7nHUIL4YAP3MolivF1mXsufDwCuLDXpiLfg/qXl3/vVrnqZu2FEZF6ZRFuIQeyT5aaoHADcQwTx7IOIaJRGsH4De0mJNgcAGYB7n/s57wP3Rp1UjLd6KVtndrocIOq16qD+9b+cnEHkD3llL4Wbg5jKESKA93pgI6L5yH5uK398ib8eAKSrXVXYbshQ3gXuMlCPIQbCDexl0G2qs/eF/KmD+tzEi8lM4drEticIpka30ek5ZbWrUt3bLJNI+zYnMLYPySt+KYZNKHXJEWJQu7fdkFA5dizUMt2BjDwWYp3b1KRY7arMxIYdGzNN9nMbAHcAbk1sfybf4FmiwovlIGVgcwMR3CwxUD91AREQnAYFkaHX2ypeywW57QZosgbw1XYjFFID23TtfeY6NxZAwF67APC3DEDuQjlJdoxrxwLwtgqRTjHcfK9PEGUTJmzhVh+Q69xYQP0cIPbNbZlEd77UwDsbuMvM+hYM1nsrk2jDUhqi+QU2kDVdAfhVJtH31a66s90YIrJHJlEzhNfPXQL4p0yinwC2rmffnQvcA7n0YssGitVtiMgMOZDdw80Jpzp9kScnNz7WhBLReDKRmgL4Yrkppn0CsC+T6MblJOj/2W5ArUyiuEyiHMC/YNA+1ub8nxCRDrJGeY/wg/baFcSgFttuCBHNQ5bLFQg/aK9dAvhXvm8nWc+4B3yJ2QYG7kSGyauCGZZZwncBUTrz2dTEPiKyL+CymL5+yPJj50oErWXcyyRal0n0COAXlrtj6MbAncggmWX/F8sM2pt+uJyRIqLx5LG9B2OzL2USZbYbccpK4F4m0R2WdYl5LhfyLJmINJKJhj3cXB3DFgbvRAEpk+iDTKj+gB/3nZjDrWvB+6yBe2On+BvcKUxh1p1II3knwD2YZVdh8E4UAFkCyISqmlPB+2yBu9wpCnCnMI2BO5Em8urgP2CiocsPeXJDRB6SJ985/LnrqQ23riQpZgncGzsFBz/zYtsNIAqBzLD8bbsdnshkcoaIPCLn7bA0pp8fLqyqZTxwl0E7d4r5rG03gMgTynV6ZUnfHlyWdogLiOD9g+2GEFE/MjnBeTvDPNqeS2g0cG8E7TSfSw6eRL28uzuePHZysJ59jCuIm1ERkTuK0wdkciIDkxNjXAB4tNkAY4G7vJzAoN0OXrImOmO1q/Lm/zNo1+KW9e5ETima/9Po5xi0j3clS4ysMBK4y8sIVs9IFi623QAixx2a/8OgXSuWzBA5opmgYD+n1VdbJTOmMu6PYE27TWvbDSByXFH/g4OZdhcQd8MmIrsOJ/9/D/ZzOmU2XlR74C4vH3DHsIulMkTdcoBBu0FfuMoMkXVF/Q/WtBtxbWOJSK2Bu7xswBnK9jEIIepWT0xlBsocTlQlsmsPvCZUGbSbkc79groz7qnm7dFILqw1SuSwD2US3YODmUnX7IeIrFrLm8gxoWrO5dxZd22Bu8y2cxB0x9p2A4gc9hXAF9uNWIDUdgOIFuwTeBO5OaRzvpjOjPudxm3RdKwvJSLbmHUnotDNmnXXGbhvNW6LpmPgTkQu2NpuABGRYbMlr7UE7jKjwuUf3XJtuwFERBA3ZeK67kQUsqu5ri7+R9N2Yk3bcdkRYob2HmJFilw+Xqx2VdF3I3KJtHoQq/+9lj8baDwBKpNos9pVe13bIyIaaQuuMkNEYdviLTY0hoF7uwPEjaRyAPlqV710/3k/J4F0rvobeda2lj8xxgf0a8jloIiILNqCgTsRhe2mTKIPuuLFNroC97Wm7dh2gLgTVjYki65b8xbFNblqTwwRxMfot/b0BuLkg4jIpiteASSiwF0AuIHhO6rqCtwvNW3HliOAdLWrnM0IyROJrP5/WTMaQ+wkMdTfQWy8YURE/dyAVwCJKGzeBO4+ewYQm760oZts76P8qWvnY4hL0nU2nivLEJErbsB13YkobLHpF9B951TfeBm0q6x21X61q+5Xu2oD4L8A/gJQ2G0VEdGrK1nyR0QUqgvTq8ssPeN+E0LQfkqW1dyDk8GIyC0xDF9GJiKyLIbB1WWWHLg/25yASkTUw+kytLU1RClcn0nqLonBwJ2I3nvC+37uA0Q/59t9aWKTG9cVuB/h3w2Ygsu0E1EQDhBXy/Jzq7DI0pMtxF37fOiDOe+GiIC3JbcfVSvpNcnFOOo5Mj4shmL0RENX4L6Hf2dEa9sNICJqeIJY3Srv+wR51TAtk6gujbs10zRtruZY55iInPUEseR21vcJsr/IAGRlEqUAvhppmUZlEsVD+vIhdE1O9XGJr0tOlCIiBzwB+LjaVaM7+tWuelntqi2AzzobZgiz7kTLc8BbP5eN3chqV6UAPkJUerjMWD+nK3DPNW1nbqntBhDRYh0B/DklYD8lB0TXg3cG7kTLcQTw12pXrTX2czlEHbnLwfva1IaXHrjfyvXPiYjm9BPAerWrtN/ZWAbv33RvV6O17QYQ0SyeAWxM3NxSzv+5071djdzOuMv6o586tmVBJic+EBHN4a/VrjK6FK28nPxsavsTMVlCFL7vq121Mbl6n0xSuBp7uh24S5nGbc3pCkDO4J2IDDsC+MNE9qnFdqbXGWptuwFEZMwRwOfVrporG76FmyUzxlb50ha4y0u+B13bmxmDdyIyqb5kPNtEfvlaD3O93gA+LOdGRMMdIe5Gn831gvLKpZM3mzR1B1WdGXfA78meDN6JyIRniMGssPDarg5oa9ttICKt6qDdxiqD93Az626E1sBdnmX5mnUHRPBemDpLIqLFqYN2K+uWy0H0ycZrn7G23QAi0sZm0F5n3bVP9NfASJ277ow74G5dZV8XAH7JRf6JiMayGrQ3ZJZfn4jCZTVob3Dx6qKRCg7tgbtcX/O77u1a8LVMoj0v6RLRCK4E7YCbmajYdgOIaDJXgvb66qLPFR+9mci4A6LWPYQP8ArA/5h9J6IBjgC2jgTt9WVkV5eGJCJ/ORG0N+S2G3AiNrFRI4G7HChuTGzbkq9lErH2nYj6cG0wA9zMuhORvz6zn7PDVMa9vmzh+q23h7iEqH1/ZPkMEbVwcTADFpKJIqJZfJ9zyccBXOx7tTMWuAOvq8yEUO/e9AnAvkyilEtHElHDg6ODGbCQAY2IjHua8eZKg8gld10q0/ZmVZnfyC/YxZuATHEB4CtEAL+13BYisu95tau2thvRRpYvujSgEZF/jnC/DLqw3YAGI3dPNR64A4Ac0EIL3gFRPvNDrj4T224MEVnhw2AGuDWgEZF/blyZdN8ht90A02YJ3IGgg3dArD7zq0yivEwiI5dGiMhZqaW7og6V225AA/tJIr98l8t9u871E4vJZgvcgeCDdwC4BvBvmUQZJ7ASLcLTale5eOMP1xm5hExERhwglvn2QfDzeWYN3IHX4D20CaunbiHXf+cEVqJgHeHXnaJz2w0gIi85c18K35iowpg9cAdeJ6yGtFRkm68ACt7AiShIvpTIEBGN5UuJDADAwbZqT95aCdyB16Ui/4DIWoXsAm83cNrabgwRaeFjiQwzZkQ0xBH+lMgshrXAHXi9SdMay7gdd70CTc4VaIi85+Q6xl0cvTEUEbnrjiUy7rEauANifeHVrtog/Lr32jV4B1Yinz0wCCaiwD05fEO5c55sN8Ak64F7Tda9/4nwS2dqn8AJrES+OcLDbLuLmLggclpquwGk5kzgDgCrXfUIUToT9NnSifoOrD7cwIVo6e556Vibte0GEJHSg4OTPElyKnAHXktnYgB/YTnZ90sA/8j697XlthCR2hGAbxNSTy0pKUJE46S2G0DtnAvca3LFhg2WNdBcQ2TfU9sNIaJ3OFGLiEL3wGVu3eZs4A4Aq11VLDD7Xi8fuTexcD8RjXLweKIWEVFfqe0GaBD04gFOB+41mX1fA/hpuSlzugLwL7PvRE5IbTeAiMiwULLtQV8Z9SJwB15r328AfARwsN2eGTH7TmQXs+1EtASp7QbQed4E7jU503kD4JvlpszpCkDOO68SWZHZbgARkWGhZNuD513gDrxm31MA/8VyJq9eQNx5NeO670SzCWElGSKic1LbDaB+vAzca43Jq0sqn7mFyL6vLbeDaAkyriRDRIH7yWy7P7wO3GurXZWvdtUaonxmCavPXEEsG8m6dyKzmG0notCxn/NIEIF7TZbPrAE82G3JLC4gVp3Z2m4IUaCYhSKi0B14l1S/BBW4A6/171sAf2AZ9e8/GLwTGcEsFBGFLrXdABomuMC9ttpVe1n//ifCr39fYvDOCbpkErNQRBS6I4BH242gYYIN3GurXfW4kPr3pQXvrO8nk5htJ6LQPXLyvX+CD9xrC6l/X1rwHgqehLgns90AIiLDMtsNoOEWE7gDi6l//8HVZrzDsh+3/GQWiogCx3JATy0qcK816t8/I8zymZw3aSIaLbPdgIUobDeAaMFYDuipRQbutdWuyiDKZ77bbYl2Fwh/wsnadgM04kmWO46rXRX6seMELrVJZBX7OU8tOnAHXstn7iDKZ55tt0ej6zKJ7mw3wqBL2w3QiKVN7uBgRsbxztdk2TNPnP21+MC9JstnNhCrz4QiDXmACOi9MePuDgbuNIe17QbQomW2G0DjMXA/IVefCSX7foGw69jWthugyZXtBhAAlskQ0TKwn/MYA3eFRvY9hNr3T2USxbYbYUhsuwFTcQUgp3Awo7msbTeAFmsJZTJBX8Vm4N5B1r7/Cf9Xngm11j2EoDeE9xAKBu40l7XtBtBiZbYbMIOgx1UG7mfIS+cx/A7ePwVUD94U226ABrHtBhAAlsnQvIIOLMhp7OfmVejeIAP3Hla7ag/R0fpc97613QADLgIoNbmx3QACwMGM5uV7v0V+WkKZjFNMfN4M3HuSH/4W/mbeQw0Qt7YbMFaZRDcQE4jJvtx2A2ZybbsBSyevfoa0nC35I7fdAJqOgfsAMvPuawB8FWi5zNZ2AybwdV8KETPu83qy3QCLYtsNoMViPxcABu4DrXZVDuDBdjtGim03wICLMom2thsxlDyJurXcDBKeV7vqxXYjaDG2thtAi3SU8Qt5joH7OL6ujb623QBDUtsNGCG13QB6xSwUzULOyWG5EtmQ224A6cHAfQRZMuOjeOTzco1tMOGyTCJvlryUg7fr2XafJ2IPldtuAJ3n45U1hdR2A2ixlpSg4DruRB5IParhz2w3oIellI7w8rE/7sokKsokuiuTyLuBWU5G/2S7HbRYue0GzMiVu5EbWcxkVOBeJtFjmURbHztPGiW33YAeLgA8ur5PlkmUwZ1OpYuvV5WGym03gHp7gViN5W8ARZlEmS/LwcqkQma3FbRgBy4DaYWRcXRsxv0DgB8AyiUG8TJzsiSF7Qb0dAWHB0d5qd/1EplaYbsBM8ltN2AuZRLFttvQMOaKTtH49wXEsfRvmUR7mYVfa2iXdnJsfASXfiV7ctsNIH3GBu7Ns4hPWF4Qn9puwJzkmbov69d/KpMod20fLJMohThOfLGUjPtS3qdrxnzuRcvjVxBZ+P+5FsTLKwIF/LjKBvB4CFVuuwGkz39GPq/t4P4kf36USfQEkWV4DOkSTZlE9/CnE9Yphz/1mdcA8jKJtrYnEssTiAz+fHYAXpc9Dd5S3mcg+mTp6yD+7zKJniH6rXy1q2admCeP+xTAlzlfdyouixqs3HYDSJ+xgXvR42+u5c/fZRIdIIL4HKIT9bJzkPXJvpQ66JbDr+DzCuIy+ncAqY19TpbG3MO/S+Q/bTdgJku+CZCPhp6EX8mfL2USAeL73kP0ZXsTCSWZYb+DuLmab8c9hekYUvL0HNeutpswKnBf7apcdoR9XUJkHr4AQDMTAg8CeVkbGkKmPZ/w3EeITJZvvgDYypOue9MdmOw0biCybb7e1jy33YCZ5LYbQLOqk0n1OHTEWyD/Iv9d9O0j5LG+afzE8PeYB4CD7QaQEbntBszMpQnrhYmNjs24A+IgH9tJvWZCgNdAfl//uHD5uhGAbRHODTOKsU9c7apCfk8+nrxcQJ44yveQQZwwaimjkfW0McT+4tNViTZLWe83t92Ama1tN2CKEQmjcy7wFsy/arzGM9TlORuEmU0vbDeAjOC8BXsKExudErjvoS+7UAfyt8Brx/kM8abrgP7FZEDfyJ7E8r8hBGCn8onPz+Bn1r2proHFyeXzl8Z/z4kb/w1tEP+5oMuqSxvQ1rYb0FDYbkAPPiYpplja8bAUue0GkF5TA3eTwW0dzL++hgy06subwO87ZN+ga423Aaz+d2jBl4qOdVwziBKQkD6rdxm3hctsN2AmB9dL9AJXjHyer1f9fFDYbgDp50IFA+k1NXC3ob68CTDgGmJy+cNqV72USfSI5U7QDd1h7tU3LGJ20U882TInt90A0u7ZdgMsCH5y6th13AEOfL6517SdVNN2yD2p7QbMiP2XnwrbDQjU0fbSuWTEEr9TlyanGkk0jA7cF1QHG4InXd+X3M53HdsipxxWuyqz3YgZ5bYbYIFLA9pYhe0GBCq33QAyYomBu0uMfP5TMu4A10H2RWpge77cSZX62dpuwMyWOKC5dAm5GPk8lsqYsZQSuaVZYj8XvKmBO3cK9/3UPTlFTuq707lNskr7PuI4Tky1bMIVQI45ZjBwDxOPlwBNDdwLHY0gY44wFGDLsoql3GEzZEcsL9te2G4AkUMeeCIbpKUmKEIoCezEjHvYUsNzEbbg3fZ8d7PAzj233QBLXCqVGWVhV4bmomvhAnJLYbsBlrjUzxUmNjopcGcn6rSfq11ltEOWAd8NWO/uq78WegwXthtgCdc/p1NPXE0mWLntBiydqcTp1Iw7wIyri54xU/mD7PRZ7+6fB9Mndg4rbDdg4aYuarDEtalN2dpuABlT2G4AmaEjcC80bIP0OWLm8gdZ7/55rtejyR5Wu2pruxG2LPQqQ0iWVtplyncu6xy0wnYDLGGNew+5hm2QHkcAsY3OmMG7NxYdtGOhZV1lErlU9zlVYbsBAThgWTdcW5wFJygubDfANB2BO+vj3HCACNqtfR8yeP+IhQZHHvi28KAdWG5/FVIWqrDdgAAscVL6knAMts/YfY5YKhOGZwAbFyYZybP8GKxDdckRwOfVrkptN8QB1o8RmjxmMOCc5rMLYwUZxe83YJMDd3YA1n1f7aqNS9kTuU/EAB4sN4XECVQsr4YQgz4XFBOfzzFnvM/sCxahsN0AG8okCunKYisdGXfA4CUBanUE8OdqVzm5ostqV73Isow/wct2tnyTJ3UMdN4s9bNY224AWcegfTkK2w2wJKS5PK10Be6Fpu1QPw8A1qtd5fxtqmUb12D2fU5PAP5gaYzSUjPua9sN0GXBk+6mYNC+LIXtBpC5hVt0Be5LzWLN7QnAx9Wu2rpUGnNOI/v+B3h1xqQDxABtdZKyyxj0OaGw3YAFOUCcxGe2G0KzKmw3wJJFZNz/o2k7DBLMOgBIfe9869r3MoliiKXIrq02KBxB7B+0GIWGbTyDd4I95ycAr5I8pE1huwGWLKLGnYG7254A3PtQEjNEvfKMnEhyB+DWbou89QQgY8De25Kv9sS2G6AZg9F2B4iAPbfdELKDN9YKm5bAfbWrXsokOgC41LG9hTsCeIQI2IM+IZLvb1sm0R3ErbfvwH3onCOADCJgD3r/IOpQgFfsTvHKGwFiPyD7clMb1pVxB0RHyqBrnDpYfwwtu96HvJR7D+BeZuG3AG7A/am26P1DI57ouKHQsI0MYsLtBgu4U+IZzxCJnsx2Q8gJhe0GWMRSmYFuID60Dd461DUYfLU5QARjOYOxNzKLfAfgTgbxMcS+tbTs2jPEGfsjL3lrs+TyirXtBtR0XMZv3OitXru5+bOEvqIeP3jljU4tuZ/j5NQhZNY0h+LygOxYP0B0tB8gOtcPWNbkomeIjF8OEawXVlvjATkg7SGy8ZCTWmOI/SdGWJm2J4h9Yw+xfyy58zVlyZ9psAmURj/xSo45a7z1FWv4/xk84+3KG4N1asN9I3A6M+6tGp1Mfvq7MonqQB54m0BVB/Y+BvdHiANnD3HJas+MqR7yc8zr/y+TaA0xIMfyv2u4n217htwv5E+xsEH4o8XXXtLnfMrm5z67RjD/29VMefJfjznrxo9rQf0Bb31E7vkYksFgve8EJk/k72Av+1tYel0X2Pzcf2PymI2qqjK1ba0aWXvgLbAH3jphNP7fVLB/wNtBUTT+nQNcI9olcoAG3k4G13grFzCxj9QnbIAYEOp/7+X/F7zKQuSuRiKgOabUjwF6+43mWFL3EXsALxxHiKiLN4G7DifB/zkMtBbk5MrPOdw3iKgZ7HdiME5EuiwqcCciIiIi8tX/2W4AERERERGdx8CdiIiIiMgDDNyJiIiIiDzAwJ2IiIiIyAMM3ImIiIiIPMDAnYiIiIjIAwzciYiIiIg8wMCdiIiIiMgDDNyJiIiIiDzAwJ2IiIiIyAMM3ImIiIiIPMDAnYiIiIjIAwzciYiIiIg8wMCdiIiIiMgDDNyJiIiIiDzAwJ2IiIiIyAMM3ImIiIiIPMDAnYiIiIjIAwzciYiIiIg8wMCdiIiIiMgDDNyJiIiIiDzAwJ2IiIiIyAMM3ImIiIiIPMDAnYiIiIjIAwzciYiIiIg88B8dGymTKNaxndpqV+Udr7UB8KHl18VqVxVjXrNMog8ANkPaMnD7awAxgPq/bQr5sweQr3bVy4DXUH02L6tdtT/zvNb2THn/8j2vR7Sn6zseY9/2ObZ971Oc2X9jXdsaouV1Wz8X+Zw13n9/tbPfo+72DNj2B4hjbCN/2valF4jjrIA41oqpr92H3L9vWtqWA3ic8tma0HZMau4f1wOeMmn/G6pn/13gbV/Kz2xPtY3J+//I47zX2Geir+yi+gx1xxqY+Jn37GvqfqZ1TDfwvrr89p7bjj0dx/bQ/XHMPqapnbr3baP9k5bAHcAvTdupRR2/uwdw3fK7J3QHxV02UL+PrrZ0kjvDVv5c9Xzab++tTKJnAI8Ash6Bheqz6fOZtH5/ZRJ9Xu2q7Mzz22wBfB3Rnq7veIyPEAGRStv3PkXXPjPotcrkdVPPkB0/RGA3dLBRvW7X5wKov7/asUyi9YRBb0x7OpVJtIUIiD8NeNrr35ZJdIA41h51BaRNMvg9t29fA/haJtETgNREO0Z6BHB5+mCZRB81tXGL9n1NqXFsPEEcG5nOwbLRf99B8d4V6u/1a5lER4jPLG3pt7Xv/xO223fsM9FXdlH1o7pff/BnLveLG4j9ou+43uxnfkLsF819dc7P9fQ9b6E+9kbHPg1D98fB+5hijHxc7arHIdsY87pnTIlFzwqtVOa6TKIb240ok+hDmUQpRPblb/Q/uFWuIA6qbHLDxrmXHRXZdQXgFsAPAEWZRKnl7+UCQGrx9V+VSbQtk6iA+GyGBO2nLgF8gYFBVJ5U/Iv+J6TXAH7J51kl29AWuN7N2JQ21xDf279lEhVTxwDZf98DKCH67z5B+6kLiON1PaUt5JbGuP4D48f1TxCBP+lVj5H/lEn0Ir+rIIUWuAMio2WNvDRUQATbFzbboskF3Bic6c0FxP6VWw7ev8jLrFaUSbQuk2gPMYiOCa5mITPtP0Y+/cfMl9FVth2/+2RzH1C4hBi4szFPlkF/AXEiQARAHMOyr9E1rk8uCaROFxBXvvYhJh5DDNwvbWWp5BneLww7sJ97/p3Nmte7EHf+AFzBfvCe2nhRGWDtMSzrdQBw7PF3fY/JvrKWx58AfIa4dPwZwEPL36Wa29ObPOk4d5XAxRP7W5k1703+/T8Y1n8fun7pUKkTjdS4Wja0r+ni1ByWgF1BlKwFRVeNu8oDRObChvsyicbUAY8mMzy3Z/7sGWIQz9tqMeVAuYa4lHaDt0HE5hn6BcSVjK3FNjxhfP1nMeI5c+6/Xa8VoztwuoIInFKtLervtkyibM4ARQ6k5zLYZ+vVG5Oy6mOtztprO9bk8awa8L+vdtVpwJuVSZTj/Xu7LpNoY2nCap+gfNvz78b41vL4GqIutSuY+lIm0X2fScc9++8niH1K2X/LKyMbDJvT5JMC7d/HqTXUn2ff5w9hbGzo2dfU4/q+ZUJtPXG1a/7NkM9FVY8+ZLzq+3cuaXt/9aTSznlDZRJtR87VG7u/FiOf14vJwH3WwfxEXd6RzvFiZRLdobvT7z3RTA4Ie8izRNlxpJMbOd1tmURtE63mkK92VTrj6825/3a+lsyo38kfVTbQZuAO+drxHC8kg6OugfQAcaxl57Yl9+UCYtC/k9tOp7XwHVUt60ERtNdtymR/chr4xZg5Syf3u9N+rc4kNkuTLiYMjJ3OHfPy5Ose7QFRijMJB5lp7+q/fwK4O9f3yWM4h0gcxXDzSsRo8v2nfbIVdtcAABGaSURBVP5Wvv93n6mhPtzI2NAjaO81rjfG9EzurylOkgND2l8mkSpwtxlvzaHvGNk2wT3FiHmCM8ccvYVSKqO6/D1LeYfsoP5u+fURwOfVrorHHlRyMNzA3uTUpsx2A5ZotateZAcSt/zJxYx10Kpj7XqO15fHc9dlz++rXbUeG0CudlW+2lUx9AZca8Vj2ZnnqN6jjXIo1edwD/U8IitB6mpXFatddYP2MqPOSYCy5Kqtnv0I4M/VrroZmrCQ+xInIHqqcULY5tuYcV3ur1vXlnv1XWOM/NzyJ5eOzcWZJJTAPcP7mrK6vMMYGUhkLb8+Aoh1ZKHkTllM3c5AqktEswRopCY7+7ZLd/FMzdhDZJpOZTO8dob2+uPPbVnsoTQPqmvFY7nG7Zu0VTyWQf1dX9nsG1a7agt1XfFFWwKnZ/8dXH0s9ZKhu69J52sK9SXjrbaT+M2MTTEqlMD9BepLeLeGz7K61ve98fysOoc6QEvnbQadcCGQ2CoeMzopXAaFbeUQf5ko09BEVS9/bgBZG2jHIC1LQD7IJMIL1IPj1nS7zshaHm/7vNtKz+qg3ef+m0aSV2Haaqan3NeE5tE2RjJwd408mFQZl8zgy7Zl+L4FUm+WKh67dmFt6aVyIZiQV39UgZvJNf/bjrWn1a6yugTsGarvK27748bNXU7lmtrT11bxWNby79qtL6tPNWpiVU5vjkPLkrY8/p1BuxeCX2ozmMBd2ioeM1LeIYNXVbbmEMplNHnyoQrQ0nlbQjWH6vTu8L7e3cia//I9t2Xbt7pfTzNV9qdr7fMM7/uVw8yr9qhWafitDfLfqkSJixMyVQP5Fur+2/UTQTKoYxWoIzju+S6YgD6owF0OJnOVd7RNPDLxWjaliscu5coXNL9ty+PFjG2ALJdQTlI0kHVtO9YeLK5y1IvM3Pa6EiiXJFSdoMx9rLVNSu3z2FZvUwZR7ict2fO2fYpB+7JtWx6/n3N5aZpk2/J4MFfRggrcJdWgY6K8I1Y8dgztUpoMjFQTIlNfLouHQmaDVPv3EXZq3++hzrrrDn7ijtf3Qap47Lq+QVDjroyqJQkf5pwg2bIE5BHq0hjVY1ZugNeyhCYglnJUUdUwHzgZdfHilsezGdtAI8kxUtWPznrV0rTgAneZXTFa3iF3DtVl1lzXazimLUBj1n0mstwrh3q/s5INkq+p2gd0TwqPFY8dfKlDlifzqiuBX8okekT7XRkf5Gopc1J9n8qb2bkySVXesbptSd53J3cdpZMM2kl1HD67fmWPXicV5y2/9iXJ04vJGzBtR9SW55rOilK8P+u6LJPoTlP9YlumOdewbeesdtWLzA6e3tzgTt41s5ihGbEcoAeZMN/A5v4L4Lc7MXatcvAMi52SvGFQivcrkNzjzBraA6hOVrwI2hu2EG0+fS+td1K0NFdmq3isa/9S3bzI6J1eO+54e6ptkYC21SVUfzunMX0OjRsbitOr4zIhp5KPaBMZJq8ObnD+bsWj562MiTkgbhZVjHm9vkwG7uduH90mn/rCq11VlEn0De8DzVQGmlOzk3HL470HqsbgM8TeVp3daleliiXiLtDjzoSaXKP7tsZt0pGvN+f++6tMojGv9QyxbJ3t2sstgF8nj30qk2j0jcdqHYHMkGOt7uCHKHR2vrJPUp38nnqCuEvn7CcmLUtAPne1ZbWr9mUSPeP9oHkHDf1CmUTVyKd+7zjxaUu82D6OxvY5SzdmbHjC+/KXtv2iGLht0m/sGPmEaQmkc/21Sg7D+4zJwN22e7xfp7cu70gNveaQjn+L4TvFR9g9+0/x/hbQt2US3ftSthCII0R5TGq7IYCYFF4m0RPeD54pzN0YasixtsH7E4tzvkFTPyFPPjK0Z4Zrf3bVWMuT/f+dPHxc7Spdc022isf6ZKru8b5fuCmT6IOFk8oDgO2YE8aQamBJK45t/jlCLOsaVIlMLbga95ocMFLFr76aWlIv9OC1o1Y3yIPDQQeIWzqvXQnaG1LFYybX/Hf+WCuT6IOsYf+F80E7cP5EYa14TMvn0LIEZN9Jz49Qz4HZTm9Zb08A/ljtqjUDcKLFOkAkQD6EGrQDAQfuACC/ONVSbKmJ11tIfWKqeMzIWvn0ziUcnRBsYc3/oaUvs5LlOTnaa9hVruSSkEPoymj3npR6Sv6NKsCfc1+9nvn1iMg9l1jAincmS2X+wvBsUGGgHSlY3qGNLIv4ifcByT3MBlMPmHdJrjn332e8D8A+QD3Z5goiIHQxcE1hdlJ4k7MdcyNob5ss9R3is9rjfSb+tkyil9WuUgWhseKxyX1Yx91ah3xnqkmql2US3UxcYlF1hW8N9RWM2zKJirFXo0xOqO1pTJ9zamhJWAjGjA1DTnjXA7dN+g0dIx+hp0zz44jnGO9DTAbuexcuWcpVL7Z4fxn4HuO/2Bzq+vT1gG1kaK9X36B9eTMX3OF94H5VJtHW4Dr2xcz705z7753qtWRJ1yPed05XhoLhSUxMCpcniqpfrQdsZo/uDlh3sJOi/e6Ld/Ux0li+7HSlmS9lEu0Vx9JasU0dg8RW0YbOSamnzkxSHR24r3ZVrHpcfnYZ3rf7a4+Vrtr2wzXslmBN7nNGTuDzna6xoWu/ILvaxsgYIpY77XeuNSQNnJ33EnSpTEOqeGxKeUfbAd57e6tdVax2Va76geP1u3JQnLMsYpHk5xxjxnIvDe6hf83/0+0Bw461l7ZjTXfHLE+2vrT8+rcTWxkYt6148EMGp02x4u/yQQ1UU303Y04KVc+5NjGnSA7I25Zfp2ee3ta/xiObQwHoOFHVtaytq2yvpjSa7L9voB4jnEps6bSIwF1+uao76I36Yhd8gDfd4f3Bcjly3VNq0THJ+sLGHSrP6Wjv3YQATnW8XXasu2xTWx/wTZX9kX3T55bnZPV7lP9VLdU4adCVJweqspMfZRJVQ37wviSxZqT2XH6eqn793A3A2H9Tm2fFY1eB10wbSRTO1T/LBJcqlrsMde7dIgJ3STV4XE0IflQDhpPBlAkyYFAdLHeBd3Kzk1lab7LuLZPC6zX/x2i73LkduT2T4pbHW5ME8vv9rvjVBYBcBqG6suKn5pjQuTXYJ7R9Btu2J8i+SxWgBTvQU295y+OLm/isIfBuO+ZNZPhVV3oBR8fIqRYTuHeVd4wcVNqCiSUd4LoDNGqXKh67dPhEMVU8djtyMGgN3B08SVwrHns6lxmXk1GVyQCIYOJ04mffpRpbyROCMTc1G+oChrLZ8oqFagLruQRC1vJ4OrFJ5LfWcd3BvkaXouXxqYF7rHrQxATwjkRikCveLSZwl5TlHRgXbLcd4FdlEi0ieO8oi/hiaq38BXuERxkFnWv+y5NuVYb0AvOuNNRH20oyfWzRkglWPHav4eZG6cTnu/JameKxc/Mq2vrva8XcAloIeSKouroZbEJK9q+T5hG1UAX+qv5Nl6zl8dTga1qxqMC9q7wDA5eXk9tSZfABkcV3sf5WO9/KOHzVse/6lnUfmwFpC/g/Ofz+B5HfcQz1INp0xMQymY4lIH9C3DV2yo/qyoGxMpSOPqg1S9pxBRZozC2gRUpbHv8S8EldrnjsZuxVBvk81T0sjC280XFMB5d1N7kcpKvuITJbzSzW2LPpFGLwO12SrK5NjReyVvwW75fUu4U640rjZVAvQ7qFe5nnc2v+D91WJq9kqTLaP8okqgM421RLIl6XSfSh782M5CCT432/Uks1ZNu3Ldvfapjw+gFAqfjVHfSsgqNyj/dL6NZ3b23b31K8L0Gqn5fJ/tvbFTdoHNnXpFBf6coCHdcf8b6fPnf8dGm72jWpvK+He6iP6S3M9T2zW1TGHegs7xh8iVue4am2BTSC96Hb9U1Hnekc9bOL4WlGQTkpfOS2th2/++FIiVrR8njvtsmgIO34k7x/c1qp2vOgI1DtuBr5yWAJXQb1lYrWz10eT99afn0FoGDmfbG2LY/X43rb733VWoo59BiQf69KMB2nrqt+juw7VbHIuZWmvLK4wB14vbSqpdZKrqChujQMiIP8V5lEWcATW2ouBE1LkLU8ns7Yht7OlCQM3dYe4u6Sbf4ukyi3HGx1TW7r1S75d2nHn0x6jx1LQGZjtzlgW1uNr/FKniyoXrOzlEzeZbVtLLgA8G+ZRPdj+m+HT6bpDJmMUq30BIj94keZRI9jgsEyiTauBZEdx099otK374rRnljQsQpWH1nL4+lMr2+cyVKZzdi7uM10t6o76Ltj4hbdtzi/hTjjewDw2HXWKQcI77I88s6JD1BfptJhPWEg3I/IJDq5/8rykye8v5pxLS/hGnvtCe6gLikbbLWr7uUg0rafXUMEW08QHfhj13dvILh6hBig2srntmeO/zuIAabrs7oA8Fgm0WZkhlx1kn3Que/I/fSA9ycI9fsz4R7qm1+l6D4pidHdf3+BWMHoEef77xhiX69PjhZ5K9OZGRkbVruqniPR1td8griK9BPyTuht25Lt20DEClcQd3IuRrbZlBTqErr6BPY7gExVJiT75Du0f1YHeZJsXEep022ZROmZuyr/ZspNOk2WU5kM3E/rDYcw3tl1BEBjttWsS+0qA6gDeEBMpipOfr+BhuDGohTmAvfbCdv+iOHlBS7vvxnU+63JGuLR5PFxD/Xl0zHb28pjqGt/uJY/P8okOuL9pKg11FnnqW17kRnefxS/vgDwT5lEzxDfYbNN9cDXt02XeJtH0zt471gC0kQ2TFl3Lk9eMt0vttpVRUvy4LLrNXv23xf4vf9+xu/rUSv7bodPpkNibGzo2dd8kj+QJ6tF43drqI/pTdfr2nCm7wLECewXRX96Lm45Yv6bm6n6HuDt5KSvscndJxi8E/MiS2UatJV3yNuqb9B+ee3UJd6Ci/rH56D9XM0oadKxiobJGuKp7qFu8yirXbWFuOPouRVYAHFcnR5r2oP2Rtse0V0edAUxqPxq/Pzd0aa/0HJHRwyf7JUqHjvCzOTmtm2aLKsb9ZqNFX369t9XCKjvpnayr+kq0Ws6HdfbjmknS2dl39V2J+faaX96bt+/szCZN4N6bBi9Uo5LFh24y51JS/1tY5t3EGfxS11R5R79gimapmulDOd0TAqfss0MItuj9RjWQQ72fYPANkcAH+U8mi3Ux9V1mURZn411LAHZWU40Vsck1StT8xBkdrvttvXxmee+NPpvk+tNk2fkMfhfLGBcl/3qn5g+jh8A/GFjta8zNfvez8dbdOAupdAcaK52Vb7aVTHEAKAjqDjI7RQatmWUiQCNlDKo91tnZ893XCmYss1CBsn/hQiUpx7LR4jJ5vnE7Uw5iT9CvJd1XWYhkwxtl5tvZU3nOVuos2MmJ41lLY+bHDwnndTK/nsD8d21LTzQF5eTDITsa2IAf0CMx1P6mkJHm0yRmfc1xBX0oe/zKJ+3sbxsZls/4P1dcHXVuH/UtJ0+7vD+MlMxdmOyLjJWbHMyOejmEBObbiCyg7H8tarOtK6bfIGoIdtDTJ4per6k6rPpM3Covr/RB5ycQNj2/D7tUb2PKbreyx7z7r9aPutGXW7fz2nM62Z4H8BODURiiAFBZco+V0DsN/XqLfXxVk/2Pg1Ym7Woufz3XvdAI/uAuNGmWLapWUtd14wWsi3KDLicl/MHxh8bORT7gcnBVba5z/GVQVPNr5ycVmjYTg4xj+ADxPfW1X83635z+e/WyYrQ3OdO3K6JPtBUv2qinYPI42ULvE5ejNHd19Qn7vWYng+ZIKlgat/5TSMJl8r4JYZ4f2v8XgJU96X1extavtfUtt+M+Z6KAf2l7v3V6Al7VFWVye0TEREREZEGLJUhIiIiIvIAA3ciIiIiIg8wcCciIiIi8gADdyIiIiIiDzBwJyIiIiLyAAN3IiIiIiIPMHAnIiIiIvIAA3ciIiIiIg8wcCciIiIi8gADdyIiIiIiDzBwJyIiIiLyAAN3IiIiIiIPMHAnIiIiIvIAA3ciIiIiIg8wcCciIiIi8gADdyIiIiIiD/w/PAAFpwsOnHMAAAAASUVORK5CYII=';
+    const EXP_LOGO_S_B64 = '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';
+
+    // ═════════════════════════════════════════════════════════════════════
+    // rev110: 내보내기 — 고른 항목만 Word · PowerPoint · Excel(+PDF)로 저장
+    //   항목 = 보고서 모델의 섹션(요약 / 반영 전 / 반영 후 / 비교) + 항목별 현금흐름표 + 개략검토단가 예산서
+    //   Word·PDF는 기존 보고서 엔진, PowerPoint·Excel은 가이드 양식(A4 가로 슬라이드 / 남색 머리글 시트)
+    //   파일명: [프리셋명_]<보고서 제목>_yyyymmdd
+    // ═════════════════════════════════════════════════════════════════════
+    const EXP = { off: null, fmt: { docx: true, pptx: false, xlsx: false }, pdf: false, busy: false, msg: '', src: null };
+    const EXP_CHAPTERS = [
+      { key: 'sum', ko: '요약', en: 'Summary' },
+      { key: 'pre', ko: '재무구조 반영 전', en: 'Before Financing' },
+      { key: 'post', ko: '재무구조 반영 후', en: 'After Financing' },
+      { key: 'cmp', ko: '비교 분석', en: 'Comparison' },
+      { key: 'cf', ko: '현금흐름표', en: 'Cash Flow Statement' },
+      { key: 'rc', ko: '시설 CAPEX 개략검토단가', en: 'Facility CAPEX Rough Estimate' }
+    ];
+    function expSource() {
+      const en = state.lang === 'en';
+      const m = buildReportModel();
+      let cf = null;
+      try { cf = buildCashflowReportModel(); } catch (e) { cf = null; }
+      const items = [];
+      const firstPage = m.blocks.findIndex(b => b.type === 'page');
+      // 맨 끝 각주(※)는 떼어 두었다가, 고른 항목 중 마지막 섹션에 다시 붙인다
+      let foot = null;
+      const lastSec = [...m.blocks].reverse().find(b => b.type === 'sec');
+      if (lastSec) { const lb = lastSec.body[lastSec.body.length - 1]; if (lb && lb.type === 'note' && /^※/.test(lb.text || '')) foot = lastSec.body.pop(); }
+      const clean = s => String(s).replace(/\s*\n\s*/g, ' ').replace(/^[①-⑳]\s*/, '');
+      m.blocks.forEach((b, i) => {
+        if (b.type !== 'sec') return;
+        const chap = i < firstPage ? 'sum' : (b.group === 'post' ? 'post' : b.group === 'cmp' ? 'cmp' : 'pre');
+        items.push({ key: `${chap}|${clean(b.title)}`, chap, title: clean(b.title), sec: b });
+      });
+      if (cf) cf.blocks.forEach(b => {
+        if (b.type !== 'sec') return;
+        if (b.title === '요약' || b.title === 'Summary') b.title = en ? 'Key metrics & assumptions' : '주요 지표 · 가정';
+        items.push({ key: `cf|${b.title}`, chap: 'cf', title: b.title, sec: b });
+      });
+      if (facBasis() === 'rough') items.push({ key: 'rc|budget', chap: 'rc', title: en ? 'Itemized budget workbook' : '공종별 내역 예산서', special: 'rc' });
+      return { m, items, foot };
+    }
+    function expModel(src) {
+      const en = state.lang === 'en';
+      const picked = src.items.filter(it => !it.special && !EXP.off.has(it.key));
+      if (!picked.length) return null;
+      const m = src.m;
+      const blocks = [m.blocks.find(b => b.type === 'title')];
+      let prev = null;
+      picked.forEach(it => {
+        if (prev !== null && it.chap !== prev) blocks.push({ type: 'page' });
+        if (it.chap === 'cf' && prev !== 'cf') blocks.push({ type: 'sub', text: en ? 'Detailed cash flow statement' : '항목별 상세 현금흐름표' });
+        it.sec.chap = it.chap; it.sec.itemTitle = it.title;
+        blocks.push(it.sec); prev = it.chap;
+      });
+      const lastMain = [...picked].reverse().find(it => it.chap !== 'cf');
+      if (src.foot && lastMain) lastMain.sec.body.push(src.foot);
+      return { blocks, ymd: m.ymd, header: m.header, title: m.title, sub2: m.sub2 || '' };
+    }
+    function expPrefix() {
+      const p = presets.find(x => x.id === presetAppliedId);
+      return p && p.name && p.name.trim() ? `${p.name.trim()}_` : '';
+    }
+    // '<프리셋명>_<보고서 제목><tag>_yyyymmdd' — 제목 끝의 _YYMMDD 는 떼고 8자리 날짜를 붙인다
+    function expFileBase(title, tag) {
+      const d = new Date(), ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+      return `${expPrefix()}${String(title).replace(/_\d{6,8}$/, '')}${tag || ''}_${ymd}`;
+    }
+    function expPlan() {
+      const src = EXP.src; if (!src) return [];
+      const on = it => !EXP.off.has(it.key);
+      const main = src.items.some(it => !it.special && on(it));
+      const rc = src.items.some(it => it.special === 'rc' && on(it));
+      const f = EXP.fmt, out = [];
+      const base = expFileBase(src.m.title);
+      if (main && f.docx) out.push({ kind: 'docx', name: rptFileName(base, 'docx') });
+      if (main && f.pptx) out.push({ kind: 'pptx', name: rptFileName(base, 'pptx') });
+      if (main && f.xlsx) out.push({ kind: 'xlsx', name: rptFileName(base, 'xlsx') });
+      if (main && EXP.pdf) {
+        const doc = f.docx || f.xlsx || !f.pptx;
+        if (doc) out.push({ kind: 'pdf', name: rptFileName(base, 'pdf') });
+        if (f.pptx) out.push({ kind: 'pdfSlide', name: rptFileName(doc ? expFileBase(src.m.title, ' (PPT)') : base, 'pdf') });
+      }
+      if (rc) {
+        const rb = expPrefix() + rcFileBase();
+        if (f.xlsx) out.push({ kind: 'rcXlsx', name: rptFileName(rb, 'xlsx') });
+        if (EXP.pdf) out.push({ kind: 'rcPdf', name: rptFileName(rb, 'pdf') });
+      }
+      return out;
+    }
+    // 글자 폭: 보고서 글꼴(Pretendard) 실측, 글꼴을 못 읽으면 어림값
+    function expMeasurer(pf) {
+      if (!pf) return (s, f, sz) => { let w = 0; for (const ch of String(s)) w += /[ᄀ-ᇿ⺀-ￜ]/.test(ch) ? 0.92 : (ch === ' ' ? 0.26 : 0.56); return w * sz; };
+      return (s, f, sz) => {
+        const font = pf[f];
+        let w = 0;
+        for (const ch of String(s)) {
+          let cp = ch.codePointAt(0);
+          if (cp === 0xA0) cp = 0x20;
+          const g = font.cmap.get(cp) ?? font.cmap.get(0x3F) ?? 0;
+          w += font.adv[g] || 0;
+        }
+        return w / font.upm * sz;
+      };
+    }
+
+    // ---- 슬라이드 배치(pt, 왼쪽 위 원점 · A4 가로 822 × 595.2) — PowerPoint·PDF가 같은 배치를 쓴다 ----
+    // el: text{x,y,w,h,paras,lines,align,lh} | line | img{name: L|S} | table{x,y,w,colW,rows[{h,head,cells[{ps,lines,align,span,w,mL,mR,th}]}]}
+    function expDeck(model, mw) {
+      const en = state.lang === 'en';
+      const W = 822, H = 595.2, X0 = 50.7, X1 = 772, CW = X1 - X0, YT = 132.7, YB = 540;
+      const C = { or: 'F58220', ink: '000000', dk: '262626', g40: '404040', g59: '595959', ga6: 'A6A6A6', line: '0D0D0D' };
+      const fk = f => (f === 'B' || f === 'SB' ? 'FB' : 'FR');
+      const wd = (s, f, sz) => mw(s, fk(f), sz) * 1.03;
+      const colorOf = c => (c === RPT.OR ? C.or : (c === RPT.RED || c === RPT.GREEN) ? c : c === RPT.GREY ? C.g59 : null);
+      const paras = (content, base) => {
+        const out = [[]];
+        (Array.isArray(content) ? content : [content]).forEach(r => {
+          if (r == null || r === '') return;
+          const o = typeof r === 'string' ? { t: r } : r;
+          if (o.br) { out.push([]); return; }
+          const f = (o.b != null ? o.b : base.b) ? 'B' : (base.f || 'L');
+          const color = colorOf(o.color) || base.color || C.ink;
+          String(o.t ?? '').split('\n').forEach((s, i) => { if (i) out.push([]); if (s) out[out.length - 1].push({ t: s, f, sz: base.sz, color }); });
+        });
+        return out;
+      };
+      // 어절 단위 줄바꿈(한 어절이 폭보다 길 때만 글자 단위)
+      const wrap = (ps, maxW, defSz) => {
+        const lines = [];
+        ps.forEach(p => {
+          let line = [], lw = 0;
+          const put = (s, r, w) => { const last = line[line.length - 1]; if (last && last.r === r) { last.t += s; last.w += w; } else line.push({ t: s, r, w, f: r.f, sz: r.sz, color: r.color }); lw += w; };
+          const flush = () => { lines.push({ toks: line, sz: line.length ? Math.max(...line.map(tk => tk.sz)) : (p[0] ? p[0].sz : defSz) }); line = []; lw = 0; };
+          p.forEach(r => {
+            (r.t.match(/\S+\s*|\s+/g) || []).forEach(seg => {
+              const ww = wd(seg.replace(/\s+$/, ''), r.f, r.sz), full = wd(seg, r.f, r.sz);
+              if (line.length && lw + ww > maxW + 0.01) flush();
+              if (ww > maxW + 0.01) { for (const ch of seg) { const cw = wd(ch, r.f, r.sz); if (line.length && lw + cw > maxW + 0.01) flush(); put(ch, r, cw); } return; }
+              put(seg, r, full);
+            });
+          });
+          flush();
+        });
+        return lines;
+      };
+      const slides = [];
+      let cur = null, y = 0, chap = null;
+      const base = String(model.title).replace(/_\d{6,8}$/, '');
+      const add = el => { cur.els.push(el); return el; };
+      const text = (x, yy, w, h, ps, o = {}) => add({ k: 'text', x, y: yy, w, h, paras: ps, lines: wrap(ps, o.nowrap ? 1e6 : w, 10), align: o.align || 'l', lh: o.lh || 1.2 });
+      const one = (t, f, sz, color) => [[{ t: String(t), f, sz, color }]];
+      const hline = (x, yy, w, lw, color) => add({ k: 'line', x1: x, y1: yy, x2: x + w, y2: yy, w: lw, color });
+      const fitSz = (t, f, sz, maxW, min) => { let s = sz; while (s > min && wd(t, f, s) > maxW) s -= 0.5; return s; };
+      const newSlide = kind => { cur = { els: [], kind, num: kind === 'content' || kind === 'index' }; slides.push(cur); };
+      const contentSlide = () => {
+        newSlide('content');
+        text(50.6, 25.8, 660, 12.5, one(`${base}  I  ${String(chap.no).padStart(2, '0')}. ${chap.name}`, 'R', 10, C.g40), { nowrap: true });
+        text(X0, 61.6, 706.5, 28.5, [[{ t: chap.name, f: 'B', sz: 23.52, color: C.or }, ...(chap.sub ? [{ t: '  ' + chap.sub, f: 'B', sz: 23.52, color: C.ink }] : [])]], { nowrap: true });
+        if (model.sub2) text(X0, 91, CW, 19.4, one(model.sub2, 'B', fitSz(model.sub2, 'B', 16, CW, 9), C.ga6), { nowrap: true });
+        y = YT;
+      };
+      const ensure = h => { if (y + h > YB && y > YT + 1) contentSlide(); };
+      const drawStrip = b => {
+        const n = b.items.length, gap = 14, cw = (CW - gap * (n - 1)) / n;
+        ensure(58);
+        b.items.forEach((it, i) => {
+          const x = X0 + i * (cw + gap);
+          const vs = fitSz(it.value, 'B', 20, cw, 11);
+          text(x, y + (20 - vs) * 0.7, cw, 28.8, one(it.value, 'B', vs, it.color === RPT.RED ? RPT.RED : C.or), { nowrap: true });
+          text(x, y + 31, cw, 16, one(it.label, 'L', fitSz(it.label, 'L', 10.5, cw, 7.5), C.ink), { nowrap: true });
+        });
+        y += 58;
+      };
+      const drawText = (b, kind) => {
+        const st = kind === 'note' ? { sz: 8.5, f: 'L', color: C.g59, lh: 1.38, after: 6 } : kind === 'sub' ? { sz: 10.5, f: 'B', b: true, color: C.ink, lh: 1.3, after: 4 } : { sz: 10.5, f: 'L', color: C.ink, lh: 1.48, after: 10 };
+        const ps = paras(b.runs || [b.text], st);
+        const h = wrap(ps, CW, st.sz).length * st.sz * st.lh;
+        ensure(h + (kind === 'sub' ? 46 : 0));
+        if (kind === 'sub') y += 5;
+        text(X0, y, CW, h, ps, { lh: st.lh });
+        y += h + st.after;
+      };
+      const drawTable = b => {
+        const tw = b.cols.reduce((s, v) => s + v, 0);
+        const colW = b.cols.map(c => c / tw * CW);
+        const SZ = 9.5, HSZ = 10, LH = 1.3, padY = 3.4;
+        const rows = b.rows.map(row => {
+          let ci = 0;
+          const sz = row.head ? HSZ : SZ;
+          const cells = row.cells.map((c, i) => {
+            const co = (row.cellOpts && row.cellOpts[i]) || {};
+            const span = co.span || 1;
+            const w = colW.slice(ci, ci + span).reduce((s, v) => s + v, 0);
+            const jc = co.jc || (b.align && b.align[i]) || (i === 0 ? 'left' : 'center');
+            const align = jc === 'center' ? 'ctr' : jc === 'right' ? 'r' : 'l';
+            const mL = align === 'l' ? 0 : 3, mR = align === 'l' ? 8 : 3;
+            const ps = paras(Array.isArray(c) ? c : [c], { sz, b: !!(row.head || row.bold || co.b || co.label), color: C.ink });
+            const lines = wrap(ps, w - mL - mR, sz);
+            ci += span;
+            return { ps, lines, align, span, w, mL, mR, sz, th: lines.length * sz * LH };
+          });
+          return { head: !!row.head, cells, h: Math.max(row.head ? 21 : 19, Math.max(0, ...cells.map(c => c.th)) + padY * 2) };
+        });
+        if (!rows.length) return;
+        const headRow = rows[0].head ? rows[0] : null;
+        ensure(rows[0].h + (rows[1] ? rows[1].h : 0));
+        let chunk = [], y0 = y;
+        const emit = () => { if (chunk.length) add({ k: 'table', x: X0, y: y0, w: CW, colW, rows: chunk, lh: LH }); chunk = []; };
+        rows.forEach((r, ri) => {
+          if (y + r.h > YB && chunk.length) {
+            emit(); contentSlide(); y0 = y;
+            if (headRow && ri > 0) { chunk.push(headRow); y += headRow.h; }
+          }
+          chunk.push(r); y += r.h;
+        });
+        emit();
+        y += 12;
+      };
+      const drawSec = s => {
+        const title = s.itemTitle || String(s.title).replace(/\s*\n\s*/g, ' ');
+        const hasStrip = s.body.some(b => b.type === 'strip');
+        ensure(17.5 + (hasStrip ? 84 : 72));
+        s.startSlide = slides.length;
+        add({ k: 'text', x: X0 - 2, y, w: CW, h: 17.5, paras: one('▶ ' + title, 'B', 13, C.ink), lines: wrap(one('▶ ' + title, 'B', 13, C.ink), 1e6, 13), align: 'l', lh: 1.2, bullet: true });
+        y += 17.5 + 4;
+        if (hasStrip) { hline(X0, y, CW, 0.5, C.line); y += 14; } else y += 4;
+        s.body.forEach(b => {
+          if (b.type === 'table') drawTable(b);
+          else if (b.type === 'strip') drawStrip(b);
+          else if (b.type === 'gap') y += 6;
+          else drawText(b, b.type);
+        });
+        y += 10;
+      };
+      newSlide('cover'); newSlide('index');
+      const chaps = [];
+      model.blocks.forEach(b => {
+        if (b.type !== 'sec') return;
+        if (!chap || chap.key !== b.chap) {
+          const def = EXP_CHAPTERS.find(c => c.key === b.chap) || EXP_CHAPTERS[0];
+          chap = { key: def.key, no: chaps.length + 1, name: en ? def.en : def.ko, sub: en ? '' : def.en, secs: [] };
+          chaps.push(chap);
+          contentSlide();
+        }
+        drawSec(b);
+        chap.secs.push({ title: b.itemTitle || String(b.title).replace(/\s*\n\s*/g, ' '), page: b.startSlide });
+      });
+      // 표지 · 마지막 장 공통 틀
+      const frame = s => {
+        cur = s;
+        text(50.4, 25.8, 432, 12.5, one(en ? 'Strategic Business Office  I  AIDC Revenue Simulator' : '전략사업실  I  AIDC 수익구조 시뮬레이션', 'R', 10, C.g40), { nowrap: true });
+        add({ k: 'img', name: 'L', x: 687.3, y: 21.7, w: 87, h: 26.4 });
+        hline(50.6, 70.3, 721.4, 1, C.ink);
+        text(49, 556.9, 360, 12.5, one('SUNJIN Engineering & Architecture Co., Ltd.', 'M', 10, C.g40), { nowrap: true });
+      };
+      frame(slides[0]);
+      const d6 = String(model.ymd).replace(/\D/g, '').slice(2);
+      const preset = presets.find(x => x.id === presetAppliedId);
+      text(50.7, 75.2, 620, 19.2, [[{ t: `${d6.slice(0, 2)}.${d6.slice(2, 4)}.${d6.slice(4, 6)}`, f: 'SB', sz: 16, color: C.dk }, ...(preset && preset.name ? [{ t: '   ' + preset.name, f: 'SB', sz: 16, color: C.ga6 }] : [])]], { nowrap: true });
+      const tb = model.blocks.find(b => b.type === 'title');
+      const titleLines = tb && tb.lines && tb.lines.length ? tb.lines.map(s => String(s).replace(/_\d{6,8}$/, '')) : [base];
+      const ts = Math.min(...titleLines.map(s => fitSz(s, 'B', 48.5, 716, 22)));
+      const tlh = 1.407;
+      text(50.4, 501.1 - titleLines.length * ts * tlh, 716.4, titleLines.length * ts * tlh, titleLines.map(s => [{ t: s, f: 'B', sz: ts, color: C.dk }]), { lh: tlh, nowrap: true });
+      // INDEX — 장(왼쪽) · 항목과 쪽 번호(오른쪽). 항목이 많으면 줄 간격·글자를 줄여 한 장에 담는다
+      cur = slides[1];
+      text(50.6, 25.8, 576, 12.5, one(`${base}  I  INDEX`, 'R', 10, C.g40), { nowrap: true });
+      add({ k: 'img', name: 'S', x: 729.7, y: 27, w: 44.2, h: 10 });
+      text(50.7, 53.2, 144, 21.8, one('INDEX', 'B', 18, C.ink), { nowrap: true });
+      const nItems = chaps.reduce((s, c) => s + c.secs.length, 0);
+      const k = Math.max(0.55, Math.min(1, (YB - 96) / (nItems * 18.2 + chaps.length * 32.9)));
+      let iy = 92.6;
+      chaps.forEach(c => {
+        hline(49.8, iy, 721.9, 1, C.ink);
+        text(49.8, iy + 5.7 * k, 388.8, 18.7 * k, one(`${String(c.no).padStart(2, '0')}. ${c.name}`, 'SB', 15 * k, C.ink), { nowrap: true });
+        c.secs.forEach((s, i) => {
+          const yy = iy + 5.7 * k + i * 18.2 * k;
+          text(455.1, yy, 270, 18.2 * k, one(s.title, 'M', fitSz(s.title, 'M', 13 * k, 270, 6.5), C.dk), { nowrap: true });
+          text(735.2, yy, 33.8, 18.2 * k, one(String(s.page).padStart(2, '0'), 'M', 13 * k, C.dk), { align: 'r', nowrap: true });
+        });
+        iy += (5.7 + c.secs.length * 18.2 + 27.2) * k;
+      });
+      hline(49.8, iy, 721.9, 1, C.ink);
+      newSlide('end'); frame(cur);
+      text(50.4, 432.9, 716.4, 68.3, one('Thank you.', 'B', 48.5, C.dk), { lh: tlh, nowrap: true });
+      return { slides, W, H };
+    }
+
+    // ---- PowerPoint(.pptx) — 가이드 양식: A4 가로 · Freesentation · 가는 가로선 표 ----
+    function expPptx(deck) {
+      const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+      const NS = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"';
+      const RELNS = 'xmlns="http://schemas.openxmlformats.org/package/2006/relationships"';
+      const RT = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
+      const E = v => Math.round(v * 12700);
+      const FACE = { L: 'Freesentation 3 Light', R: 'Freesentation 4 Regular', M: 'Freesentation 5 Medium', SB: 'Freesentation 6 SemiBold', B: 'Freesentation 7 Bold' };
+      const rPr = (r, tag) => { const f = FACE[r.f] || FACE.L; return `<${tag} lang="ko-KR" altLang="en-US" sz="${Math.round(r.sz * 100)}" dirty="0"><a:solidFill><a:srgbClr val="${r.color || '000000'}"/></a:solidFill><a:latin typeface="${f}"/><a:ea typeface="${f}"/><a:cs typeface="${f}"/></${tag}>`; };
+      const para = (runs, align, lh, defRun) => {
+        const last = runs[runs.length - 1] || defRun;
+        const sz = runs.length ? Math.max(...runs.map(r => r.sz)) : defRun.sz;
+        return `<a:p><a:pPr marL="0" indent="0" algn="${align}" latinLnBrk="0"><a:lnSpc><a:spcPts val="${Math.round(sz * lh * 100)}"/></a:lnSpc><a:buNone/></a:pPr>${runs.map(r => `<a:r>${rPr(r, 'a:rPr')}<a:t>${xEsc(r.t)}</a:t></a:r>`).join('')}${rPr(last, 'a:endParaRPr')}</a:p>`;
+      };
+      const parasXml = (ps, align, lh) => { const def = (ps.find(p => p.length) || [{ f: 'L', sz: 10, color: '000000' }])[0]; return ps.map(p => para(p, align, lh, def)).join(''); };
+      const xfrm = (x, y, w, h, tag = 'a:xfrm') => `<${tag}><a:off x="${E(x)}" y="${E(y)}"/><a:ext cx="${E(w)}" cy="${E(h)}"/></${tag}>`;
+      const LN = '<a:solidFill><a:srgbClr val="0D0D0D"/></a:solidFill><a:prstDash val="solid"/>';
+      const slideXml = (s, si) => {
+        let id = 1;
+        const nid = () => ++id;
+        const body = s.els.map(el => {
+          if (el.k === 'text') {
+            const n = nid();
+            return `<p:sp><p:nvSpPr><p:cNvPr id="${n}" name="Text ${n}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(el.x, el.y, el.w, el.h)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t"><a:noAutofit/></a:bodyPr><a:lstStyle/>${parasXml(el.paras, el.align, el.lh)}</p:txBody></p:sp>`;
+          }
+          if (el.k === 'line') {
+            const n = nid();
+            return `<p:cxnSp><p:nvCxnSpPr><p:cNvPr id="${n}" name="Line ${n}"/><p:cNvCxnSpPr/><p:nvPr/></p:nvCxnSpPr><p:spPr>${xfrm(el.x1, el.y1, el.x2 - el.x1, el.y2 - el.y1)}<a:prstGeom prst="line"><a:avLst/></a:prstGeom><a:ln w="${E(el.w)}"><a:solidFill><a:srgbClr val="${el.color}"/></a:solidFill></a:ln></p:spPr></p:cxnSp>`;
+          }
+          if (el.k === 'img') {
+            const n = nid();
+            return `<p:pic><p:nvPicPr><p:cNvPr id="${n}" name="Logo ${n}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${el.name === 'L' ? 'rId2' : 'rId3'}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr>${xfrm(el.x, el.y, el.w, el.h)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`;
+          }
+          if (el.k === 'table') {
+            const n = nid();
+            const h = el.rows.reduce((sum, r) => sum + r.h, 0);
+            const trs = el.rows.map(r => `<a:tr h="${E(r.h)}">${r.cells.map(c => {
+              const tc = `<a:tc${c.span > 1 ? ` gridSpan="${c.span}"` : ''}><a:txBody><a:bodyPr/><a:lstStyle/>${parasXml(c.ps, c.align, el.lh)}</a:txBody><a:tcPr marL="${E(c.mL)}" marR="${E(c.mR)}" marT="${E(1.2)}" marB="${E(1.2)}" anchor="ctr"><a:lnL w="0"><a:noFill/></a:lnL><a:lnR w="0"><a:noFill/></a:lnR><a:lnT w="6350" cap="flat" cmpd="sng" algn="ctr">${LN}</a:lnT><a:lnB w="6350" cap="flat" cmpd="sng" algn="ctr">${LN}</a:lnB><a:noFill/></a:tcPr></a:tc>`;
+              return tc + '<a:tc hMerge="1"><a:txBody><a:bodyPr/><a:lstStyle/><a:p/></a:txBody><a:tcPr/></a:tc>'.repeat(Math.max(0, c.span - 1));
+            }).join('')}</a:tr>`).join('');
+            return `<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="${n}" name="Table ${n}"/><p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr>${xfrm(el.x, el.y, el.w, h, 'p:xfrm')}<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl><a:tblPr/><a:tblGrid>${el.colW.map(w => `<a:gridCol w="${E(w)}"/>`).join('')}</a:tblGrid>${trs}</a:tbl></a:graphicData></a:graphic></p:graphicFrame>`;
+          }
+          return '';
+        }).join('');
+        const numRun = { f: 'R', sz: 10, color: '2D2D2D' };
+        const num = s.num ? `<p:sp><p:nvSpPr><p:cNvPr id="${nid()}" name="Slide Number"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(703.2, 557.5, 68.2, 24.4)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t"><a:noAutofit/></a:bodyPr><a:lstStyle/><a:p><a:pPr algn="r"/><a:fld id="{F7021451-1387-4CA6-816F-3879F97B5CBC}" type="slidenum">${rPr(numRun, 'a:rPr')}<a:t>${si + 1}</a:t></a:fld>${rPr(numRun, 'a:endParaRPr')}</a:p></p:txBody></p:sp>` : '';
+        return `${XML}<p:sld ${NS}><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>${body}${num}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
+      };
+      const n = deck.slides.length;
+      const SPT = '<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>';
+      const lvl = '<a:lvl1pPr marL="0" indent="0" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1"><a:buNone/><a:defRPr sz="1800" kern="1200"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="+mn-lt"/><a:ea typeface="+mn-ea"/><a:cs typeface="+mn-cs"/></a:defRPr></a:lvl1pPr>';
+      const presentation = `${XML}<p:presentation ${NS} saveSubsetFonts="1"><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst>${deck.slides.map((_, i) => `<p:sldId id="${256 + i}" r:id="rId${i + 2}"/>`).join('')}</p:sldIdLst><p:sldSz cx="10439705" cy="7559345"/><p:notesSz cx="7559345" cy="10439705"/><p:defaultTextStyle>${lvl}</p:defaultTextStyle></p:presentation>`;
+      const presRels = `${XML}<Relationships ${RELNS}><Relationship Id="rId1" Type="${RT}slideMaster" Target="slideMasters/slideMaster1.xml"/>${deck.slides.map((_, i) => `<Relationship Id="rId${i + 2}" Type="${RT}slide" Target="slides/slide${i + 1}.xml"/>`).join('')}<Relationship Id="rId${n + 2}" Type="${RT}theme" Target="theme/theme1.xml"/></Relationships>`;
+      const master = `${XML}<p:sldMaster ${NS}><p:cSld><p:bg><p:bgRef idx="1001"><a:schemeClr val="bg1"/></p:bgRef></p:bg><p:spTree>${SPT}</p:spTree></p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst><p:txStyles><p:titleStyle>${lvl}</p:titleStyle><p:bodyStyle>${lvl}</p:bodyStyle><p:otherStyle>${lvl}</p:otherStyle></p:txStyles></p:sldMaster>`;
+      const masterRels = `${XML}<Relationships ${RELNS}><Relationship Id="rId1" Type="${RT}slideLayout" Target="../slideLayouts/slideLayout1.xml"/><Relationship Id="rId2" Type="${RT}theme" Target="../theme/theme1.xml"/></Relationships>`;
+      const layout = `${XML}<p:sldLayout ${NS} type="blank" preserve="1"><p:cSld name="DEFAULT"><p:spTree>${SPT}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>`;
+      const layoutRels = `${XML}<Relationships ${RELNS}><Relationship Id="rId1" Type="${RT}slideMaster" Target="../slideMasters/slideMaster1.xml"/></Relationships>`;
+      const sf = '<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>';
+      const lnS = `<a:ln w="6350" cap="flat" cmpd="sng" algn="ctr">${sf}<a:prstDash val="solid"/></a:ln>`;
+      const clr = (tag, v) => `<a:${tag}><a:srgbClr val="${v}"/></a:${tag}>`;
+      const fontSet = f => `<a:latin typeface="${f}"/><a:ea typeface="${f}"/><a:cs typeface="${f}"/>`;
+      const theme = `${XML}<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="AIDC"><a:themeElements><a:clrScheme name="AIDC">${clr('dk1', '000000')}${clr('lt1', 'FFFFFF')}${clr('dk2', '262626')}${clr('lt2', 'F2F2F2')}${clr('accent1', 'F58220')}${clr('accent2', '404040')}${clr('accent3', '767171')}${clr('accent4', 'A6A6A6')}${clr('accent5', 'C00000')}${clr('accent6', '1BA85E')}${clr('hlink', '0563C1')}${clr('folHlink', '954F72')}</a:clrScheme><a:fontScheme name="AIDC"><a:majorFont>${fontSet(FACE.B)}</a:majorFont><a:minorFont>${fontSet(FACE.R)}</a:minorFont></a:fontScheme><a:fmtScheme name="AIDC"><a:fillStyleLst>${sf.repeat(3)}</a:fillStyleLst><a:lnStyleLst>${lnS.repeat(3)}</a:lnStyleLst><a:effectStyleLst>${'<a:effectStyle><a:effectLst/></a:effectStyle>'.repeat(3)}</a:effectStyleLst><a:bgFillStyleLst>${sf.repeat(3)}</a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>`;
+      const CT = 'application/vnd.openxmlformats-officedocument.presentationml.';
+      const contentTypes = `${XML}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/ppt/presentation.xml" ContentType="${CT}presentation.main+xml"/><Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="${CT}slideMaster+xml"/><Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="${CT}slideLayout+xml"/><Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>${deck.slides.map((_, i) => `<Override PartName="/ppt/slides/slide${i + 1}.xml" ContentType="${CT}slide+xml"/>`).join('')}</Types>`;
+      const bytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      const files = [
+        { name: '[Content_Types].xml', data: contentTypes },
+        { name: '_rels/.rels', data: `${XML}<Relationships ${RELNS}><Relationship Id="rId1" Type="${RT}officeDocument" Target="ppt/presentation.xml"/></Relationships>` },
+        { name: 'ppt/presentation.xml', data: presentation },
+        { name: 'ppt/_rels/presentation.xml.rels', data: presRels },
+        { name: 'ppt/slideMasters/slideMaster1.xml', data: master },
+        { name: 'ppt/slideMasters/_rels/slideMaster1.xml.rels', data: masterRels },
+        { name: 'ppt/slideLayouts/slideLayout1.xml', data: layout },
+        { name: 'ppt/slideLayouts/_rels/slideLayout1.xml.rels', data: layoutRels },
+        { name: 'ppt/theme/theme1.xml', data: theme },
+        { name: 'ppt/media/logo-l.png', data: bytes(EXP_LOGO_L_B64) },
+        { name: 'ppt/media/logo-s.png', data: bytes(EXP_LOGO_S_B64) }
+      ];
+      deck.slides.forEach((s, i) => {
+        const useL = s.els.some(el => el.k === 'img' && el.name === 'L'), useS = s.els.some(el => el.k === 'img' && el.name === 'S');
+        files.push({ name: `ppt/slides/slide${i + 1}.xml`, data: slideXml(s, i) });
+        files.push({ name: `ppt/slides/_rels/slide${i + 1}.xml.rels`, data: `${XML}<Relationships ${RELNS}><Relationship Id="rId1" Type="${RT}slideLayout" Target="../slideLayouts/slideLayout1.xml"/>${useL ? `<Relationship Id="rId2" Type="${RT}image" Target="../media/logo-l.png"/>` : ''}${useS ? `<Relationship Id="rId3" Type="${RT}image" Target="../media/logo-s.png"/>` : ''}</Relationships>` });
+      });
+      return zipStore(files, 'application/vnd.openxmlformats-officedocument.presentationml.presentation');
+    }
+
+    // ---- PDF 조립(글꼴 포함 · 그림 여러 장) — 슬라이드 PDF용 ----
+    async function pdfAssemble({ fonts, used, pages, w, h, images, title }) {
+      const te = new TextEncoder();
+      const objs = [];
+      const alloc = () => { objs.push(null); return objs.length; };
+      const setObj = (num, dict, stream) => { objs[num - 1] = { num, dict, stream }; };
+      const streamObj = async (num, dictExtra, bytes) => {
+        const z = await pdfDeflate(bytes);
+        const data = z || bytes;
+        setObj(num, `<< ${dictExtra} /Length ${data.length}${z ? ' /Filter /FlateDecode' : ''} >>`, data);
+      };
+      const nCatalog = alloc(), nPages = alloc(), nInfo = alloc();
+      const fontRefs = {};
+      for (const key of ['FR', 'FB']) {
+        const font = fonts[key];
+        const nType0 = alloc(), nCid = alloc(), nDesc = alloc(), nFile = alloc(), nUni = alloc();
+        fontRefs[key] = nType0;
+        const name = key === 'FB' ? 'Pretendard-Bold' : 'Pretendard-Regular';
+        const sc = 1000 / font.upm;
+        const gids = [...used[key].keys()].sort((a, b) => a - b);
+        const Wd = gids.map(g => `${g} [${Math.round(font.adv[g] * sc)}]`).join(' ');
+        await streamObj(nFile, `/Length1 ${font.bytes.length}`, font.bytes);
+        setObj(nDesc, `<< /Type /FontDescriptor /FontName /${name} /Flags 4 /FontBBox [${font.bbox.map(v => Math.round(v * sc)).join(' ')}] /ItalicAngle 0 /Ascent ${Math.round(font.ascent * sc)} /Descent ${Math.round(font.descent * sc)} /CapHeight ${Math.round(font.capHeight * sc)} /StemV ${key === 'FB' ? 120 : 80} /FontFile2 ${nFile} 0 R >>`);
+        setObj(nCid, `<< /Type /Font /Subtype /CIDFontType2 /BaseFont /${name} /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor ${nDesc} 0 R /DW 1000 /W [${Wd}] /CIDToGIDMap /Identity >>`);
+        const bf = gids.map(g => `<${g.toString(16).padStart(4, '0')}> <${used[key].get(g).toString(16).padStart(4, '0')}>`);
+        let cmapTxt = '/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n';
+        for (let i = 0; i < bf.length; i += 100) cmapTxt += `${Math.min(100, bf.length - i)} beginbfchar\n${bf.slice(i, i + 100).join('\n')}\nendbfchar\n`;
+        cmapTxt += 'endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n';
+        await streamObj(nUni, '', te.encode(cmapTxt));
+        setObj(nType0, `<< /Type /Font /Subtype /Type0 /BaseFont /${name} /Encoding /Identity-H /DescendantFonts [${nCid} 0 R] /ToUnicode ${nUni} 0 R >>`);
+      }
+      const xo = [];
+      for (const im of (images || [])) {
+        if (!im || !im.data) continue;
+        const nImg = alloc(), nMask = alloc();
+        await streamObj(nMask, `/Type /XObject /Subtype /Image /Width ${im.data.w} /Height ${im.data.h} /ColorSpace /DeviceGray /BitsPerComponent 8`, im.data.alpha);
+        await streamObj(nImg, `/Type /XObject /Subtype /Image /Width ${im.data.w} /Height ${im.data.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /SMask ${nMask} 0 R`, im.data.rgb);
+        xo.push(`/${im.name} ${nImg} 0 R`);
+      }
+      const pageNums = [];
+      for (const p of pages) {
+        const nPage = alloc(), nContent = alloc();
+        pageNums.push(nPage);
+        await streamObj(nContent, '', te.encode(p.join('\n')));
+        setObj(nPage, `<< /Type /Page /Parent ${nPages} 0 R /MediaBox [0 0 ${w} ${h}] /Resources << /Font << /FR ${fontRefs.FR} 0 R /FB ${fontRefs.FB} 0 R >>${xo.length ? ` /XObject << ${xo.join(' ')} >>` : ''} >> /Contents ${nContent} 0 R >>`);
+      }
+      setObj(nPages, `<< /Type /Pages /Kids [${pageNums.map(n => `${n} 0 R`).join(' ')}] /Count ${pageNums.length} >>`);
+      setObj(nCatalog, `<< /Type /Catalog /Pages ${nPages} 0 R >>`);
+      const utf16 = s => 'FEFF' + Array.from(s, ch => ch.charCodeAt(0).toString(16).padStart(4, '0')).join('');
+      const dt = new Date();
+      const pad2 = v => String(v).padStart(2, '0');
+      setObj(nInfo, `<< /Title <${utf16(title)}> /Producer (AIDC Revenue Simulator) /CreationDate (D:${dt.getFullYear()}${pad2(dt.getMonth() + 1)}${pad2(dt.getDate())}${pad2(dt.getHours())}${pad2(dt.getMinutes())}${pad2(dt.getSeconds())}) >>`);
+      const parts = [];
+      let offset = 0;
+      const push = u8 => { parts.push(u8); offset += u8.length; };
+      push(te.encode('%PDF-1.4\n'));
+      push(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+      const offsets = [];
+      objs.forEach(o => {
+        offsets.push(offset);
+        push(te.encode(`${o.num} 0 obj\n${o.dict}\n`));
+        if (o.stream) { push(te.encode('stream\n')); push(o.stream); push(te.encode('\nendstream\n')); }
+        push(te.encode('endobj\n'));
+      });
+      const xrefOff = offset;
+      let xref = `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+      offsets.forEach(o => { xref += `${String(o).padStart(10, '0')} 00000 n \n`; });
+      xref += `trailer\n<< /Size ${objs.length + 1} /Root ${nCatalog} 0 R /Info ${nInfo} 0 R >>\nstartxref\n${xrefOff}\n%%EOF\n`;
+      push(te.encode(xref));
+      return new Blob(parts, { type: 'application/pdf' });
+    }
+    function expDecodePng(b64) {
+      return new Promise(resolve => {
+        try {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const c = document.createElement('canvas');
+              c.width = img.naturalWidth; c.height = img.naturalHeight;
+              const ctx = c.getContext('2d');
+              ctx.drawImage(img, 0, 0);
+              const px = ctx.getImageData(0, 0, c.width, c.height).data;
+              const rgb = new Uint8Array(c.width * c.height * 3), alpha = new Uint8Array(c.width * c.height);
+              for (let i = 0, j = 0; i < px.length; i += 4, j++) { rgb[j * 3] = px[i]; rgb[j * 3 + 1] = px[i + 1]; rgb[j * 3 + 2] = px[i + 2]; alpha[j] = px[i + 3]; }
+              resolve({ w: c.width, h: c.height, rgb, alpha });
+            } catch (e) { resolve(null); }
+          };
+          img.onerror = () => resolve(null);
+          img.src = 'data:image/png;base64,' + b64;
+        } catch (e) { resolve(null); }
+      });
+    }
+    // 슬라이드 배치 → PDF (A4 가로). 글꼴은 보고서와 같은 Pretendard(Regular·Bold)
+    async function expDeckPdf(deck, pf, title) {
+      if (!pf) throw new Error('font');
+      const used = { FR: new Map(), FB: new Map() };
+      const mw = expMeasurer(pf);
+      const H = deck.H;
+      const n2 = v => (Math.round(v * 100) / 100).toString();
+      const rgb = hex => { const hx = (hex || '000000').replace('#', ''); return [0, 2, 4].map(i => n2(parseInt(hx.substr(i, 2), 16) / 255)).join(' '); };
+      const fk = f => (f === 'B' || f === 'SB' ? 'FB' : 'FR');
+      const enc = (str, f) => {
+        const font = pf[f];
+        let hex = '';
+        for (const ch of String(str)) {
+          let cp = ch.codePointAt(0);
+          if (cp === 0xA0) cp = 0x20;
+          let g = font.cmap.get(cp);
+          if (g == null) g = font.cmap.get(0x3F) || 0;
+          used[f].set(g, cp);
+          hex += g.toString(16).padStart(4, '0');
+        }
+        return hex;
+      };
+      const hasTri = pf.FB.cmap.has(0x25B6);
+      const drawLines = (ops, lines, x, top, w, align, lh) => {
+        let yy = top;
+        lines.forEach(ln => {
+          const lhPt = ln.sz * lh;
+          const real = ln.toks.map((tk, i) => mw(i === ln.toks.length - 1 ? tk.t.replace(/\s+$/, '') : tk.t, fk(tk.f), tk.sz));
+          const lw = real.reduce((s, v) => s + v, 0);
+          let xs = align === 'r' ? x + w - lw : align === 'ctr' ? x + (w - lw) / 2 : x;
+          const base = H - (yy + lhPt * 0.5 + ln.sz * 0.35);
+          ln.toks.forEach((tk, i) => {
+            let s = tk.t, x0 = xs;
+            if (!hasTri && s.charCodeAt(0) === 0x25B6) {   // ▶ 글리프가 없으면 삼각형을 직접 그린다
+              const a = tk.sz * 0.62;
+              ops.push(`${rgb(tk.color)} rg ${n2(x0 + 1)} ${n2(base - tk.sz * 0.06)} m ${n2(x0 + 1)} ${n2(base - tk.sz * 0.06 + a)} l ${n2(x0 + 1 + a * 0.86)} ${n2(base - tk.sz * 0.06 + a / 2)} l f`);
+              x0 += mw('▶', fk(tk.f), tk.sz); s = s.slice(1);
+            }
+            if (s) ops.push(`BT /${fk(tk.f)} ${n2(tk.sz)} Tf ${rgb(tk.color)} rg 1 0 0 1 ${n2(x0)} ${n2(base)} Tm <${enc(s, fk(tk.f))}> Tj ET`);
+            xs += real[i];
+          });
+          yy += lhPt;
+        });
+      };
+      const pages = deck.slides.map((s, si) => {
+        const ops = [];
+        s.els.forEach(el => {
+          if (el.k === 'text') drawLines(ops, el.lines, el.x, el.y, el.w, el.align, el.lh);
+          else if (el.k === 'line') ops.push(`${rgb(el.color)} RG ${n2(el.w)} w ${n2(el.x1)} ${n2(H - el.y1)} m ${n2(el.x2)} ${n2(H - el.y2)} l S`);
+          else if (el.k === 'img') ops.push(`q ${n2(el.w)} 0 0 ${n2(el.h)} ${n2(el.x)} ${n2(H - el.y - el.h)} cm /Im${el.name} Do Q`);
+          else if (el.k === 'table') {
+            let yy = el.y;
+            el.rows.forEach(r => {
+              ops.push(`${rgb('0D0D0D')} RG 0.5 w ${n2(el.x)} ${n2(H - yy)} m ${n2(el.x + el.w)} ${n2(H - yy)} l S`);
+              let cx = el.x;
+              r.cells.forEach(c => { drawLines(ops, c.lines, cx + c.mL, yy + (r.h - c.th) / 2, c.w - c.mL - c.mR, c.align, el.lh); cx += c.w; });
+              yy += r.h;
+              ops.push(`${rgb('0D0D0D')} RG 0.5 w ${n2(el.x)} ${n2(H - yy)} m ${n2(el.x + el.w)} ${n2(H - yy)} l S`);
+            });
+          }
+        });
+        if (s.num) { const t = String(si + 1), w = mw(t, 'FR', 10); ops.push(`BT /FR 10 Tf ${rgb('2D2D2D')} rg 1 0 0 1 ${n2(771.4 - w)} ${n2(H - 557.5 - 9.5)} Tm <${enc(t, 'FR')}> Tj ET`); }
+        return ops;
+      });
+      const images = [{ name: 'ImL', data: await expDecodePng(EXP_LOGO_L_B64) }, { name: 'ImS', data: await expDecodePng(EXP_LOGO_S_B64) }];
+      return pdfAssemble({ fonts: pf, used, pages, w: deck.W, h: H, images, title });
+    }
+
+    // ---- Excel(.xlsx) — 가이드 양식: 눈금선 없음 · 남색 머리글 · 줄무늬 · 장별 시트. 숫자는 실제 숫자 셀 ----
+    function expXlsx(model) {
+      const en = state.lang === 'en';
+      const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+      const INK = '20324A';
+      const fonts = [], fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'], numFmts = [], xfs = [];
+      const reg = (arr, xml) => { let i = arr.indexOf(xml); if (i < 0) { arr.push(xml); i = arr.length - 1; } return i; };
+      const font = (sz, b, color) => reg(fonts, `<font>${b ? '<b/>' : ''}<sz val="${sz}"/><color rgb="FF${color}"/><name val="Arial"/><family val="2"/></font>`);
+      const fill = color => (color ? reg(fills, `<fill><patternFill patternType="solid"><fgColor rgb="FF${color}"/><bgColor indexed="64"/></patternFill></fill>`) : 0);
+      const fmt = code => (code ? 164 + reg(numFmts, code) : 0);
+      const xf = o => reg(xfs, `<xf numFmtId="${fmt(o.fmt)}" fontId="${font(o.sz || 11, !!o.b, o.color || INK)}" fillId="${fill(o.fill)}" borderId="0" xfId="0" applyFont="1"${o.fill ? ' applyFill="1"' : ''}${o.fmt ? ' applyNumberFormat="1"' : ''} applyAlignment="1"><alignment${o.h ? ` horizontal="${o.h}"` : ''} vertical="center"${o.wrap ? ' wrapText="1"' : ''}/></xf>`);
+      xf({});
+      const xlColor = c => (c === RPT.OR ? '9C5700' : c === RPT.RED ? 'C00000' : c === RPT.GREEN ? '1A7F4B' : c === RPT.GREY ? '617188' : null);
+      const cellText = c => (Array.isArray(c) ? c : [c]).map(r => (r == null ? '' : typeof r === 'string' ? r : r.br ? '\n' : String(r.t ?? ''))).join('');
+      const numOf = s => {
+        const m = /^([\-−])?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(억|%p|%|배|x)?$/.exec(s);
+        if (!m || (/^0\d/.test(m[2]))) return null;
+        const dec = m[3] ? m[3].length : 0;
+        return { v: Number(m[2].replace(/,/g, '') + (m[3] ? '.' + m[3] : '')) * (m[1] ? -1 : 1), fmt: `#,##0${dec ? '.' + '0'.repeat(dec) : ''}${m[4] ? `"${m[4]}"` : ''}` };
+      };
+      const units = s => { let u = 0; for (const ch of String(s)) u += /[ᄀ-ᇿ⺀-ￜ]/.test(ch) ? 2.05 : 1.12; return u; };
+      const colLetter = i => { let s = ''; i++; while (i > 0) { const r = (i - 1) % 26; s = String.fromCharCode(65 + r) + s; i = Math.floor((i - 1) / 26); } return s; };
+      const base = String(model.title).replace(/_\d{6,8}$/, '');
+      const sheets = [];
+      let sh = null;
+      model.blocks.forEach(b => {
+        if (b.type !== 'sec') return;
+        if (!sh || sh.key !== b.chap) { const def = EXP_CHAPTERS.find(c => c.key === b.chap) || EXP_CHAPTERS[0]; sh = { key: def.key, name: en ? def.en : def.ko, secs: [] }; sheets.push(sh); }
+        sh.secs.push(b);
+      });
+      const sheetXml = (sheet, first) => {
+        let N = 2;
+        sheet.secs.forEach(s => s.body.forEach(b => { if (b.type === 'table') b.rows.forEach(r => { N = Math.max(N, r.cells.length); }); else if (b.type === 'strip') N = Math.max(N, b.items.length); }));
+        const widths = [34, ...Array.from({ length: N - 1 }, () => Math.max(15, Math.floor(118 / (N - 1))))];
+        const spanW = (a, b) => widths.slice(a, b + 1).reduce((s, v) => s + v, 0);
+        const linesOf = (txt, w) => String(txt).split('\n').reduce((s, part) => s + Math.max(1, Math.ceil(units(part) / Math.max(4, w - 2))), 0);
+        const rows = [], merges = [];
+        const addRow = (h, cells) => { rows.push({ h, cells }); return rows.length; };
+        const merge = (r, a, b) => { if (b > a) merges.push(`${colLetter(a)}${r}:${colLetter(b)}${r}`); };
+        // 한 줄 전체를 같은 바탕으로 — cells: [{ c, v, o }] (비어 있는 칸도 바탕 유지)
+        const fullRow = (h, items, bg) => {
+          const cells = [];
+          for (let c = 0; c < N; c++) { const it = items.find(x => x.c === c); cells.push(it ? { c, v: it.v, n: it.n, s: xf({ ...it.o, fill: bg }) } : { c, s: xf({ fill: bg }) }); }
+          return addRow(h, cells);
+        };
+        addRow(8, []);
+        addRow(24, [{ c: 0, v: `${base} · ${sheet.name}`, s: xf({ sz: 16, b: true, color: '17365D' }) }]);
+        addRow(16, [{ c: 0, v: `${model.ymd} · ${en ? 'exported from the AI Data Center revenue simulator' : 'AI Data Center 수익구조 시뮬레이션에서 내보냄'}${model.sub2 ? ' · ' + model.sub2 : ''}`, s: xf({ sz: 10, color: '617188' }) }]);
+        const tableRows = (list, zebra0) => {
+          let z = zebra0;
+          const columnar = list.some(row => row.head);
+          list.forEach(row => {
+            const n = row.cells.length;
+            const items = [];
+            let maxLines = 1;
+            row.cells.forEach((c, i) => {
+              const co = (row.cellOpts && row.cellOpts[i]) || {};
+              const txt = cellText(c).replace(/^\s+/, m => ' '.repeat(m.length));
+              const lastWide = i === n - 1 && n < N;
+              const w = lastWide ? spanW(i, N - 1) : widths[i];
+              if (row.head) { items.push({ c: i, v: txt, o: { b: true, color: 'FFFFFF', wrap: true } }); maxLines = Math.max(maxLines, linesOf(txt, w)); return; }
+              const arr = (Array.isArray(c) ? c : [c]).filter(r => r && typeof r === 'object' && !r.br);
+              const solo = arr.length === 1 && (!Array.isArray(c) || c.filter(r => r != null && r !== '').length === 1) ? arr[0] : null;
+              const o = { b: !!(row.bold || co.b || (solo && solo.b)), color: (solo && xlColor(solo.color)) || xlColor(co.color) || INK };
+              const num = numOf(txt.trim());
+              if (num) items.push({ c: i, n: num.v, o: { ...o, fmt: num.fmt, h: columnar ? 'right' : 'left' } });
+              else { items.push({ c: i, v: txt, o: { ...o, wrap: true } }); maxLines = Math.max(maxLines, linesOf(txt, w)); }
+            });
+            const r = fullRow(row.head ? Math.max(28, maxLines * 15 + 8) : Math.max(22, maxLines * 15 + 7), items, row.head ? '203D62' : (z ? 'F1F5F9' : null));
+            if (n < N) merge(r, n - 1, N - 1);
+            if (!row.head) z = !z;
+          });
+        };
+        sheet.secs.forEach(s => {
+          addRow(10, []);
+          const r = fullRow(24, [{ c: 0, v: s.itemTitle || String(s.title).replace(/\s*\n\s*/g, ' '), o: { b: true } }], 'E1E8F0');
+          merge(r, 0, N - 1);
+          s.body.forEach(b => {
+            if (b.type === 'table') tableRows(b.rows, true);
+            else if (b.type === 'strip') tableRows([{ head: true, cells: b.items.map(it => it.label) }, { bold: true, cells: b.items.map(it => ({ t: it.value, b: true, color: it.color })) }], true);
+            else if (b.type === 'gap') return;
+            else {
+              const txt = cellText(b.runs || [b.text]);
+              const o = b.type === 'note' ? { sz: 9, color: '617188', wrap: true } : b.type === 'sub' ? { sz: 10.5, b: true, wrap: true } : { sz: 10, wrap: true };
+              const lines = linesOf(txt, spanW(0, N - 1) * (11 / (o.sz || 11)));
+              const rr = addRow(Math.max(b.type === 'sub' ? 22 : 18, lines * (o.sz + 3.5) + 6), [{ c: 0, v: txt, s: xf({ ...o, v: 'top' }) }]);
+              merge(rr, 0, N - 1);
+            }
+          });
+        });
+        const data = rows.map((row, ri) => `<row r="${ri + 1}" ht="${Math.round(row.h * 100) / 100}" customHeight="1">${row.cells.map(c => {
+          const ref = `${colLetter(c.c)}${ri + 1}`;
+          if (c.n != null) return `<c r="${ref}" s="${c.s}"><v>${c.n}</v></c>`;
+          if (c.v == null || c.v === '') return `<c r="${ref}" s="${c.s}"/>`;
+          return `<c r="${ref}" s="${c.s}" t="inlineStr"><is><t xml:space="preserve">${xEsc(c.v)}</t></is></c>`;
+        }).join('')}</row>`).join('');
+        return `${XML}<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr>${first ? '<tabColor rgb="FF203D62"/>' : ''}<pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:${colLetter(N - 1)}${rows.length}"/><sheetViews><sheetView showGridLines="0"${first ? ' tabSelected="1"' : ''} workbookViewId="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${data}</sheetData>${merges.length ? `<mergeCells count="${merges.length}">${merges.map(m => `<mergeCell ref="${m}"/>`).join('')}</mergeCells>` : ''}<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+      };
+      const sheetData = sheets.map((s, i) => sheetXml(s, i === 0));
+      const SNS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+      const RELNS = 'xmlns="http://schemas.openxmlformats.org/package/2006/relationships"';
+      const RT = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
+      const styles = `${XML}<styleSheet ${SNS}>${numFmts.length ? `<numFmts count="${numFmts.length}">${numFmts.map((c, i) => `<numFmt numFmtId="${164 + i}" formatCode="${xEsc(c)}"/>`).join('')}</numFmts>` : ''}<fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+      const safeName = (s, i) => (String(s).replace(/[\[\]:*?\/\\]/g, ' ').slice(0, 31) || `Sheet${i + 1}`);
+      const workbook = `${XML}<workbook ${SNS} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>${sheets.map((s, i) => `<sheet name="${xEsc(safeName(s.name, i))}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`;
+      const wbRels = `${XML}<Relationships ${RELNS}>${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${RT}worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="${RT}styles" Target="styles.xml"/></Relationships>`;
+      const CT = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+      const contentTypes = `${XML}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${CT}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${CT}styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${CT}worksheet+xml"/>`).join('')}</Types>`;
+      return zipStore([
+        { name: '[Content_Types].xml', data: contentTypes },
+        { name: '_rels/.rels', data: `${XML}<Relationships ${RELNS}><Relationship Id="rId1" Type="${RT}officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+        { name: 'xl/workbook.xml', data: workbook },
+        { name: 'xl/_rels/workbook.xml.rels', data: wbRels },
+        { name: 'xl/styles.xml', data: styles },
+        ...sheetData.map((d, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: d }))
+      ], 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    }
+
+    // ---- 내보내기 창 ----
+    const expModal = document.createElement('div');
+    expModal.className = 'exp-modal';
+    expModal.id = 'expModal';
+    document.body.appendChild(expModal);
+    function expOpen() {
+      EXP.src = expSource();
+      if (EXP.lang !== state.lang) { EXP.off = null; EXP.lang = state.lang; }   // 항목 키가 언어별 제목이라 언어가 바뀌면 선택을 처음 상태로
+      if (!EXP.off) EXP.off = new Set(['rc|budget']);
+      EXP.busy = false; EXP.msg = '';
+      expRender();
+      expModal.classList.add('visible');
+      document.body.style.overflow = 'hidden';
+    }
+    function expClose() {
+      expModal.classList.remove('visible');
+      expModal.innerHTML = '';
+      document.body.style.overflow = '';
+      EXP.src = null; EXP.busy = false;
+    }
+    function expRender() {
+      const src = EXP.src; if (!src) return;
+      const en = state.lang === 'en';
+      const L = (ko, e) => (en ? e : ko);
+      const keep = expModal.querySelector('.exp-list');
+      const top = keep ? keep.scrollTop : 0;
+      const on = it => !EXP.off.has(it.key);
+      const groups = EXP_CHAPTERS.map(c => ({ c, items: src.items.filter(it => it.chap === c.key) })).filter(g => g.items.length);
+      const list = groups.map(g => {
+        const nOn = g.items.filter(on).length;
+        const head = `<label class="exp-row chap"><input type="checkbox" class="exp-chk${nOn > 0 && nOn < g.items.length ? ' part' : ''}" data-exp-chap="${g.c.key}" ${nOn === g.items.length ? 'checked' : ''} /><span class="nm">${escAttr(en ? g.c.en : g.c.ko)}</span><span class="cnt">${nOn}/${g.items.length}</span></label>`;
+        const rows = g.items.map(it => `<label class="exp-row item${on(it) ? '' : ' off'}"><input type="checkbox" class="exp-chk" data-exp-item="${escAttr(it.key)}" ${on(it) ? 'checked' : ''} /><span class="nm">${escAttr(it.title)}</span>${it.special ? `<span class="tag">${L('Excel · PDF 전용', 'Excel · PDF only')}</span>` : ''}</label>`).join('');
+        return head + rows;
+      }).join('');
+      const fmts = [['docx', 'Word', '.docx'], ['pptx', 'PPT', '.pptx'], ['xlsx', 'Excel', '.xlsx']].map(([k, nm, ext]) =>
+        `<button type="button" class="exp-fmt${EXP.fmt[k] ? ' on' : ''}" data-exp-fmt="${k}" aria-pressed="${EXP.fmt[k] ? 'true' : 'false'}"><span class="mk" aria-hidden="true"></span><b>${nm}</b><small>${ext}</small></button>`).join('');
+      const plan = expPlan();
+      const nSel = src.items.filter(on).length;
+      const files = plan.length ? plan.map(p => `<li>${escAttr(p.name)}</li>`).join('') : `<li class="none">${nSel ? L('파일 형식을 고르세요.', 'Choose a file format.') : L('내보낼 항목을 고르세요.', 'Choose items to export.')}</li>`;
+      expModal.innerHTML = `
+        <div class="exp-box" role="dialog" aria-modal="true" aria-label="${L('내보내기', 'Export')}">
+          <div class="exp-head">
+            <h3>${L('내보내기', 'Export')}</h3>
+            <button type="button" class="x" data-exp-close aria-label="${L('닫기', 'Close')}"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2 14 14M14 2 2 14"/></svg></button>
+          </div>
+          <div class="exp-body">
+            <div class="exp-col">
+              <div class="exp-h"><span><i class="n">01</i>${L('내보낼 항목', 'Items')}</span><span class="sel">${nSel}/${src.items.length}</span>
+                <span class="exp-quick"><button type="button" data-exp-quick="all">${L('전체 선택', 'Select all')}</button><button type="button" data-exp-quick="sum">${L('요약만', 'Summary only')}</button><button type="button" data-exp-quick="none">${L('전체 해제', 'Clear')}</button></span>
+              </div>
+              <div class="exp-list">${list}</div>
+            </div>
+            <div class="exp-col side">
+              <div class="exp-h"><span><i class="n">02</i>${L('파일 형식', 'File format')}</span></div>
+              <div class="exp-fmts">${fmts}</div>
+              <label class="exp-pdf"><input type="checkbox" class="exp-chk" data-exp-pdf ${EXP.pdf ? 'checked' : ''} /><span>${L('PDF로도 저장', 'Also save as PDF')}</span></label>
+              <div class="exp-files"><div class="cap">${L('저장되는 파일', 'Files to save')} <b>${plan.length}</b></div><ul>${files}</ul></div>
+              ${EXP.msg ? `<div class="exp-msg">${escAttr(EXP.msg)}</div>` : ''}
+              <div class="exp-actions"><button type="button" data-exp-close>${L('취소', 'Cancel')}</button><button type="button" class="go" data-exp-go ${plan.length && !EXP.busy ? '' : 'disabled'}>${EXP.busy ? L('만드는 중…', 'Preparing…') : L('내보내기', 'Export')}</button></div>
+            </div>
+          </div>
+        </div>`;
+      const nl = expModal.querySelector('.exp-list');
+      if (nl) nl.scrollTop = top;
+    }
+    async function expRun() {
+      if (EXP.busy) return;
+      const plan = expPlan();
+      if (!plan.length) return;
+      EXP.busy = true; EXP.msg = ''; expRender();
+      const en = state.lang === 'en';
+      const pause = () => new Promise(r => setTimeout(r, 450));
+      try {
+        const model = expModel(expSource());
+        let pf = null;
+        if (plan.some(p => p.kind !== 'xlsx' && p.kind !== 'rcXlsx')) { try { pf = reportFontsParsed(await loadReportFonts()); } catch (e) { pf = null; } }
+        let deck = null;
+        const getDeck = () => deck || (deck = expDeck(model, expMeasurer(pf)));
+        let first = true;
+        for (const p of plan) {
+          let blob = null;
+          if (p.kind === 'docx') blob = await buildReportDocx(model);
+          else if (p.kind === 'pdf') blob = await buildReportPdf(model);
+          else if (p.kind === 'pptx') blob = expPptx(getDeck());
+          else if (p.kind === 'pdfSlide') blob = await expDeckPdf(getDeck(), pf, model.title);
+          else if (p.kind === 'xlsx') blob = expXlsx(model);
+          else if (p.kind === 'rcXlsx') blob = rcBuildXlsx();
+          else if (p.kind === 'rcPdf') blob = await buildReportPdf(rcBuildPdfModel());
+          if (!blob) continue;
+          if (!first) await pause();
+          downloadBlob(blob, p.name);
+          first = false;
+        }
+        expClose();
+      } catch (e) {
+        console.error(e);
+        EXP.busy = false;
+        EXP.msg = e && e.message === 'font'
+          ? (en ? 'Could not load the report fonts, so the PDF was not created. Open the page from the web server and try again.' : '보고서 글꼴을 불러오지 못해 PDF를 만들지 못했습니다. 웹 서버에서 연 페이지로 다시 시도해 주세요.')
+          : (en ? 'Something went wrong while creating the files.' : '파일을 만드는 중 문제가 생겼습니다.');
+        expRender();
+      }
+    }
+    expModal.addEventListener('click', event => {
+      const el = event.target;
+      if (el === expModal || el.closest('[data-exp-close]')) { if (!EXP.busy) expClose(); return; }
+      if (EXP.busy || !EXP.src) return;
+      const q = el.closest('[data-exp-quick]');
+      if (q) {
+        const mode = q.dataset.expQuick;
+        EXP.off = new Set(EXP.src.items.filter(it => (mode === 'none' ? true : mode === 'sum' ? it.chap !== 'sum' : !!it.special && EXP.off.has(it.key))).map(it => it.key));
+        expRender(); return;
+      }
+      const f = el.closest('[data-exp-fmt]');
+      if (f) { EXP.fmt[f.dataset.expFmt] = !EXP.fmt[f.dataset.expFmt]; expRender(); return; }
+      if (el.closest('[data-exp-go]')) expRun();
+    });
+    expModal.addEventListener('change', event => {
+      const el = event.target;
+      if (EXP.busy || !EXP.src) return;
+      if (el.matches('[data-exp-item]')) { if (el.checked) EXP.off.delete(el.dataset.expItem); else EXP.off.add(el.dataset.expItem); expRender(); return; }
+      if (el.matches('[data-exp-chap]')) {
+        EXP.src.items.filter(it => it.chap === el.dataset.expChap).forEach(it => { if (el.checked) EXP.off.delete(it.key); else EXP.off.add(it.key); });
+        expRender(); return;
+      }
+      if (el.matches('[data-exp-pdf]')) { EXP.pdf = el.checked; expRender(); }
+    });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && expModal.classList.contains('visible') && !EXP.busy) expClose(); });
 
     // ═════════════════════════════════════════════════════════════════════
     // rev102: 항목별 상세 현금흐름표 (0년차 ~ 3년차 · 누계) — Excel / PDF 내보내기
@@ -10272,6 +11127,7 @@
       if (bmButton) { applyBmMode(bmButton.dataset.bmMode); return; }
 
       if (event.target.closest('[data-open-report]')) { openReportModal(); return; }
+      if (event.target.closest('[data-open-export]')) { expOpen(); return; }
 
       const spaceModeButton = event.target.closest('[data-space-mode]');
       if (spaceModeButton) { applySpaceMode(spaceModeButton.dataset.spaceMode); return; }
