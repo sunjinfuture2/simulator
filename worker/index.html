@@ -403,6 +403,7 @@
     .kpi .k-pre { font-size: 13px; font-weight: 500; color: var(--g77); line-height: 17.6px; margin-bottom: 0.4px; white-space: nowrap; }
     .kpi .k-label { display: flex; align-items: center; font-size: 19px; font-weight: 600; color: var(--g77); line-height: 25.7px; white-space: nowrap; }
     .kpi .k-label .ico-i { margin-left: 5.1px; }
+    .kpi .k-label .k-sub { margin-left: 5px; font-size: 13px; font-weight: 500; color: var(--g77); }
     .kpi .k-value { display: flex; align-items: baseline; margin-top: 7.6px; font-size: 50px; font-weight: 500; color: var(--g60); line-height: 67.7px; letter-spacing: -0.015em; white-space: nowrap; margin-left: -3px; }
     .kpi .k-value .unit { font-size: 29px; font-weight: 600; margin-left: 1.2px; }
     .kpi .k-value.is-success, .kpi .k-value.text-success { color: var(--green); }
@@ -4653,7 +4654,7 @@
       // 시안: 긴 괄호 설명만 라벨 위 소제목으로 분리 — 짧은 것('(세후)')은 라벨에 그대로 둔다
       return (m && m[2].length >= 8) ? { main: m[1], pre: m[2] } : { main: label, pre: '' };
     }
-    function kpiCard(label, valueStr, hint, cls, tip, tipAttr, noPre) {
+    function kpiCard(label, valueStr, hint, cls, tip, tipAttr, noPre, sub) {
       const l = noPre ? { main: splitLabelParen(label).main, pre: '' } : splitLabelParen(label);
       const v = splitUnit(valueStr);
       // 상단 요약 카드(시안: 라벨 위 소제목 없음)는 괄호 설명을 툴팁 제목으로 넘긴다
@@ -4661,7 +4662,7 @@
       return `
         <article class="kpi"${tipAttr || ''}>
           ${noPre ? '' : `<div class="k-pre">${l.pre || '&nbsp;'}</div>`}
-          <div class="k-label"><span>${l.main}</span>${tip ? infoIcon(tip, tipTitle) : ''}</div>
+          <div class="k-label"><span>${l.main}${sub ? `<small class="k-sub">${sub}</small>` : ''}</span>${tip ? infoIcon(tip, tipTitle) : ''}</div>
           <div class="k-value ${cls || ''}"><span class="num">${v.num}</span>${v.unit ? `<span class="unit">${v.unit}</span>` : ''}</div>
           <div class="k-hint">${hint || ''}</div>
         </article>`;
@@ -10620,7 +10621,7 @@ const FINVIEW = (function () {
           'It shows scale only, with no time value. Judge profitability by NPV.')
       },
       cumCost: {
-        label: L('3년간 누적 지출 (이자·법인세 포함)', '3-yr cost (incl. interest & tax)'), value: eok(r.cumCost, 1), cls: '',
+        label: L('3년간 누적 지출', '3-yr cost'), tipLabel: L('3년간 누적 지출 (이자·법인세 포함)', '3-yr cost (incl. interest & tax)'), value: eok(r.cumCost, 1), cls: '',
         hint: L('운영비 + 감가상각 + 이자 + 법인세', 'Opex + depreciation + interest + tax'),
         term: 'Cumulative Cost',
         termDef: L('수익에 대응하는 총비용', 'Total cost matched against revenue'),
@@ -10650,7 +10651,7 @@ const FINVIEW = (function () {
           'It assumes distributions are reinvested at the same rate, so short, fast-payback projects are overstated. Always read it alongside MIRR.')
       },
       mirr: {
-        label: L('MIRR (재투자 3%)', 'MIRR (reinv. 3%)'), value: pct(r.mirr), cls: '',
+        label: 'MIRR', sub: L('(재투자 3%)', '(reinv. 3%)'), tipLabel: L('MIRR (재투자 3%)', 'MIRR (reinv. 3%)'), value: pct(r.mirr), cls: '',
         hint: L('재투자 가정 반영 수정 IRR', 'Modified IRR with reinvestment'),
         term: 'Modified Internal Rate of Return',
         termDef: L('재투자·조달 수익률을 별도로 지정해 보정한 내부수익률', 'An IRR corrected by specifying separate reinvestment and financing rates'),
@@ -10737,7 +10738,7 @@ const FINVIEW = (function () {
     if (!t) return;
     const el = ensureTip();
     el.innerHTML = `
-      <div class="tip-title">${t.label}${t.value ? ` <span class="tip-val">${t.value}</span>` : ''}${t.term ? `<small>${t.term}</small>` : ''}</div>
+      <div class="tip-title">${t.tipLabel || t.label}${t.value ? ` <span class="tip-val">${t.value}</span>` : ''}${t.term ? `<small>${t.term}</small>` : ''}</div>
       ${t.termDef ? `<div class="tip-body">${t.termDef}</div>` : ''}
       ${t.def ? `<div class="tip-body">${t.def}</div>` : ''}
       ${[t.formula ? `<div class="tip-body tip-sec"><span class="tip-tag">${L('계산식', 'Formula')}</span>${t.formula}</div>` : '',
@@ -10781,7 +10782,7 @@ const FINVIEW = (function () {
       const d = defs[k];
       const id = scope + ':' + k + ':' + tipSeq;
       TIPS[id] = d;
-      return kpiCard(d.label, d.value, d.hint, d.cls, null, ` data-kpitip="${id}" tabindex="0"`);
+      return kpiCard(d.label, d.value, d.hint, d.cls, null, ` data-kpitip="${id}" tabindex="0"`, false, d.sub);
     });
     let out = '';
     for (let i = 0; i < cards.length; i += perRow) out += `<div class="kpi-grid">${cards.slice(i, i + perRow).join('')}</div>`;
