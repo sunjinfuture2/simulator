@@ -1001,15 +1001,16 @@
     .dt.fac input.fac-name:focus, .dt.fac input.fac-memo:focus { border-bottom-color: var(--k100); }
     /* 개략검토단가 품목 내역표 — 칸을 눌러 바로 수정 */
     .dt.fac .rc-tbl { table-layout: fixed; }
-    .dt.fac .rc-tbl th, .dt.fac .rc-tbl td { height: auto; padding: 10px var(--gap) 10px 0; vertical-align: top; text-align: left; font-size: 13px; line-height: 18px; }
-    .dt.fac .rc-tbl th { padding: 0 var(--gap) 8px 0; vertical-align: bottom; white-space: nowrap; }
-    .dt.fac .rc-tbl th:last-child, .dt.fac .rc-tbl td:last-child { padding-right: 0; }
-    .dt.fac .rc-tbl th.n, .dt.fac .rc-tbl td.n { text-align: left; padding-right: var(--gap); }
-    .dt.fac .rc-tbl td::after, .dt.fac .rc-tbl tbody tr:last-child td::after { display: none; }
-    .dt.fac .rc-tbl thead + tbody tr:first-child td { padding-top: 11px; }
-    .dt.fac .rc-tbl tr.sum td { padding-top: 11px; }
-    .dt.fac .rc-tbl tr.sum td::before { content: ""; position: absolute; left: 0; right: var(--gap); top: 0; height: var(--hair); background: var(--gcc); }
-    .dt.fac .rc-tbl tr.sum td:last-child::before { right: 0; }
+    .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl th, .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl td { height: auto; padding: 7px var(--gap) 7px 0; vertical-align: top; text-align: left; font-size: 13px; line-height: 18px; }
+    .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl th { padding: 0 var(--gap) 7px 0; vertical-align: bottom; white-space: nowrap; }
+    .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl th:last-child, .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl td:last-child { padding-right: 0; }
+    .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl th.n, .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl td.n { text-align: left; }
+    .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl td.n, .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl tr.sum td { font-variant-numeric: tabular-nums; }
+    .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl.txt td { padding-right: 14px; line-height: 19px; }
+    /* 근거 왼쪽 세로선: 가는 선 하나로, 위쪽 행의 항목 이름 아래까지 올린다(--rail-up 은 facRailSync 가 계산) */
+    .fac-sec:not(.opex-sec) .dt.fac .fac-est { position: relative; border-left: 0; }
+    .fac-sec:not(.opex-sec) .dt.fac .fac-est::before { content: ""; position: absolute; left: 0; top: calc(-1 * var(--rail-up, 0px)); bottom: 0; width: 1px; background: var(--gcc); pointer-events: none; }
+    .fac-sec:not(.opex-sec) .dt.fac .rc-detail table.fac-est-tbl { margin-top: 0; }
     .dt.fac .rc-tbl .rc-code { display: flex; align-items: flex-start; }
     .dt.fac .rc-tbl .rc-code .rc-chk { margin: 2px 7px 0 0; }
     .dt.fac .rc-tbl .rc-code .rc-ed { flex: 1; min-width: 0; }
@@ -1025,7 +1026,7 @@
     .dt.fac .rc-ed.sp, .dt.fac .rc-ed.memo { color: var(--ga0); font-size: 12px; line-height: 17px; }
     .dt.fac .rc-ed.num { text-align: left; font-variant-numeric: tabular-nums; }
     .dt.fac .rc-tbl tr.off .rc-ed, .dt.fac .rc-tbl tr.off td.amt, .dt.fac .rc-tbl tr.off .rc-nb { opacity: .36; }
-    .dt.fac .rc-tbl .rc-nb { display: inline-block; margin-top: 5px; padding: 1px 5px; border: 1px solid var(--g77); font-size: 10.5px; line-height: 14px; color: var(--g77); white-space: nowrap; }
+    .dt.fac .rc-tbl .rc-nb { display: inline-block; margin-top: 3px; padding: 1px 5px; border: 1px solid var(--g77); font-size: 10.5px; line-height: 14px; color: var(--g77); white-space: nowrap; }
     .dt.fac .rc-del { font: inherit; font-size: 16px; line-height: 18px; color: var(--ga0); background: none; border: 0; padding: 0; cursor: pointer; }
     .dt.fac .rc-del:hover { color: var(--red); }
     /* rev74: OPEX 패널 입력칸 가로 배치 */
@@ -6047,8 +6048,8 @@
         } else {
           const items = sec.items.map(it => `<tr><td>${en ? it[1] : it[0]}</td><td>${facEstQty(it[2], en)}</td><td>${facEstRate(it[3], en)}</td><td class="n">${nf2f.format(it[4])}</td></tr>`).join('');
           table = `
-            <table class="dt fac-est-tbl" style="--gap:7.5px">
-              <colgroup><col><col style="width:150px"><col style="width:150px"><col style="width:110px"></colgroup>
+            <table class="dt fac-est-tbl" style="--gap:8.5px">
+              <colgroup><col><col style="width:17%"><col style="width:17%"><col style="width:13%"></colgroup>
               <thead><tr>${cols.map((c, i) => `<th class="${i === 3 ? 'n' : ''}">${c}</th>`).join('')}</tr></thead>
               <tbody>${items}<tr class="sum"><td>${t('facEstSubtotal')}</td><td></td><td></td><td class="n">${nf2f.format(sec.amount)}</td></tr></tbody>
             </table>`;
@@ -6069,6 +6070,22 @@
       return t('opexEstScaleMw', { mw: (Number(d.itMwOpex) || 0).toFixed(1) });
     }
     const facOpen = new Set(); // 펼쳐 둔 근거 행 (modelKey:rowKey)
+    // 펼친 근거의 왼쪽 세로선을 위쪽 행의 항목 이름(체크·단가 입력 등 첫 칸 내용) 바로 아래까지 올린다
+    function facRailSync() {
+      document.querySelectorAll('.fac-sec:not(.opex-sec) tr.fac-detail-row:not(.hidden)').forEach(tr => {
+        const est = tr.querySelector('.fac-est'), prev = tr.previousElementSibling;
+        const cell = prev && prev.querySelector('td.fac-cat');
+        const last = cell && cell.lastElementChild;
+        if (!est || !last) return;
+        const eb = est.getBoundingClientRect(), lb = last.getBoundingClientRect();
+        if (!eb.height || !lb.height) return;
+        est.style.setProperty('--rail-up', `${Math.max(0, eb.top - lb.bottom - 12).toFixed(1)}px`);
+      });
+    }
+    function facRailSoon() { requestAnimationFrame(facRailSync); }
+    window.addEventListener('resize', facRailSoon);
+    document.addEventListener('click', () => setTimeout(facRailSync, 0));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(facRailSoon);
     function toggleFacDetail(btn) {
       const id = btn.dataset.facExpand;
       const panel = btn.closest('[data-fac-panel]');
@@ -6083,6 +6100,7 @@
       btn.querySelector('.txt').textContent = open ? t('facExpandClose') : t('facExpandOpen');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open) facOpen.add(id); else facOpen.delete(id);
+      facRailSync();
     }
     function facTotalNoteHtml(result, grand) {
       const over = result.overheadRows || [];
@@ -6248,7 +6266,6 @@
       }).join('');
       const raw = d.items.reduce((s, it) => s + rcItemAmt(it), 0);
       return `<div class="fac-est rc-detail">
-          <div class="fac-est-scale">${t('rcDetailUnit')}</div>
           <table class="dt fac-est-tbl rc-tbl" style="--gap:8.5px">
             <colgroup><col style="width:8.2%"><col style="width:17.7%"><col style="width:7.9%"><col style="width:4.3%"><col style="width:10.5%"><col style="width:10.5%"><col style="width:9%"><col style="width:7%"><col></colgroup>
             <thead><tr><th>${C('rcColCode')}</th><th>${C('rcColItem')}</th><th class="n">${C('rcColQty')}</th><th>${C('rcColUnit')}</th><th class="n">${C('rcColSupply')}</th><th class="n">${C('rcColInstall')}</th><th class="n">${C('rcColAmt')}</th><th>${C('rcColBasis')}</th><th>${C('rcColMemo')}</th></tr></thead>
@@ -6273,7 +6290,6 @@
       }).join('');
       const sum = I.owner.reduce((s, o) => s + (o.off ? 0 : rcNum(o.qty) * rcNum(o.price)), 0);
       return `<div class="fac-est rc-detail">
-          <div class="fac-est-scale">${t('rcOwnerUnit')}</div>
           <table class="dt fac-est-tbl rc-tbl" style="--gap:8.5px">
             <colgroup><col style="width:8.2%"><col style="width:25.9%"><col style="width:7.9%"><col style="width:12%"><col style="width:9%"><col></colgroup>
             <thead><tr><th>${C('rcColCode')}</th><th>${C('rcOwnerColName')}</th><th class="n">${C('rcColQty')}</th><th class="n">${C('rcOwnerColPrice')}</th><th class="n">${C('rcColAmt')}</th><th>${C('rcColRemark')}</th></tr></thead>
@@ -7799,6 +7815,7 @@
       if (typeof syncSideViewport === 'function') syncSideViewport();
       // rev39/42: 재렌더로 문서 높이가 바뀌어도 보던 섹션이 같은 자리에 남도록 보정
       restoreScrollAnchor(scrollAnchor);
+      if (typeof facRailSync === 'function') facRailSync();
     }
     // rev16: 접힌 섹션 상태(제목 기준)를 재렌더 후에도 유지
     const collapsedSecs = new Set();
