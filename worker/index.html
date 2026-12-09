@@ -1012,6 +1012,12 @@
     .fac-sec:not(.opex-sec) .dt.fac tr.fac-detail-row .fac-est-tbl tr.sum td::after { display: none; }
     .fac-sec:not(.opex-sec) .dt.fac .fac-est-scale { display: none; }
     .fac-sec:not(.opex-sec) .dt.fac .fac-est-scale + .fac-est-sec { margin-top: 0; }
+    /* 근거 표 아래 주석([산정 해석] 등)은 출처 줄과 같은 크기·색으로, 줄 간격은 붙이고 다음 항목과는 더 띄운다 */
+    .fac-sec:not(.opex-sec) .dt.fac .fac-est-note, .fac-sec:not(.opex-sec) .dt.fac .fac-est-note.warn { margin-top: 8px; font-size: 12px; line-height: 17px; color: var(--ga0); }
+    .fac-sec:not(.opex-sec) .dt.fac .fac-est-note + .fac-est-note { margin-top: 1px; }
+    .fac-sec:not(.opex-sec) .dt.fac .fac-est-src { margin-top: 12px; line-height: 17px; }
+    .fac-sec:not(.opex-sec) .dt.fac .fac-est-sec:has(> .fac-est-note:last-child) + .fac-est-src { margin-top: 1px; }
+    .fac-sec:not(.opex-sec) .dt.fac tr.fac-detail-row td:has(.fac-est-src) { padding-bottom: 44px; }
     /* 근거 왼쪽 세로선: 가는 선 하나로, 위쪽 행의 항목 이름 아래까지 올린다(--rail-up 은 facRailSync 가 계산) */
     .fac-sec:not(.opex-sec) .dt.fac .fac-est { position: relative; border-left: 0; }
     .fac-sec:not(.opex-sec) .dt.fac .fac-est::before { content: ""; position: absolute; left: 0; top: calc(-1 * var(--rail-up, 0px)); bottom: 0; width: 1px; background: var(--gcc); pointer-events: none; }
