@@ -995,7 +995,8 @@
     .dt.fac tr.fac-add-row td { padding: 12px 0 13px; }
     .dt.fac tr.fac-add-row:has(+ tr.fac-sub) td::after, .dt.fac tr.fac-add-row:has(+ tr.fac-sum) td::after, .dt.fac tr.fac-add-row:has(+ tr.fac-total) td::after { display: none; }
     .dt.fac tr.fac-sub td:last-child::before, .dt.fac tr.fac-sum td:last-child::before, .dt.fac tr.fac-total td:last-child::before { right: 0; }
-    .dt.fac .fac-manual-row { margin-top: 16px; }
+    /* 수동 전환: 왼쪽 단가 단위 글자와 같은 기준선에 고정한다(top 은 facManualSync 가 실측 보정) */
+    .dt.fac .fac-manual-row { position: absolute; left: 0; top: 106.2px; white-space: nowrap; }
     .dt.fac .fac-manual-row .fac-manual { margin-top: 0; }
     .dt.fac .fac-add { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border: 1px dashed var(--gcc); background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: var(--g60); line-height: 1; white-space: nowrap; cursor: pointer; }
     .dt.fac .fac-add:hover { color: var(--k100); border-color: var(--g77); }
@@ -1046,8 +1047,8 @@
     .dt.fac .rc-del { font: inherit; font-size: 16px; line-height: 18px; color: var(--ga0); background: none; border: 0; padding: 0; cursor: pointer; }
     .dt.fac .rc-del:hover { color: var(--red); }
     /* rev74: OPEX 패널 입력칸 가로 배치 */
-    .opex-sec .fac-rate-row { display: flex; flex-wrap: wrap; column-gap: 32px; row-gap: 12px; margin-top: 28.9px; margin-bottom: 10px; }
-    .dt.fac td > .fac-rate:last-child { margin-bottom: 10px; }
+    .opex-sec .fac-rate-row { display: flex; flex-wrap: wrap; column-gap: 32px; row-gap: 12px; margin-top: 28.9px; margin-bottom: 27.4px; }
+    .dt.fac td > .fac-rate:last-child { margin-bottom: 27.4px; }
     .dt.fac tr.fac-itcapex td::after { background: var(--g60); }
     .opex-sec .dt.fac .fac-rate-row .fac-rate, .opex-sec .dt.fac .fac-rate-row .fac-rate + .fac-rate { margin-top: 0; }
     .dt.fac .fac-rate .u { display: inline-block; }
@@ -6087,7 +6088,27 @@
     }
     const facOpen = new Set(); // 펼쳐 둔 근거 행 (modelKey:rowKey)
     // 펼친 근거의 왼쪽 세로선을 위쪽 행의 항목 이름(체크·단가 입력 등 첫 칸 내용) 바로 아래까지 올린다
+    function facBaseY(el) {
+      const i = document.createElement('i');
+      i.style.cssText = 'display:inline-block;width:0;height:0';
+      el.appendChild(i);
+      const y = i.getBoundingClientRect().bottom;
+      i.remove();
+      return y;
+    }
+    function facManualSync() {
+      document.querySelectorAll('.dt.fac .fac-manual-row').forEach(box => {
+        const tr = box.closest('tr'), td = box.parentElement;
+        const unit = tr && tr.querySelector('td.fac-cat .fac-rate .fac-unit');
+        const txt = box.querySelector('.fac-manual-t');
+        if (!unit || !txt || !unit.getBoundingClientRect().height) return;
+        const d = facBaseY(unit) - facBaseY(txt);
+        if (Math.abs(d) < 0.05) return;
+        box.style.top = `${(box.getBoundingClientRect().top - td.getBoundingClientRect().top + d).toFixed(2)}px`;
+      });
+    }
     function facRailSync() {
+      facManualSync();
       document.querySelectorAll('.fac-sec tr.fac-detail-row:not(.hidden)').forEach(tr => {
         const est = tr.querySelector('.fac-est'), prev = tr.previousElementSibling;
         const cell = prev && prev.querySelector('td.fac-cat');
@@ -6196,7 +6217,7 @@
       };
       const manualBox = row => {
         const mk = `${modelKey}:${row.def.key}`;
-        return (state.spaceMode === 'base' || row.def.custom) ? '' : `<div class="fac-manual-row"><label class="fac-manual"><input type="checkbox" ${model.manual[row.def.key] ? 'checked' : ''} data-fac-manual="${mk}" />${t('facManualToggle')}</label></div>`;
+        return (state.spaceMode === 'base' || row.def.custom) ? '' : `<div class="fac-manual-row"><label class="fac-manual"><input type="checkbox" ${model.manual[row.def.key] ? 'checked' : ''} data-fac-manual="${mk}" /><span class="fac-manual-t">${t('facManualToggle')}</span></label></div>`;
       };
       const noteCell = row => {
         const def = row.def;
