@@ -1001,12 +1001,17 @@
     .dt.fac input.fac-name:focus, .dt.fac input.fac-memo:focus { border-bottom-color: var(--k100); }
     /* 개략검토단가 품목 내역표 — 칸을 눌러 바로 수정 */
     .dt.fac .rc-tbl { table-layout: fixed; }
-    .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl th, .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl td { height: auto; padding: 7px var(--gap) 7px 0; vertical-align: top; text-align: left; font-size: 13px; line-height: 18px; }
+    .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl th, .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl td { height: auto; padding: 7px var(--gap) 13px 0; vertical-align: top; text-align: left; font-size: 13px; line-height: 18px; }
     .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl th { padding: 0 var(--gap) 7px 0; vertical-align: bottom; white-space: nowrap; }
     .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl th:last-child, .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl td:last-child { padding-right: 0; }
     .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl th.n, .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl td.n { text-align: left; }
     .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl td.n, .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl tr.sum td { font-variant-numeric: tabular-nums; }
     .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl.txt td { padding-right: 14px; line-height: 19px; }
+    /* 근거 표 구분선: 머리글 밑줄과 같은 가늘고 옅은 선 · 합계(소계) 행 아래 선은 없음 */
+    .fac-sec:not(.opex-sec) .dt.fac tr.fac-detail-row .fac-est-tbl td::after { background: var(--gcc); }
+    .fac-sec:not(.opex-sec) .dt.fac tr.fac-detail-row .fac-est-tbl tr.sum td::after { display: none; }
+    .fac-sec:not(.opex-sec) .dt.fac .fac-est-scale { display: none; }
+    .fac-sec:not(.opex-sec) .dt.fac .fac-est-scale + .fac-est-sec { margin-top: 0; }
     /* 근거 왼쪽 세로선: 가는 선 하나로, 위쪽 행의 항목 이름 아래까지 올린다(--rail-up 은 facRailSync 가 계산) */
     .fac-sec:not(.opex-sec) .dt.fac .fac-est { position: relative; border-left: 0; }
     .fac-sec:not(.opex-sec) .dt.fac .fac-est::before { content: ""; position: absolute; left: 0; top: calc(-1 * var(--rail-up, 0px)); bottom: 0; width: 1px; background: var(--gcc); pointer-events: none; }
