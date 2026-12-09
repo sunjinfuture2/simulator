@@ -1028,6 +1028,11 @@
     .fac-sec .dt.fac .fac-est { position: relative; border-left: 0; }
     .fac-sec .dt.fac .fac-est::before { content: ""; position: absolute; left: 0; top: calc(-1 * var(--rail-up, 0px)); bottom: 0; width: 1px; background: var(--gcc); pointer-events: none; }
     .fac-sec .dt.fac .rc-detail table.fac-est-tbl { margin-top: 0; }
+    /* 근거 표: 머리글은 아래 선 쪽으로 내리고, 본문은 행 가운데 정렬, 맨 아래 선은 끊지 않고 한 줄로 */
+    .fac-sec .dt.fac .fac-est-tbl th { padding-top: 4px; padding-bottom: 3px; }
+    .fac-sec .dt.fac .fac-est-tbl td, .fac-sec .dt.fac .fac-est-tbl.txt td { padding-top: 10px; padding-bottom: 10px; vertical-align: middle; }
+    .fac-sec .dt.fac .fac-est-tbl tbody tr:last-child td::after, .fac-sec .dt.fac tr.fac-detail-row .fac-est-tbl tbody tr:has(+ tr.sum:last-child) td::after { right: 0; }
+    .fac-sec .dt.fac .rc-tbl .rc-ed { margin-bottom: -1px; }
     .dt.fac .rc-tbl .rc-code { display: flex; align-items: flex-start; }
     .dt.fac .rc-tbl .rc-code .rc-chk { margin: 2px 7px 0 0; }
     .dt.fac .rc-tbl .rc-code .rc-ed { flex: 1; min-width: 0; }
