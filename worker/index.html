@@ -1001,27 +1001,28 @@
     .dt.fac input.fac-name:focus, .dt.fac input.fac-memo:focus { border-bottom-color: var(--k100); }
     /* 개략검토단가 품목 내역표 — 칸을 눌러 바로 수정 */
     .dt.fac .rc-tbl { table-layout: fixed; }
-    .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl th, .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl td { height: auto; padding: 7px var(--gap) 13px 0; vertical-align: top; text-align: left; font-size: 13px; line-height: 18px; }
-    .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl th { padding: 0 var(--gap) 7px 0; vertical-align: bottom; white-space: nowrap; }
-    .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl th:last-child, .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl td:last-child { padding-right: 0; }
-    .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl th.n, .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl td.n { text-align: left; }
-    .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl td.n, .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl tr.sum td { font-variant-numeric: tabular-nums; }
-    .fac-sec:not(.opex-sec) .dt.fac .fac-est-tbl.txt td { padding-right: 14px; line-height: 19px; }
+    .fac-sec .dt.fac .fac-est-tbl th, .fac-sec .dt.fac .fac-est-tbl td { height: auto; padding: 7px var(--gap) 13px 0; vertical-align: top; text-align: left; font-size: 13px; line-height: 18px; }
+    .fac-sec .dt.fac .fac-est-tbl th { padding: 0 var(--gap) 7px 0; vertical-align: bottom; white-space: nowrap; }
+    .fac-sec .dt.fac .fac-est-tbl th:last-child, .fac-sec .dt.fac .fac-est-tbl td:last-child { padding-right: 0; }
+    .fac-sec .dt.fac .fac-est-tbl th.n, .fac-sec .dt.fac .fac-est-tbl td.n { text-align: left; }
+    .fac-sec .dt.fac .fac-est-tbl td.n, .fac-sec .dt.fac .fac-est-tbl tr.sum td { font-variant-numeric: tabular-nums; }
+    .fac-sec .dt.fac .fac-est-tbl.txt td { padding-right: 14px; line-height: 19px; }
     /* 근거 표 구분선: 머리글 밑줄과 같은 가늘고 옅은 선 · 합계(소계) 행 아래 선은 없음 */
-    .fac-sec:not(.opex-sec) .dt.fac tr.fac-detail-row .fac-est-tbl td::after { background: var(--gcc); }
-    .fac-sec:not(.opex-sec) .dt.fac tr.fac-detail-row .fac-est-tbl tr.sum td::after { display: none; }
-    .fac-sec:not(.opex-sec) .dt.fac .fac-est-scale { display: none; }
-    .fac-sec:not(.opex-sec) .dt.fac .fac-est-scale + .fac-est-sec { margin-top: 0; }
+    .fac-sec .dt.fac tr.fac-detail-row .fac-est-tbl td::after { background: var(--gcc); }
+    .fac-sec .dt.fac tr.fac-detail-row .fac-est-tbl tr.sum td::after { display: none; }
+    .fac-sec .dt.fac .fac-est-scale { display: none; }
+    .fac-sec .dt.fac .fac-est-scale + .fac-est-sec { margin-top: 0; }
+    .fac-sec .dt.fac .fac-est-tbl tr.sum td.n { font-size: 15px; font-weight: 600; color: var(--g60); }
     /* 근거 표 아래 주석([산정 해석] 등)은 출처 줄과 같은 크기·색으로, 줄 간격은 붙이고 다음 항목과는 더 띄운다 */
-    .fac-sec:not(.opex-sec) .dt.fac .fac-est-note, .fac-sec:not(.opex-sec) .dt.fac .fac-est-note.warn { margin-top: 8px; font-size: 12px; line-height: 17px; color: var(--ga0); }
-    .fac-sec:not(.opex-sec) .dt.fac .fac-est-note + .fac-est-note { margin-top: 1px; }
-    .fac-sec:not(.opex-sec) .dt.fac .fac-est-src { margin-top: 12px; line-height: 17px; }
-    .fac-sec:not(.opex-sec) .dt.fac .fac-est-sec:has(> .fac-est-note:last-child) + .fac-est-src { margin-top: 1px; }
-    .fac-sec:not(.opex-sec) .dt.fac tr.fac-detail-row td:has(.fac-est-src) { padding-bottom: 44px; }
+    .fac-sec .dt.fac .fac-est-note, .fac-sec .dt.fac .fac-est-note.warn { margin-top: 8px; font-size: 12px; line-height: 17px; color: var(--ga0); }
+    .fac-sec .dt.fac .fac-est-note + .fac-est-note { margin-top: 1px; }
+    .fac-sec .dt.fac .fac-est-src { margin-top: 12px; line-height: 17px; }
+    .fac-sec .dt.fac .fac-est-sec:has(> .fac-est-note:last-child) + .fac-est-src { margin-top: 1px; }
+    .fac-sec .dt.fac tr.fac-detail-row td:has(.fac-est-src) { padding-bottom: 44px; }
     /* 근거 왼쪽 세로선: 가는 선 하나로, 위쪽 행의 항목 이름 아래까지 올린다(--rail-up 은 facRailSync 가 계산) */
-    .fac-sec:not(.opex-sec) .dt.fac .fac-est { position: relative; border-left: 0; }
-    .fac-sec:not(.opex-sec) .dt.fac .fac-est::before { content: ""; position: absolute; left: 0; top: calc(-1 * var(--rail-up, 0px)); bottom: 0; width: 1px; background: var(--gcc); pointer-events: none; }
-    .fac-sec:not(.opex-sec) .dt.fac .rc-detail table.fac-est-tbl { margin-top: 0; }
+    .fac-sec .dt.fac .fac-est { position: relative; border-left: 0; }
+    .fac-sec .dt.fac .fac-est::before { content: ""; position: absolute; left: 0; top: calc(-1 * var(--rail-up, 0px)); bottom: 0; width: 1px; background: var(--gcc); pointer-events: none; }
+    .fac-sec .dt.fac .rc-detail table.fac-est-tbl { margin-top: 0; }
     .dt.fac .rc-tbl .rc-code { display: flex; align-items: flex-start; }
     .dt.fac .rc-tbl .rc-code .rc-chk { margin: 2px 7px 0 0; }
     .dt.fac .rc-tbl .rc-code .rc-ed { flex: 1; min-width: 0; }
@@ -6067,7 +6068,7 @@
         }
         return `
           <section class="fac-est-sec">
-            <div class="fac-est-head"><span class="id">${en && sec.idEn ? sec.idEn : sec.id}</span><span class="ttl">${en ? sec.titleEn : sec.titleKo}</span>${sec.amount != null ? `<b>${nf2f.format(sec.amount)}${en ? '' : '\uC5B5'}</b>` : ''}</div>
+            <div class="fac-est-head"><span class="id">${en && sec.idEn ? sec.idEn : sec.id}</span><span class="ttl">${en ? sec.titleEn : sec.titleKo}</span>${(sec.amount != null && sec.text) ? `<b>${nf2f.format(sec.amount)}${en ? '' : '\uC5B5'}</b>` : ''}</div>
             ${table}
             ${sec.noteKo ? `<div class="fac-est-note">${bracketLead(en ? sec.noteEn : sec.noteKo)}</div>` : ''}
             ${sec.cautionKo ? `<div class="fac-est-note warn">${bracketLead(en ? sec.cautionEn : sec.cautionKo)}</div>` : ''}
@@ -6083,7 +6084,7 @@
     const facOpen = new Set(); // 펼쳐 둔 근거 행 (modelKey:rowKey)
     // 펼친 근거의 왼쪽 세로선을 위쪽 행의 항목 이름(체크·단가 입력 등 첫 칸 내용) 바로 아래까지 올린다
     function facRailSync() {
-      document.querySelectorAll('.fac-sec:not(.opex-sec) tr.fac-detail-row:not(.hidden)').forEach(tr => {
+      document.querySelectorAll('.fac-sec tr.fac-detail-row:not(.hidden)').forEach(tr => {
         const est = tr.querySelector('.fac-est'), prev = tr.previousElementSibling;
         const cell = prev && prev.querySelector('td.fac-cat');
         const last = cell && cell.lastElementChild;
