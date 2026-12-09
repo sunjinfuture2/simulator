@@ -146,7 +146,7 @@
     }
     .btn-reset svg { width: 36px; height: 36px; display: block; }
     .brand-ko-row .btn-reset { margin-left: 12px; }
-    .btn-export { width: 37.8px; height: 37.8px; display: inline-flex; align-items: center; justify-content: center; color: var(--k100); position: relative; top: 0.5px; margin-left: 8px; }
+    .btn-export { width: 37.8px; height: 37.8px; display: inline-flex; align-items: center; justify-content: center; color: var(--k100); position: relative; top: -2.5px; margin-left: 8px; }
     .btn-export svg { width: 37.8px; height: 37.8px; display: block; }
     .btn-export:hover { color: var(--g60); }
     .btn-reset:hover { color: var(--g60); }
@@ -1268,7 +1268,7 @@
     .exp-h { display: flex; align-items: baseline; gap: 10px; font-size: 16px; font-weight: 700; line-height: 22px; color: var(--k100); margin-bottom: 14px; white-space: nowrap; }
     .exp-h .n { font-style: normal; color: var(--orange); margin-right: 8px; font-variant-numeric: tabular-nums; }
     .exp-h .sel { font-size: 13px; font-weight: 500; color: var(--ga0); font-variant-numeric: tabular-nums; }
-    .exp-quick { margin-left: auto; display: inline-flex; gap: 16px; }
+    .exp-quick { margin-left: auto; display: inline-flex; gap: 14px; }
     .exp-quick button { font-size: 13px; font-weight: 500; color: var(--g77); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
     .exp-quick button:hover { color: var(--k100); }
     .exp-list { flex: 1; min-height: 0; overflow-y: auto; border-top: var(--hair) solid var(--k100); border-bottom: var(--hair) solid var(--k100); }
@@ -1279,7 +1279,15 @@
     .exp-row.item { padding-left: 26px; border-top: var(--hair) solid var(--ge2); }
     .exp-row.item.off { color: var(--ga0); }
     .exp-row:hover { background: var(--gf9); }
-    .exp-row .cnt { margin-left: auto; font-size: 12.5px; font-weight: 500; color: var(--ga0); font-variant-numeric: tabular-nums; }
+    .exp-row.chap { cursor: default; }
+    .exp-row.chap > label { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; align-self: stretch; cursor: pointer; }
+    .exp-row .sm { margin-left: auto; flex: none; font-size: 11.5px; font-weight: 500; line-height: 16px; color: var(--ga0); white-space: nowrap; }
+    .exp-row.item.off .sm { color: var(--gcc); }
+    .exp-seg { margin-left: auto; flex: none; display: inline-flex; border: var(--hair) solid var(--k100); }
+    .exp-seg button { min-width: 50px; height: 24px; padding: 0 10px; font-size: 12px; font-weight: 600; line-height: 24px; color: var(--g77); background: #fff; letter-spacing: 0; }
+    .exp-seg button + button { border-left: var(--hair) solid var(--k100); }
+    .exp-seg button:hover { color: var(--k100); }
+    .exp-seg button.on { background: var(--k100); color: #fff; }
     .exp-row .tag { margin-left: auto; flex: none; font-size: 11.5px; font-weight: 500; line-height: 16px; color: var(--orange); border: 0.75px solid var(--orange); padding: 0 6px; white-space: nowrap; }
     .exp-chk { appearance: none; -webkit-appearance: none; flex: none; width: 13.9px; height: 13.9px; border: var(--hair) solid var(--g60); background: #fff; margin: 0; cursor: pointer; }
     .exp-chk:checked { background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M14.8 45.7 39.5 70.4 84.9 24.8' fill='none' stroke='%23fff' stroke-width='9' stroke-linejoin='miter' stroke-linecap='butt'/%3E%3C/svg%3E") center / 100% 100% no-repeat; border-color: #000; }
@@ -1353,7 +1361,7 @@
             </svg>
           </button>
           <button type="button" class="btn-export" data-open-export title="내보내기" aria-label="내보내기">
-            <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.81" stroke-linecap="butt" stroke-linejoin="miter">
+            <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.62" stroke-linecap="butt" stroke-linejoin="miter">
               <path d="M18 6.5 H3 V33 H29.5 V18"/>
               <path d="M21.5 3 H33 V14.5"/>
               <path d="M33 3 L16.4 19.6"/>
@@ -9377,9 +9385,16 @@
       { key: 'sum', ko: '요약', en: 'Summary' },
       { key: 'pre', ko: '재무구조 반영 전', en: 'Before Financing' },
       { key: 'post', ko: '재무구조 반영 후', en: 'After Financing' },
-      { key: 'cmp', ko: '비교 분석', en: 'Comparison' },
       { key: 'cf', ko: '현금흐름표', en: 'Cash Flow Statement' },
       { key: 'rc', ko: '시설 CAPEX 개략검토단가', en: 'Facility CAPEX Rough Estimate' }
+    ];
+    // 내보내기 창의 묶음 — 예전 보고서 구성(1쪽 요약 + 상세). 요약 = 1쪽 요약에 들어가던 섹션, FULL = 요약 + 상세 섹션
+    const EXP_PARTS = [
+      { key: 'pre', ko: '재무구조 반영 전', en: 'Before financing' },
+      { key: 'post', ko: '재무구조 반영 후', en: 'After financing' },
+      { key: 'ov', ko: '개요 · 주요 설정값', en: 'Overview & key settings' },
+      { key: 'cf', ko: '현금흐름표', en: 'Cash flow statement' },
+      { key: 'rc', ko: '시설 CAPEX 개략검토단가', en: 'Facility CAPEX rough estimate' }
     ];
     function expSource() {
       const en = state.lang === 'en';
@@ -9393,22 +9408,31 @@
       const lastSec = [...m.blocks].reverse().find(b => b.type === 'sec');
       if (lastSec) { const lb = lastSec.body[lastSec.body.length - 1]; if (lb && lb.type === 'note' && /^※/.test(lb.text || '')) foot = lastSec.body.pop(); }
       const clean = s => String(s).replace(/\s*\n\s*/g, ' ').replace(/^[①-⑳]\s*/, '');
+      let nSum = 0;
       m.blocks.forEach((b, i) => {
-        if (b.type !== 'sec') return;
-        const chap = i < firstPage ? 'sum' : (b.group === 'post' ? 'post' : b.group === 'cmp' ? 'cmp' : 'pre');
-        items.push({ key: `${chap}|${clean(b.title)}`, chap, title: clean(b.title), sec: b });
+        if (b.type !== 'sec' || b.group === 'cmp') return;   // 비교(운영 방식 · 랙 시스템)는 내보내지 않는다
+        const isSum = i < firstPage;
+        const chap = isSum ? 'sum' : (b.group === 'post' ? 'post' : 'pre');
+        // 1쪽 요약: 반영 전 → 반영 후 → 주주수익률 지표 → 개요 → 주요 설정값
+        const part = isSum ? (b.group === 'app' ? 'ov' : b.group === 'post' ? 'post' : 'pre') : chap;
+        const title = clean(b.title);
+        const first = isSum && nSum < 2;   // 묶음 이름과 같은 제목(반영 전 · 반영 후)은 창에서 '핵심 지표'로 표시
+        if (isSum) nSum++;
+        items.push({ key: `${chap}|${title}`, chap, part, sum: isSum && !(part === 'ov' && /설정|settings/i.test(title)), title, label: first ? (en ? 'Key figures' : '핵심 지표') : title.replace(/^재무구조 반영 [전후]:\s*|^(Before|After) financing:\s*/i, '').replace(/^[a-z]/, ch => ch.toUpperCase()), sec: b });
       });
-      if (cf) cf.blocks.forEach(b => {
+      if (cf) cf.blocks.forEach((b, i) => {
         if (b.type !== 'sec') return;
-        if (b.title === '요약' || b.title === 'Summary') b.title = en ? 'Key metrics & assumptions' : '주요 지표 · 가정';
-        items.push({ key: `cf|${b.title}`, chap: 'cf', title: b.title, sec: b });
+        const head = b.title === '요약' || b.title === 'Summary';
+        if (head) b.title = en ? 'Key metrics & assumptions' : '주요 지표 · 가정';
+        items.push({ key: `cf|${b.title}`, chap: 'cf', part: 'cf', sum: head, title: b.title, label: b.title, sec: b });
       });
-      if (facBasis() === 'rough') items.push({ key: 'rc|budget', chap: 'rc', title: en ? 'Itemized budget workbook' : '공종별 내역 예산서', special: 'rc' });
+      if (facBasis() === 'rough') { const t = en ? 'Itemized budget workbook' : '공종별 내역 예산서'; items.push({ key: 'rc|budget', chap: 'rc', part: 'rc', title: t, label: t, special: 'rc' }); }
       return { m, items, foot };
     }
     function expModel(src) {
       const en = state.lang === 'en';
-      const picked = src.items.filter(it => !it.special && !EXP.off.has(it.key));
+      const order = ['sum', 'pre', 'post', 'cf'];
+      const picked = src.items.filter(it => !it.special && !EXP.off.has(it.key)).map((it, i) => ({ it, i })).sort((a, b) => (order.indexOf(a.it.chap) - order.indexOf(b.it.chap)) || (a.i - b.i)).map(x => x.it);
       if (!picked.length) return null;
       const m = src.m;
       const blocks = [m.blocks.find(b => b.type === 'title')];
@@ -10025,7 +10049,7 @@
     function expOpen() {
       EXP.src = expSource();
       if (EXP.lang !== state.lang) { EXP.off = null; EXP.lang = state.lang; }   // 항목 키가 언어별 제목이라 언어가 바뀌면 선택을 처음 상태로
-      if (!EXP.off) EXP.off = new Set(['rc|budget']);
+      if (!EXP.off) EXP.off = new Set(EXP.src.items.filter(it => it.part === 'cf' || it.special).map(it => it.key));
       EXP.busy = false; EXP.msg = '';
       expRender();
       expModal.classList.add('visible');
@@ -10037,6 +10061,20 @@
       document.body.style.overflow = '';
       EXP.src = null; EXP.busy = false;
     }
+    // 묶음 상태: '' = 선택 안 함 · 'sum' = 요약 섹션만 · 'full' = 전부 · 'custom' = 직접 고름
+    function expPartMode(items) {
+      const on = items.filter(it => !EXP.off.has(it.key));
+      if (!on.length) return '';
+      if (on.length === items.length) return 'full';
+      const sums = items.filter(it => it.sum);
+      return sums.length && on.length === sums.length && on.every(it => it.sum) ? 'sum' : 'custom';
+    }
+    function expSetPart(key, mode) {   // mode: 'sum' | 'full' | 'none'
+      EXP.src.items.filter(it => it.part === key).forEach(it => {
+        const want = mode === 'full' || (mode === 'sum' && (it.sum || it.special));
+        if (want) EXP.off.delete(it.key); else EXP.off.add(it.key);
+      });
+    }
     function expRender() {
       const src = EXP.src; if (!src) return;
       const en = state.lang === 'en';
@@ -10044,11 +10082,12 @@
       const keep = expModal.querySelector('.exp-list');
       const top = keep ? keep.scrollTop : 0;
       const on = it => !EXP.off.has(it.key);
-      const groups = EXP_CHAPTERS.map(c => ({ c, items: src.items.filter(it => it.chap === c.key) })).filter(g => g.items.length);
+      const groups = EXP_PARTS.map(c => ({ c, items: src.items.filter(it => it.part === c.key) })).filter(g => g.items.length);
       const list = groups.map(g => {
-        const nOn = g.items.filter(on).length;
-        const head = `<label class="exp-row chap"><input type="checkbox" class="exp-chk${nOn > 0 && nOn < g.items.length ? ' part' : ''}" data-exp-chap="${g.c.key}" ${nOn === g.items.length ? 'checked' : ''} /><span class="nm">${escAttr(en ? g.c.en : g.c.ko)}</span><span class="cnt">${nOn}/${g.items.length}</span></label>`;
-        const rows = g.items.map(it => `<label class="exp-row item${on(it) ? '' : ' off'}"><input type="checkbox" class="exp-chk" data-exp-item="${escAttr(it.key)}" ${on(it) ? 'checked' : ''} /><span class="nm">${escAttr(it.title)}</span>${it.special ? `<span class="tag">${L('Excel · PDF 전용', 'Excel · PDF only')}</span>` : ''}</label>`).join('');
+        const mode = expPartMode(g.items);
+        const seg = g.items.some(it => it.special) ? '' : `<span class="exp-seg" role="group" aria-label="${L('요약 / FULL', 'Summary / Full')}"><button type="button" class="${mode === 'sum' ? 'on' : ''}" data-exp-mode="sum" data-exp-part="${g.c.key}">${L('요약', 'Summary')}</button><button type="button" class="${mode === 'full' ? 'on' : ''}" data-exp-mode="full" data-exp-part="${g.c.key}">FULL</button></span>`;
+        const head = `<div class="exp-row chap"><label><input type="checkbox" class="exp-chk" data-exp-chap="${g.c.key}" ${mode ? 'checked' : ''} /><span class="nm">${escAttr(en ? g.c.en : g.c.ko)}</span></label>${seg}</div>`;
+        const rows = g.items.map(it => `<label class="exp-row item${on(it) ? '' : ' off'}"><input type="checkbox" class="exp-chk" data-exp-item="${escAttr(it.key)}" ${on(it) ? 'checked' : ''} /><span class="nm">${escAttr(it.label)}</span>${it.special ? `<span class="tag">${L('Excel · PDF 전용', 'Excel · PDF only')}</span>` : it.sum ? `<span class="sm">${L('요약', 'Summary')}</span>` : ''}</label>`).join('');
         return head + rows;
       }).join('');
       const fmts = [['docx', 'Word', '.docx'], ['pptx', 'PPT', '.pptx'], ['xlsx', 'Excel', '.xlsx']].map(([k, nm, ext]) =>
@@ -10065,7 +10104,7 @@
           <div class="exp-body">
             <div class="exp-col">
               <div class="exp-h"><span><i class="n">01</i>${L('내보낼 항목', 'Items')}</span><span class="sel">${nSel}/${src.items.length}</span>
-                <span class="exp-quick"><button type="button" data-exp-quick="all">${L('전체 선택', 'Select all')}</button><button type="button" data-exp-quick="sum">${L('요약만', 'Summary only')}</button><button type="button" data-exp-quick="none">${L('전체 해제', 'Clear')}</button></span>
+                <span class="exp-quick"><button type="button" data-exp-quick="all">${L('전체 선택', 'Select all')}</button><button type="button" data-exp-quick="sum">${L('모두 요약', 'All summary')}</button><button type="button" data-exp-quick="full">${L('모두 FULL', 'All full')}</button><button type="button" data-exp-quick="none">${L('전체 해제', 'Clear')}</button></span>
               </div>
               <div class="exp-list">${list}</div>
             </div>
@@ -10127,9 +10166,18 @@
       const q = el.closest('[data-exp-quick]');
       if (q) {
         const mode = q.dataset.expQuick;
-        EXP.off = new Set(EXP.src.items.filter(it => (mode === 'none' ? true : mode === 'sum' ? it.chap !== 'sum' : !!it.special && EXP.off.has(it.key))).map(it => it.key));
+        EXP_PARTS.forEach(c => {
+          const items = EXP.src.items.filter(it => it.part === c.key);
+          if (!items.length) return;
+          const special = items.some(it => it.special), cur = expPartMode(items);
+          if (mode === 'none') expSetPart(c.key, 'none');
+          else if (mode === 'all') { if (!special) expSetPart(c.key, 'full'); }
+          else if (cur && !special) expSetPart(c.key, mode);   // 모두 요약 · 모두 FULL: 선택된 묶음에만 적용
+        });
         expRender(); return;
       }
+      const mb = el.closest('[data-exp-mode]');
+      if (mb) { expSetPart(mb.dataset.expPart, mb.dataset.expMode); expRender(); return; }
       const f = el.closest('[data-exp-fmt]');
       if (f) { EXP.fmt[f.dataset.expFmt] = !EXP.fmt[f.dataset.expFmt]; expRender(); return; }
       if (el.closest('[data-exp-go]')) expRun();
@@ -10138,10 +10186,7 @@
       const el = event.target;
       if (EXP.busy || !EXP.src) return;
       if (el.matches('[data-exp-item]')) { if (el.checked) EXP.off.delete(el.dataset.expItem); else EXP.off.add(el.dataset.expItem); expRender(); return; }
-      if (el.matches('[data-exp-chap]')) {
-        EXP.src.items.filter(it => it.chap === el.dataset.expChap).forEach(it => { if (el.checked) EXP.off.delete(it.key); else EXP.off.add(it.key); });
-        expRender(); return;
-      }
+      if (el.matches('[data-exp-chap]')) { expSetPart(el.dataset.expChap, el.checked ? 'full' : 'none'); expRender(); return; }
       if (el.matches('[data-exp-pdf]')) { EXP.pdf = el.checked; expRender(); }
     });
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && expModal.classList.contains('visible') && !EXP.busy) expClose(); });
