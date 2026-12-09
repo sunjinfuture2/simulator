@@ -828,6 +828,8 @@
     .cfg-stat .unit { font-size: 25px; font-weight: 600; margin-left: 2.5px; letter-spacing: -0.825px; } /* 시설비 CAPEX 합계의 '억' 단위와 동일 (25px/600 · 자간 -0.015em@55px · 간격 2.5px) */
     .cfg-stat:hover .num, .cfg-stat:focus .num, .cfg-head .cfg-mw:hover { color: var(--orange); }
     .yr-table .lease-memo { margin-top: 14px; }
+    .yr-table.dt-wrap { border-bottom: 0; }
+    .yr-table table.dt { border-bottom: var(--hair) solid var(--k100); }
     .sec.indent2 { padding-left: 48px; }
     .srv-toggles { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 48px; margin-top: 40px; }
     .srv-tg-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
@@ -4905,9 +4907,7 @@
       const nameHtml = key === 'custom'
         ? `<input type="text" class="sys-name" value="${escAttr(g.label || '')}" placeholder="${escAttr(t('gpuCustomNamePh'))}" data-gpu-key="custom" data-gpu-prop="label" aria-label="${escAttr(t('gpuCustomNamePh'))}" />`
         : `<strong>${gpuLabel(g, key)}</strong>`;
-      const titleExtra = editableSu
-        ? `<span class="spec">FP4: ${gpuNumInput(key, 'fp4PflopsPerUnit', fp4, 'step="10"', 'sm')} <small>PFLOPS/SU</small></span>`
-        : infoIcon(cardInfoTip(g, key), gpuLabel(g, key), true);
+      const titleExtra = editableSu ? '' : infoIcon(cardInfoTip(g, key), gpuLabel(g, key), true);
       const subHtml = editableSu
         ? `<div class="sys-sub">1 SU = ${en ? '' : '컴퓨팅 '}${gpuNumInput(key, 'racksPerUnit', g.racksPerUnit, 'step="1"', 'sm')}${en ? ' racks' : '랙'} · ${en ? '' : noun + ' '}${gpuNumInput(key, 'serversPerUnit', g.serversPerUnit, 'step="1"', 'sm')}${en ? ' ' + noun : (g.subUnitCountKo || '대')} · GPU ${gpuNumInput(key, 'gpusPerUnit', g.gpusPerUnit, 'step="8"', 'sm')}${en ? ' GPUs' : '개'}${ok ? ` · ≈ ${fmtKwAsMw(gpuUnitPowerKw(g))}` : ''}</div>`
         : '';
@@ -5073,7 +5073,7 @@
           L(`${noun} ${nf.format(td.servers)}${cnt} = 컴퓨팅 ${nf.format(td.racks)}랙 × 랙당 ${nf.format(perRack)}${cnt}`, `${nf.format(td.servers)} ${noun} = ${nf.format(td.racks)} racks × ${nf.format(perRack)} per rack`)
           + '\n' + L(`${noun}당 ${nf.format(gpusPerServer)} GPU${(Number(g.serverKw) || 0) > 0 ? ` · ${nf1.format(Number(g.serverKw))}kW` : ''}${ff ? ` · ${ff}` : ''}`, `${nf.format(gpusPerServer)} GPUs per ${noun.replace(/s$/, '')}${(Number(g.serverKw) || 0) > 0 ? ` · ${nf1.format(Number(g.serverKw))}kW` : ''}${ff ? ` · ${ff}` : ''}`)],
         gpus: ['GPU',
-          L(`${nf.format(td.gpus)} GPU = ${nf.format(n)} SU × ${nf.format(gpusPer)} GPU · FP4 ${nf.format(Math.round(td.fp4))} PFLOPS (SU당 ${nf.format(Number(g.fp4PflopsPerUnit) || 0)})`, `${nf.format(td.gpus)} GPUs = ${nf.format(n)} SU × ${nf.format(gpusPer)} · FP4 ${nf.format(Math.round(td.fp4))} PFLOPS (${nf.format(Number(g.fp4PflopsPerUnit) || 0)} per SU)`)
+          L(`${nf.format(td.gpus)} GPU = ${nf.format(n)} SU × ${nf.format(gpusPer)} GPU${td.fp4 > 0 ? ` · FP4 ${nf.format(Math.round(td.fp4))} PFLOPS (SU당 ${nf.format(Number(g.fp4PflopsPerUnit) || 0)})` : ''}`, `${nf.format(td.gpus)} GPUs = ${nf.format(n)} SU × ${nf.format(gpusPer)}${td.fp4 > 0 ? ` · FP4 ${nf.format(Math.round(td.fp4))} PFLOPS (${nf.format(Number(g.fp4PflopsPerUnit) || 0)} per SU)` : ''}`)
           + '\n' + L(`GPU당 적용 단가 ${price} (설치·세팅비 포함 거래가 ÷ GPU 수) · 장비 구매비 ${eok(td.itCapexEok)} (${usdM(td.itCapexUsd)})`, `Applied price ${price} per GPU (deal price incl. install/setup ÷ GPUs) · equipment ${eok(td.itCapexEok)} (${usdM(td.itCapexUsd)})`)
           + '\n' + (data.mode === 'neo'
             ? L(`판매단가 $${nfEn(2).format(td.priceUsd)}/GPU·h → 순단가 $${nfEn(2).format(td.netUsd)}/GPU·h (판매수수료 ${nf1.format(data.neoMarginPct)}%) · 가동비중 ${nf1.format(data.neoUtilPct)}%`, `List $${nfEn(2).format(td.priceUsd)}/GPU·h → net $${nfEn(2).format(td.netUsd)}/GPU·h (commission ${nf1.format(data.neoMarginPct)}%) · utilized ${nf1.format(data.neoUtilPct)}%`)
@@ -8477,7 +8477,7 @@
         const cols = split(W, nT, 1900);
         const row = (label, fn, opt = {}) => ({ cells: [label, ...activeTypes.map(fn)], bold: opt.bold });
         const rows = [head([L('항목', 'Item'), ...activeTypes.map(td => gpuLabel(td.type, td.key))])];
-        rows.push(row(L('수량', 'Quantity'), td => `${nf.format(td.n)}SU · ${gpuUnitsText(td.type, td.n, { positions: true })} · FP4 ${nf.format(Math.round(td.fp4))} PFLOPS`));
+        rows.push(row(L('수량', 'Quantity'), td => `${nf.format(td.n)}SU · ${gpuUnitsText(td.type, td.n, { positions: true })}${td.fp4 > 0 ? ` · FP4 ${nf.format(Math.round(td.fp4))} PFLOPS` : ''}`));
         if (neo) {
           rows.push(row(t('labelNeoPrice'), td => (td.priceUsd > 0 ? `${usd2(td.priceUsd)}/GPU·h` : t('neoPriceBlank'))));
           rows.push(row(L('순단가 (판매수수료 차감)', 'Net rate (after commission)'), td => (td.priceUsd > 0 ? B(`${usd2(td.netUsd)}/GPU·h`) : '-')));
